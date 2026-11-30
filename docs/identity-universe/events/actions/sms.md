@@ -15,7 +15,11 @@ You decide what is sent, to whom and when, under **Workflows** in Fortytwo Unive
 
 You need:
 
-- an account at one of the supported providers: **Twilio**, **LINK Mobility** or **Sveve**;
+- an account at one of the supported providers: 
+    - **Twilio**
+    - **LINK Mobility**
+    - **Sveve**
+    - **PSWinCom**
 - that account's details for sending through its API (see the table below);
 - a person with the **Workflow - administrator** role in Fortytwo Universe, to add the connection and build the workflows (see [Permissions](../get-started/permissions/index.md)).
 
@@ -24,6 +28,7 @@ You need:
 | Twilio | Your Account SID, and an API key: its SID and its secret. You create the API key in the Twilio Console. |
 | LINK Mobility | The address, username, password, platform ID and platform partner ID that LINK Mobility's support gave you. |
 | Sveve | Your username and your API password. The API password is under API in Sveve's own pages, and is not the password you sign in with. |
+| PSWinCom | [ClientID and password for the API](https://wiki.pswin.com/Gateway%20XML%20API.ashx).  |
 
 ## Add an SMS connection
 
@@ -38,7 +43,7 @@ A connection is added once. Workflows then choose it by name.
 | | |
 |-|-|
 | **Name** | What the connection is called where a workflow chooses it. |
-| **Provider** | Twilio, LINK Mobility or Sveve. The fields further down change to what that provider needs. |
+| **Provider** | Twilio, LINK Mobility, Sveve, etc.. The fields further down change to what that provider needs. |
 | **Kind of sender** and **Sender** | What the SMS comes from. A name is up to 11 letters (a to z), digits and spaces, and nobody can answer it. A phone number is written with a plus and the country code. Some providers also take a short number, or a sender you have set up with them, such as a Twilio Messaging Service. |
 | **Default country code** | Put before a phone number written without one. With 47, the number 912 34 567 becomes +47 912 34 567. A number that starts with a zero is read only for countries that leave that zero out abroad, such as Sweden and Finland: with 46, the number 070-123 45 67 becomes +46 70 123 45 67. For any other country, write such a number with its country code, or it is refused as not being a phone number. |
 | **Most SMS a day** | Past this number, SMS are refused until midnight UTC. It protects your account from a workflow that goes wrong. |
