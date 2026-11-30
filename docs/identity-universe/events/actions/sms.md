@@ -21,7 +21,7 @@ You need:
     - **Sveve**
     - **PSWinCom**
 - that account's details for sending through its API (see the table below);
-- a person with the **Workflow - administrator** role in Fortytwo Universe, to add the connection and build the workflows (see [Permissions](../get-started/permissions/index.md)).
+- a person with the **Workflow - administrator** role in Fortytwo Universe, to add the connection and build the workflows (see [Permissions](../../get-started/permissions/index.md)).
 
 | Provider | What you need from the provider |
 |-|-|
