@@ -65,7 +65,7 @@ Under **Actions**, select **Send email**.
 ### Choose the sender and the recipients
 
 - **Send from**: the mailbox the email is sent from. It must be one you have allowed. When you have [listed your email senders](#list-your-email-senders), you choose among them; otherwise you type the address.
-- **To**: up to ten recipients. Each is an email address you type, or a value from the event that holds an address, such as `{{UserMail}}` or `{{RequesterEmail}}`. The values of that kind that the trigger's events carry are listed under **Add from the event**.
+- **To**: up to ten recipients. Each is an email address you type, or a value from the event that holds an address, such as `{{UserMail}}`, `{{RequesterEmail}}` or `{{MemberManagerEmail}}`. The values of that kind that the trigger's events carry are listed under **Add from the event**.
 
 Each recipient gets an email of their own and does not see the others.
 
@@ -76,6 +76,8 @@ Write the **Subject** and the **Message**. The buttons above the message make te
 To put a value from the event into the email, select it under **Insert from the event**. It goes in where the cursor is, written as `{{Name}}`, and is replaced by the event's value when the workflow runs.
 
 When the event is about a person in the Universe ID, the list also has that person's display name, first name, last name, email and user principal name, for example `{{RequesterDisplayName}}` or `{{CoreObjectEmail}}`. The values are looked up when the workflow runs. If the person cannot be found, the email is not sent and the reason is recorded in the workflow run's outcome.
+
+On collection membership, the list also has the values of the objects connected to the member: their relationship, its org unit, its manager and the org unit's manager, for example `{{MemberManagerDisplayName}}` or `{{MemberOrgUnitDisplayName}}`. See [Values connected to the member](../index.md#values-connected-to-the-member) for every name, and for what happens when one is missing.
 
 Optionally select **Add a button**. The button opens an `https://` link, which can also be a value from the event.
 
