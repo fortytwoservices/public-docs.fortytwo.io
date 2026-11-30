@@ -22,6 +22,8 @@ Identity Universe consists of several components. To get full functionality, you
 | [Fortytwo Universe - Education](https://login.microsoftonline.com/common/adminconsent?client_id=a4cde9df-633f-42e9-882b-9f3bd3f23979)          | **Optional** Used only for customers using the Education features available in Identity Universe |
 | [Fortytwo Universe - Group Provisioning](https://login.microsoftonline.com/common/adminconsent?client_id=baedddcc-eaca-485e-8c74-bef4e209cd85) | **Optional** Used by the Group Link feature to write group memberships |
 | [Fortytwo Universe - Workflows](https://login.microsoftonline.com/common/adminconsent?client_id=a215ca40-216b-49aa-ac23-f5256a8d6555) | **Optional** Used by the workflows feature to invoke authenticated webhook calls (such as LogicApps) and sending emails through Microsoft 365 |
+| [Fortytwo Licensing (read)](https://login.microsoftonline.com/common/adminconsent?client_id=6511886a-300a-466b-8c7b-09539178e242)             | **Optional** Used by [Licensing](../licensing/index.md) to read licenses, sign-ins, usage reports, applications and group memberships, to see who holds which license and whether they use it |
+| [Fortytwo Licensing (reclaim)](https://login.microsoftonline.com/common/adminconsent?client_id=c928b742-23ab-4c3b-8a5d-65abc8a7529d)          | **Optional** Used by [Licensing](../licensing/index.md) to remove and put back licenses and the group memberships that give them. Only needed when Licensing policies are allowed to reclaim licenses |
 
 This is what admin consent looks like:
 
@@ -56,6 +58,12 @@ The **Profile** page shows information about your user.
 The **Request access** page will list all collections you can request to join.
 
 ![Request access page](media/requestaccess-stig.png)
+
+### My licenses
+
+**My licenses** lists the licenses you hold and when you last used them, and is where you keep a license that is about to be removed. Your organization chooses whether to show it; see [My licenses](../licensing/my-licenses.md).
+
+![My licenses page](../licensing/media/my-licenses-tour-licenses.png)
 
 ### Student password
 
