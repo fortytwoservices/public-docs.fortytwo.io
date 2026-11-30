@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30
+
+- [Licensing](../licensing/index.md) is now available: see who holds which license, whether they use it and what it costs, and let policies warn idle holders and reclaim what nobody uses. It needs consent to the two new [Licensing applications](../get-started/index.md#admin-consent) and the new roles ```Licensing - administrator``` and ```Licensing - reader```.
+- People can see their own licenses, and keep one that is about to be removed, on [My licenses](../licensing/my-licenses.md).
+
 ## 2026-11-26
 
 - Source organizational unit attributes now supports displayName, in order not to only display the technical name of the attribute (which is limited to a-z, 0-9 and dash).

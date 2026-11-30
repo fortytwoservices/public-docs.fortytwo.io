@@ -25,6 +25,8 @@ In order for you as an organization to be able to delegate only the minimum requ
 | Events - reader | Grants access to read audit log |
 | IAM Core - administrator | Grants access to manage all connectors and sync rules, as well as outbound provisioning settings |
 | IAM Core - reader | Grants access to read all connectors and sync rules, as well as outbound provisioning settings |
+| Licensing - administrator | Grants access to manage [Licensing](../../licensing/index.md): prices, products, reclaim policies and cases |
+| Licensing - reader | Grants access to read [Licensing](../../licensing/index.md): license use and cost, products, reclaim policies and cases |
 | Organization - administrator | Grants access to manage organization functionality |
 | Organization - reader | Grants access to read organization functionality |
 | User | Grants access to the end user portal |
@@ -94,6 +96,8 @@ $roles | ? allowed_member_types -contains "Application" | ? state -eq "prod" |% 
 | iam-core.sync-job.read.all                                   | Grants the ability to read sync jobs.                                                                                                                                                                    |
 | iam-core.synchronization-configuration.read.all              | Grants the ability to read synchronization configurations.                                                                                                                                               |
 | iam-core.synchronization-configuration.readwrite.all         | Grants the ability to read and write synchronization configurations.                                                                                                                                     |
+| licensing.license.read.all                                   | Allows full read access to license review data                                                                                                                                                           |
+| licensing.license.readwrite.all                              | Allows full read and write access to license review data, policies and cases                                                                                                                             |
 | organization.relationshiptype.read.all                       | Grants the ability to read relationship types in the organization.                                                                                                                                       |
 | organization.relationshiptype.readwrite.all                  | Grants the ability to read and write relationship types in the organization.                                                                                                                             |
 | organization.sourceorgunit.read.all                          | Grants the ability to read source org units in the organization.                                                                                                                                         |

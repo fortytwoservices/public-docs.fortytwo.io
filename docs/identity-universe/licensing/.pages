@@ -1,0 +1,8 @@
+icon: receipt
+title: Licensing
+
+arrange:
+  - index.md
+  - my-licenses.md
+  - api
+  - ...
