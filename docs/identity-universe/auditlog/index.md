@@ -13,6 +13,7 @@ The audit log stores information about everything important that has happened in
 - Sync log entry
 - Connector object created/changed/deleted
 - Connector log entry
+- [Licensing](../licensing/index.md) warnings, keeps, reclaims, restores, renewals and runs
 
 The audit log also tracks an object's history. This will give you a history of all important changes that have happened to an object over time.
 

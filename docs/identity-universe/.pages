@@ -7,6 +7,7 @@ arrange:
   - events  
   - organization
   - change-email
+  - licensing
   - auditlog
   - education
   - release
