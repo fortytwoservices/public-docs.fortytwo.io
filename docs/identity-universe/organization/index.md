@@ -1,25 +1,23 @@
 # Organization
 
-Organizations need to manage people who do not arrive through their HR system, such as external hires and contractors. Organization provides workflows to add and maintain these records, place them in the organizational structure, and manage their relationships. It is part of Identity Universe and works with IAM Core: Organization manages its source records, while IAM Core remains the shared data foundation used by the rest of the platform.
+Many organizations need to manage access for people who do not arrive through their HR system, such as external contractors, temporary workers, students, etc. and some organization do not have an HR system at all. The **Organization** section provides functionality to add and maintain these records, place them in the organizational structure, and manage their relationships. It is part of Identity Universe and works with IAM Core: Organization manages its source records, while IAM Core remains the shared data foundation used by the rest of the platform.
 
 ## The records
 
 | Record | What it represents |
 |-|-|
-| **Source org unit** | An organizational unit, with its place in the hierarchy and optional manager, deputies and source data. |
-| **Source person** | The source identity record used in organization workflows, optionally linked to a Core identity. |
-| **Source relationship** | A source person's connection to an org unit, including its relationship type and start and end dates. A source person can have more than one relationship. |
-| **Relationship type** | The rules for a kind of relationship: where it can be used, which identities and org units are in scope, who may act, what person fields are required, and how dates are validated. |
+| **Source org unit** | An organizational unit, with its place in the hierarchy and optional manager, deputies and additional data. |
+| **Source person** | The [person record](./person.md), with properties like firstname, lastname and contact information. The source person object is usually synchronization in [IAM Core](../iam-core/) as a [Core identity](../iam-core/objecttypes/coreidentity.md). |
+| **Source relationship** | A [source person's](./person.md) [relationship](./relationship.md) to an [org unit](../iam-core/objecttypes/coreorgunit.md), including its relationship type and start and end dates. A source person can have more than one relationship. |
+| **Relationship type** | The rules for a kind of [relationship](./relationship.md): for which [org units](../iam-core/objecttypes/coreorgunit.md) it can be used, which identities are in scope, who may act, what person fields are required, and how dates are validated, etc.. |
 
-The distinction between an identity record and a relationship matters. One record may hold different positions in different parts of the organization; details and dates that belong to a position are recorded on each relationship, not on the identity record.
-
-The API represents these records as `SourcePerson` and does not provide a separate identity type. Relationship types configure which person fields are required, while IAM Core connector and sync-rule configuration determines how the source data is mapped.
+The distinction between a [person](./person.md) record and a [relationship](./relationship.md) matters. The [relationship](./relationship.md) hold information about how a [person](./person.md) is connected to an [org unit](../iam-core/objecttypes/coreorgunit.md).
 
 ## How it fits with IAM Core
 
-Organization sends its source org units, people and relationships to an IAM Core connector. The connector and its [sync rules](./sync/syncrules.md) determine how those records are matched and represented as Core objects. A record in Organization does not by itself define the final Core data; that is the job of the IAM Core configuration.
+Organization sends its [source org units](./orgunit.md), [source persons](./person.md) and [relationships](./relationship.md) to an IAM Core connector every 10 minutes. The connector and its [sync rules](./sync/syncrules.md) determine how those records are matched and represented as [Core objects](../iam-core/objecttypes/common.md). A record in Organization does not by itself define the final Core data; that is the job of the IAM Core configuration.
 
-Relationship types use IAM Core collections to limit the identities and org units that can participate in a workflow. This lets the organization define its workflow rules while relying on the shared identity and organizational data in IAM Core.
+[Relationship types](./relationshiptype.md) use IAM Core collections to limit the identities and org units that can participate in a workflow. This lets the organization define its workflow rules while relying on the shared identity and organizational data in IAM Core.
 
 ## A typical workflow
 
