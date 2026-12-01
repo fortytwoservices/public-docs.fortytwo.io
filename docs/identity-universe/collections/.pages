@@ -2,7 +2,6 @@ icon: layers
 title: Collections
 
 arrange:
-  - get-started.md
   - plandesign
   - deployuse
   - api
