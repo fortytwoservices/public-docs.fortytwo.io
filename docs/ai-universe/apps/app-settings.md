@@ -14,7 +14,7 @@ Open an app and choose the **Settings** tab.
 | **Details** | Name, description and department, and the app's **Owner** (**Assign owner**). The owner is named in cost and vulnerability reports. |
 | **Model** | Which model the app uses by default. |
 | **AI agent** | The agent's settings. Most of this is easier from the [Agents](agents.md) tab. |
-| **Keys & passwords** | Secrets the app needs, such as an API key for another system. They are stored in Azure Key Vault, never in the code. |
+| **Keys & passwords** | Secrets the app needs, such as an API key for another system. They are stored in Azure Key Vault, never in the code. See [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault). |
 | **Size & database** | How much computing power the app gets, and its database. |
 | **Rate limit** | How many AI requests the app may make, to protect your budget. |
 | **Cost** | What this app has spent on AI. |

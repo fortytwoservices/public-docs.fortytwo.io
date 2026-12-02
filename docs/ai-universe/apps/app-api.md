@@ -58,3 +58,6 @@ The app's API is a registered API in Entra, like any other. Entra lists the app 
 can be assigned once the app has at least one enabled role or scope. To let another app call it, assign
 that app a role or scope of this app in the **API assignments** section of the calling app's settings.
 See [API assignments](../control-panel/api-assignments.md).
+
+The calling app sends its request through the platform gateway, at
+`/galaxy-api/<app name>/api/v1/`. See [Connect an app to an API](connect-an-api.md#option-3-another-apps-api).
