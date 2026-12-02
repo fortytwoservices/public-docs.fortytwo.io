@@ -1,0 +1,6 @@
+title: Plan and Design
+
+arrange:
+  - patterns.md
+  - signin-and-alias.md
+  - ...
