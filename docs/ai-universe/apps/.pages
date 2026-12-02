@@ -11,3 +11,4 @@ arrange:
   - branding.md
   - app-settings.md
   - app-api.md
+  - connect-an-api.md

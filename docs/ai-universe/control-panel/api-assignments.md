@@ -10,6 +10,8 @@ An assignment gives one app permissions on one enterprise app in your Entra tena
 
 A platform admin assigns the permissions in the control panel. The platform writes them to the required permissions of the app's own app registration in Entra, and stores no copy: Entra is the only record. A tenant admin gives consent in Entra. The app then calls the API directly, with a token for its own identity.
 
+The enterprise app can be Microsoft Graph, another app on the platform, your own API or a vendor's API. To set up your own or a vendor's API in Entra first, see [Connect an app to an API](../apps/connect-an-api.md).
+
 ## Where to find it
 
 Both places are shown to platform admins only.
