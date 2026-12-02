@@ -1,4 +1,4 @@
-# Plan and Design
+# Patterns and history
 
 Change email is used to assign an email address and account name for a user. You can have different patterns for  groups of users, so employees, contractors, and students can have different email addresses.
 
@@ -6,7 +6,7 @@ Patterns for email and account names are associated with a [collection](../../co
 
 ## Patterns
 
-For each collection, you define patterns in the order you want them to be selected. The order patters are evaluated is defined with a priority, where a lower number is higher priority. You define one set of patterns for the Email address and a different set for the account name. For email, you can also select if a pattern is used for userPrincipalName, email address, or both.
+For each collection, you define patterns in the order you want them to be selected. The order patters are evaluated is defined with a priority, where a lower number is higher priority. You define one set of patterns for the Email address and a different set for the account name. For email, you can also select if a pattern is used for userPrincipalName, email address aliases, or both. You would have separate **collection patterns** when the domain should be different, for example, for country-specific domains or employee-type-specific domains (@external.domain.com). This is also used when the employee type specifier is not on the domain but in the accountName or part of the upn-suffix.
 
 A pattern can contain placeholders. This will take information from the user to build the email address and account name.
 

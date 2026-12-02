@@ -10,5 +10,5 @@ This will also grant the following permissions to the application.
 | Required permission | Why? |
 |-|-|
 | User.Read.All | The solution needs to get the details of the user account that signs in, such as firstname, lastname, mailNickname, userPrincipalName and proxyAddresses |
-| GroupMember.Read.All | Because we need to find email pattern groups as documented below |
+| GroupMember.Read.All | *Only used when the feature is used stand-alone outside identity universe* |
 

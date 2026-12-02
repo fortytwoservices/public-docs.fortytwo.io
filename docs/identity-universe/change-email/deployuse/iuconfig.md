@@ -6,8 +6,15 @@ Navigate to **Change email** and **Collection patterns**.
 
 ![Collection patterns](../media/collectionpatterns.png)
 
-You can either create patterns manually from the [design](../plandesign/index.md) you created earlier with +Add patterns or add pre-configured pattern templates with **+Add from template**.
-Select each group of users that should have different email patterns using collections. Then add all email address patterns and account name patterns and save.
+You can either create patterns manually from the [design](../plandesign/index.md) you created earlier with **+Add patterns** or add pre-configured pattern templates with **+Add from template**.
+
+When you add patterns from a template, make sure to fill out your domain name and not leave it blank. If you create the patterns with a blank domain, they cannot be used when creating new users in outbound synchronization. The **{currentsuffix}** placeholder can only be used for existing users.
+
+![](../media/template-withdomain.png)
+
+Select each group of users that should have different email patterns using collections.
+
+Then add all email address patterns and account name patterns and save.
 
 ## Enable email address history and account name history
 
