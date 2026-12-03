@@ -39,6 +39,8 @@ Only needed if licenses are to be removed. Removing a license is done by a secon
 | `LicenseAssignment.ReadWrite.All` | Removing and putting back a direct license |
 | `GroupMember.ReadWrite.All` | Removing and putting back the group membership that gave a license |
 
+A tenant that consented before December 2026 lists these applications under **Enterprise applications** by their former names, **Fortytwo Licensing (read)** and **Fortytwo Licensing (reclaim)**. They are the same applications, so there is nothing to consent to again.
+
 ### Assign the roles
 
 Give administrators **Licensing - administrator** or **Licensing - reader** on the **Fortytwo Universe** enterprise application, as described in [Permissions](../get-started/permissions/index.md).
