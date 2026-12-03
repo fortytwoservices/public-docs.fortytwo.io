@@ -12,11 +12,10 @@ You see Licensing in the menu when you hold the **Licensing - administrator** or
 
 ::::steps
 
-### Consent to Fortytwo Licensing (read)
-
+### Consent to Fortytwo Universe - Licensing - Read
 Licensing reads users, licenses, sign-ins, usage reports, applications and group memberships from your tenant through its own application. A Global Administrator or Privileged Role Administrator consents to it:
 
-[Fortytwo Licensing (read)](https://login.microsoftonline.com/common/adminconsent?client_id=6511886a-300a-466b-8c7b-09539178e242)
+[Fortytwo Universe - Licensing - Read](https://login.microsoftonline.com/common/adminconsent?client_id=6511886a-300a-466b-8c7b-09539178e242)
 
 | Microsoft Graph application permission | Used for |
 | - | - |
@@ -30,11 +29,10 @@ Licensing reads users, licenses, sign-ins, usage reports, applications and group
 | `GroupMember.Read.All` | The groups that give a license |
 | `MailboxSettings.Read` | Shared, room and equipment mailboxes, which are never warned |
 
-### Consent to Fortytwo Licensing (reclaim)
-
+### Consent to Fortytwo Universe - Licensing - Reclaim
 Only needed if licenses are to be removed. Removing a license is done by a second application, so a tenant that only reports and warns never grants write access. Consent to it before you turn on **Allow reclaiming licenses** under **Settings**:
 
-[Fortytwo Licensing (reclaim)](https://login.microsoftonline.com/common/adminconsent?client_id=c928b742-23ab-4c3b-8a5d-65abc8a7529d)
+[Fortytwo Universe - Licensing - Reclaim](https://login.microsoftonline.com/common/adminconsent?client_id=c928b742-23ab-4c3b-8a5d-65abc8a7529d)
 
 | Microsoft Graph application permission | Used for |
 | - | - |
@@ -191,7 +189,7 @@ Under the form, **Last run** says when the policy ran and how many holders it wa
 - A license from a dynamic, synchronized, role-assignable, Microsoft 365 or mail-enabled group, or from a group that gives other licenses too.
 - A license from a group, unless the policy allows group removal.
 - A direct application assignment, and a seat on an external product: those are removed in Entra ID or the vendor's portal.
-- Anything, until **Allow reclaiming licenses** is on under **Settings** and the Fortytwo Licensing (reclaim) application is consented in your tenant.
+- Anything, until **Allow reclaiming licenses** is on under **Settings** and the Fortytwo Universe - Licensing - Reclaim application is consented in your tenant.
 
 These become **Blocked** cases with the reason, so nothing is skipped silently. Shared, room and equipment mailboxes are never warned, and a disabled account gets no warning period.
 
@@ -265,7 +263,7 @@ The jobs menu at the top of every page has a **Licensing** section for anyone wh
 - **Show My licenses to users**: lets people see the licenses they hold on **My licenses** and on their profile. Off by default. Turned off, a person sees only a license that is about to be removed from them, so they can still keep it, and **My licenses** is otherwise not in their menu.
 - **Show license prices to users**: lets people see what each of their licenses costs on **My licenses**. Off by default, since negotiated prices are often confidential.
 - **Show group names to users**: lets people see which groups give them each license on **My licenses**. Off by default, since a group's name can say more than the license does.
-- **Allow reclaiming licenses**: lets policies in Reclaim mode remove licenses; it needs collection and a consented Fortytwo Licensing (reclaim) application. Turned off, every policy only warns, and open warnings that promised a removal are told it will not happen.
+- **Allow reclaiming licenses**: lets policies in Reclaim mode remove licenses; it needs collection and a consented Fortytwo Universe - Licensing - Reclaim application. Turned off, every policy only warns, and open warnings that promised a removal are told it will not happen.
 
 Nothing is saved until you press **Save**. **Discard changes** puts the form back.
 
