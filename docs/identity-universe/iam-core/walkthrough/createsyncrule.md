@@ -2,14 +2,17 @@
 
 It is now time to create sync rules. For HR, we will do this in this order: Org Unit, Person, Employment. We will then create the Entra sync rules.
 
+## Steps
+
 ::::steps
 
 ### Sync rule for Org Unit
+
 Start by going to **Identity Hub**, select your HR connector and select Sync Rules. Select **Org Unit** and click **+New rule**.
 
 In the New rule window, accept the proposed values and click **Start Draft**.
 
-![](./media/syncrule-orgunit-1.png)
+![New rule](./media/syncrule-orgunit-1.png)
 
 Click **+Add Mapping** and add the rules as defined in the table below. Details for the non-obvious flows will follow below.
 
@@ -20,27 +23,27 @@ Click **+Add Mapping** and add the rules as defined in the table below. Details 
 | **REF** Parent | parent |
 | **CONST** OrgUnit | type |
 
-When you select parent, you will get the warning *Incompatible types*. Click the **ƒ Add** button. This will show the expression builder. The expression builder has already suggested that we need a **follow reference** function. In our case, the parent reference is the external ID attribute, so we do not need to enter anything in the **referenced attribute**. Enter **orgUnit** in **Object type**. An empty value in this field would not resolve the reference, so make a habit of always adding the object type. 
+When you select parent, you will get the warning *Incompatible types*. Click the **ƒ Add** button. This will show the expression builder. The expression builder has already suggested that we need a **follow reference** function. In our case, the parent reference is the external ID attribute, so we do not need to enter anything in the **referenced attribute**. Enter **orgUnit** in **Object type**. An empty value in this field would not resolve the reference, so make a habit of always adding the object type.
 
 While we are here, we will show how to test the function to see if it works. At the top, in the box **Test against**, select **Information Technology** and see the result. The guid is the same as the parent (**Corporate**).
 
-![](./media/syncrule-orgunit-preview.png)
+![Preview org unit](./media/syncrule-orgunit-preview.png)
 
 Click **Apply** to save the expression.
 
-![](./media/syncrule-orgunit-2.png)
+![Save expression with org unit](./media/syncrule-orgunit-2.png)
 
 To create a constant flow, select the target attribute **type** and click **ƒ Add**. In Expression Type, change to **Constant** and enter the value **OrgUnit**. Click **Apply** to save.
 
-![](./media/syncrule-orgunit-3.png)
+![Constant flow](./media/syncrule-orgunit-3.png)
 
 After you have created all flows, click **Review and create** to save. Look att the result and confirm with **Create Rule**. The rule has been created but is still inactive and can only join. Click **Rule settings** and change **Enabled** and **Provisioning** to enabled.
 
-![](./media/syncrule-orgunit-4.png)
+![Enable sync rule and provisioning](./media/syncrule-orgunit-4.png)
 
 To see the result, at the very top of the screen click the symbol that looks like a clock (Jobs) and select **Run full synchronization**. After synchronization has completed, navigate to **Identity Explorer**, **Objects**, and **Org unit**. You should see the organization tree.
 
-![](./media/syncrule-orgunit-result.png)
+![See the result for org unit](./media/syncrule-orgunit-result.png)
 
 ### Sync rule for Person
 
@@ -60,7 +63,7 @@ To create the attribute flow for **businessRole**, see [custom attributes](../sy
 
 For **displayName**, create an attribute flow where you use the **Join / Concatenate** function.
 
-![](./media/syncrule-person-1.png)
+![Sync rule for displayname with concatenate](./media/syncrule-person-1.png)
 
 Save the Sync Rule, enable the sync rule and provisioning. Run a full sync. Use Identity Explorer to verify all users have been provisioned as expected.
 
@@ -149,7 +152,7 @@ For the displayName attribute, we will use the ability to paste an expression in
 
 If you save and look at it using a preview, it would look like this:
 
-![](./media/syncrule-employment-preview.png)
+![Sync rule with JSON pasted](./media/syncrule-employment-preview.png)
 
 As you can see, we are following both the references to the person object and the orgUnit object to find values to populate this relationship object.
 
@@ -159,7 +162,7 @@ Save the sync rule, enable it and enable provisioning. Run a fulll sync.
 
 In Identity Explorer, find one user and look at all properties.
 
-![](./media/syncrule-result.png)
+![User in identity explorer](./media/syncrule-result.png)
 
 ### Sync Rule for Entra
 
@@ -179,8 +182,8 @@ Don't forget to enable the sync rule (but do not turn on provisioning) and run a
 
 Go back to your user in identity explorer and ensure everything has joined up and attributes from Entra are visible as well.
 
-![](./media/syncrule-entra-result1.png)
+![Look at user in identity universe](./media/syncrule-entra-result1.png)
 
-![](./media/syncrule-entra-result2.png)
+![Look at user in identity universe](./media/syncrule-entra-result2.png)
 
 ::::

@@ -62,7 +62,7 @@ We also allow for extracting the first *n* characters of the placeholders, throu
 A user that is a member of *Example Group 1* and *Example Group 2*, with the configurations shown below, will get the following options available to them:
 
 | Option | Alias | Sign-in name |
-|-|-|-|
+| - | - | - |
 | {firstname1}.{lastname-1}@contoso.com | Yes | Yes |
 | {firstname1}.{firstname2,1}.{lastname-1}@contoso.com | Yes | Yes |
 | {firstname1}.{lastname-1}@nwtraders.com | Yes | Yes |
@@ -71,25 +71,25 @@ A user that is a member of *Example Group 1* and *Example Group 2*, with the con
 A user that is a member of only *Example Group 1* will get these options:
 
 | Option | Alias | Sign-in name |
-|-|-|-|
+| - | - | - |
 | {firstname1}.{lastname-1}@contoso.com | Yes | Yes |
 | {firstname1}.{firstname2,1}.{lastname-1}@contoso.com | Yes | Yes |
 
 A user that is member of only *Example Group 3* will get these options (will only be able to add aliases):
 
 | Option | Alias | Sign-in name |
-|-|-|-|
+| - | - | - |
 | {firstname1}.{lastname-1}@test.com | Yes | |
 | {firstname1}.{firstname2,1}.{lastname-1}@test.com | Yes | |
 
 A user that is member of *Example Group 1* and *Example Group 3* will get these options:
 
 | Option | Alias | Sign-in name |
-|-|-|-|
+| - | - | - |
 | {firstname1}.{lastname-1}@contoso.com | Yes | Yes |
 | {firstname1}.{firstname2,1}.{lastname-1}@contoso.com | Yes | Yes |
 | {firstname1}.{lastname-1}@test.com | Yes | |
-| {firstname1}.{firstname2,1}.{lastname-1}@test.com | Yes |  |
+| {firstname1}.{firstname2,1}.{lastname-1}@test.com | Yes | |
 
 ## History
 

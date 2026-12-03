@@ -20,6 +20,7 @@ The ChangeEmail agent module is a simple module made for listening to change req
 ## Install the agent
 
 ::::steps
+
 ### Create a certificate
 
 Run the following as administrator:
@@ -148,9 +149,9 @@ Create a scheduled task running as the gMSA that:
 
 - Runs the action `pwsh` with the arguments `-file c:\changeemail\run.ps1`
 - Trigger at startup
-    - Delay 1 minute
-    - Repeat every 5 minutes indefinitely (in order to restart the agent if it fails)
-    - Do not stop task if it runs longer than anything
+  - Delay 1 minute
+  - Repeat every 5 minutes indefinitely (in order to restart the agent if it fails)
+  - Do not stop task if it runs longer than anything
 - Do not run multiple instances
 - Never stop the task if running for a long time
 
@@ -177,5 +178,6 @@ $principal = New-ScheduledTaskPrincipal -UserId "contoso.com\changeemail$" -Logo
 $task.Principal = $principal
 Set-ScheduledTask -InputObject $task
 ```
+
 :::
 ::::

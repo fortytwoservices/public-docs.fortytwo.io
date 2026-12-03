@@ -15,20 +15,20 @@ You decide what is sent, to whom and when, under **Workflows** in Fortytwo Unive
 
 You need:
 
-- an account at one of the supported providers: 
-    - **Twilio**
-    - **LINK Mobility**
-    - **Sveve**
-    - **PSWinCom**
+- an account at one of the supported providers:
+- **Twilio**
+- **LINK Mobility**
+- **Sveve**
+- **PSWinCom**
 - that account's details for sending through its API (see the table below);
 - a person with the **Workflow - administrator** role in Fortytwo Universe, to add the connection and build the workflows (see [Permissions](../../get-started/permissions/index.md)).
 
 | Provider | What you need from the provider |
-|-|-|
+| - | - |
 | Twilio | Your Account SID, and an API key: its SID and its secret. You create the API key in the Twilio Console. |
 | LINK Mobility | The address, username, password, platform ID and platform partner ID that LINK Mobility's support gave you. |
 | Sveve | Your username and your API password. The API password is under API in Sveve's own pages, and is not the password you sign in with. |
-| PSWinCom | [ClientID and password for the API](https://wiki.pswin.com/Gateway%20XML%20API.ashx).  |
+| PSWinCom | [ClientID and password for the API](https://wiki.pswin.com/Gateway%20XML%20API.ashx). |
 
 ## Add an SMS connection
 
@@ -41,7 +41,7 @@ A connection is added once. Workflows then choose it by name.
 ![The form for a new SMS connection](../media/workflow-sms-connection.png)
 
 | | |
-|-|-|
+| - | - |
 | **Name** | What the connection is called where a workflow chooses it. |
 | **Provider** | Twilio, LINK Mobility, Sveve or PSWinCom. The fields further down change to what that provider needs. |
 | **Kind of sender** and **Sender** | What the SMS comes from. A name is up to 11 letters (a to z), digits and spaces, and nobody can answer it. A phone number is written with a plus and the country code. Some providers also take a short number, or a sender you have set up with them, such as a Twilio Messaging Service. |
@@ -106,7 +106,7 @@ The SMS goes out when the account arrives, and people without a private mobile n
 What your provider answers is in the **audit log** in Fortytwo Universe, as **Message not delivered** with the number and one of these reasons:
 
 | Reason | What it means |
-|-|-|
+| - | - |
 | The SMS provider refused the SMS | The provider said no, for example because the number is not a mobile number or your account may not send to that country. The provider's own words are shown. |
 | The SMS connection is not there, or its credentials are not accepted | The connection was disconnected, or the provider no longer accepts the password or key. Edit the connection and type the new one. |
 | The provider did not answer, so it is not known whether the SMS was sent | The SMS may or may not have gone out. It was not sent again. |

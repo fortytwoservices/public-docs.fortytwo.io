@@ -3,7 +3,7 @@
 In order for you as an organization to be able to delegate only the minimum required permissions to both your end users, but also your administrators, Fortytwo Universe has lots of roles available, both for users, agents and applications. There are several types of roles available in the system:
 
 | Role | Where? |
-|-|-|
+| - | - |
 | Global user roles | Managed in your Entra ID, carried in the user's access token |
 | Global application roles | Managed your in Entra ID, carried in the user's access token |
 | Service specific user roles | Managed under specific services, such as [Education](../../education/index.md) having an option to delegate [identities](../../iam-core/objecttypes/coreidentity.md) and [collections](../../collections/index.md) permissions to org units. |
@@ -13,7 +13,7 @@ In order for you as an organization to be able to delegate only the minimum requ
 ## User roles
 
 | Role | Purpose |
-|-|-|
+| - | - |
 | Bytt.Email - administrator | Grants access to managing email settings, such as email patterns |
 | Bytt.Email - reader | Grants access to read email settings, such as email patterns |
 | Bytt.Email - user | Grants the user access to change their email address and alias |
@@ -35,7 +35,7 @@ In order for you as an organization to be able to delegate only the minimum requ
 
 ### How to assign
 
-To assign users access to Identity Universe, you configure this in your own Entra ID. 
+To assign users access to Identity Universe, you configure this in your own Entra ID.
 
 We recommend using Entra security groups for assigning these roles to make access management easier.
 
@@ -48,7 +48,7 @@ We recommend using Entra security groups for assigning these roles to make acces
     ![Fortytwo Universe assignments](media/fortytwouniverseassignments.png)
 
 1. Click **User and groups** and select a group and choose **Select**. Then click **Select a role** and **Select**. To add the permission click **Assign**. To assign multiple roles repeat the process for the same group and add additional permission.
-   
+
     ![Fortytwo Universe add group/role](media/fortytwouniverseaddrole.png)
 
 :::tip[PIM for Groups]
@@ -65,8 +65,8 @@ remove-item 1.ps1
 $roles | ? allowed_member_types -contains "Application" | ? state -eq "prod" |% {"| $($_.value.padright(60)) | $($_.description.padright(200)) |"} | sort  | Set-Clipboard
 -->
 
-| Role | Purpose |
-|-|-|
+| Role                                                         | Purpose                                                                                                                                                                                                  |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | changeemail.accountname.generate.all                         | Grants the ability to generate an account name for an existing user or a new identity, without it being saved anywhere. Primarily used for user provisioning or testing email patterns.                  |
 | changeemail.accountnamehistory.read.all                      | Grants the ability to read all account name history.                                                                                                                                                     |
 | changeemail.accountnamehistory.readwrite.all                 | Grants the ability to read and write all account name history.                                                                                                                                           |
@@ -117,19 +117,19 @@ Techincal explanation on how to sign in with an app registration, creating it et
 
 ![alt text](media/image.png)
 
-2. Under **APIs my organization uses**, locate **Fortytwo Universe**, with app id **2808f963-7bba-4e66-9eee-82d0b178f408**
+1. Under **APIs my organization uses**, locate **Fortytwo Universe**, with app id **2808f963-7bba-4e66-9eee-82d0b178f408**
 
 ![alt text](media/image-1.png)
 
-3. Select **Application permissions** and the permissions you need before clicking **Add permission**
+1. Select **Application permissions** and the permissions you need before clicking **Add permission**
 
 ![alt text](media/image-2.png)
 
-4. Click **Grant admin consent**
+1. Click **Grant admin consent**
 
 ![alt text](media/image-3.png)
 
-Your application can now access the Fortytwo Universe API by requesting an access token for the scope **https://api.fortytwo.io/.default**
+Your application can now access the Fortytwo Universe API by requesting an access token for the scope **<https://api.fortytwo.io/.default>**
 
 ### How to assign - Managed service identity
 
@@ -137,14 +137,14 @@ Microsoft has not made it easy to add application permissions to Managed Service
 
 1. Make sure your last open browser is signed into the Azure Portal as a global administrator or application administrator.
 
-2. Run the below PowerShell to sign in
+1. Run the below PowerShell to sign in
 
 ```PowerShell
 Install-Module EntraIDAccessToken -Scope CurrentUser
 Add-EntraIDInteractiveUserAccessTokenProfile
 ```
 
-3. Locate the **object id** of your Managed Service Identity and run the below code in PowerShell:
+1. Locate the **object id** of your Managed Service Identity and run the below code in PowerShell:
 
 ```PowerShell
 New-EntraIDAppPermission -ResourceApplicationId 2808f963-7bba-4e66-9eee-82d0b178f408 -Permission iam-core.identity.read.all -ObjectId (Read-Host -Prompt "Object ID of MSI")
@@ -152,6 +152,6 @@ New-EntraIDAppPermission -ResourceApplicationId 2808f963-7bba-4e66-9eee-82d0b178
 
 ![alt text](media/image-4.png)
 
-4. After this, you should see the permission listed on the MSI:
+1. After this, you should see the permission listed on the MSI:
 
 ![alt text](media/image-5.png)

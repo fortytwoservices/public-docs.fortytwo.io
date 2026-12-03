@@ -5,7 +5,7 @@ There are two dedicated demo data connectors for a non-existing Norwegian munici
 ## Configuration inputs
 
 | Input | Description | Example value |
-|-|-|-|
+| - | - | - |
 | relativedate | A relative date for all start and end dates. Must be written as `yyyy-mm-dd`. | 2026-08-01 |
 
 ## Creating a connector using PowerShell
@@ -26,7 +26,7 @@ Write-Host "Created with id $($Connector.id)"
 ## Connector object types
 
 | Object type | Contents |
-|-|-|
+| - | - |
 | person | The people of the municipality |
 | position | Their employments, referencing a person and a department |
 | department | The organizational tree |

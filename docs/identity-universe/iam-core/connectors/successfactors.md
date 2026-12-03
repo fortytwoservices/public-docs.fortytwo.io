@@ -5,7 +5,7 @@ A [first party connector](./index.md#first-party-connector) that imports people,
 ## Configuration inputs
 
 | Input | Kind | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | baseurl | Configuration | Yes | The SuccessFactors API endpoint for your instance, for example `https://api4.successfactors.com/odata/v2`. |
 | clientid | Configuration | Yes | The API key registered in SuccessFactors. |
 | companyid | Configuration | Yes | The SuccessFactors company id. |
@@ -71,7 +71,7 @@ If a required input for the chosen flow is missing, the import fails immediately
 The connector object types are the SuccessFactors entity names, so they keep their original casing.
 
 | Object type | External id | Contents |
-|-|-|-|
+| - | - | - |
 | User | `userId` | User accounts |
 | PerPerson | `personIdExternal` | People |
 | PerPersonal | `personIdExternal` | Personal details, as of the current date |

@@ -6,7 +6,10 @@ In Identity Universe, there is fundamental support for having multiple employmen
 
 There is also an Entra tenant. We will connect to it and read users from it so they can sign in to the portal.
 
+## Steps
+
 ::::steps
+
 ### Create an Entra app and create connector
 
 To authenticate with Identity Universe, you will need an Entra app. Follow the [setup steps in connector API](../api/connector-api.md#setting-up). Also create the connector itself in these steps and use the name **My HR system**.
@@ -69,7 +72,7 @@ At the end of this, you should have two connectors with data. The next step is t
 :::warning[No secrets in clear text]
 Obviously you should not put your secrets in clear text in scripts in a production environment.
 An option for securely storing credentials can be found here:
-https://practical365.com/saving-credentials-for-office-365-powershell-scripts-and-scheduled-tasks
+[Saving Credentials for Office 365 PowerShell Scripts and Scheduled Tasks](https://practical365.com/saving-credentials-for-office-365-powershell-scripts-and-scheduled-tasks)
 :::
 
 ``` Powershell

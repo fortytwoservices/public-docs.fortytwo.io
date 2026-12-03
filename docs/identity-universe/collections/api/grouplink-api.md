@@ -3,6 +3,7 @@
 [Swagger](https://api.fortytwo.io/group-link/swagger/index.html)
 
 ## Authentication
+
 Refer to [Authentication with PowerShell](../../iam-core/api/authentication-powershell.md) for details on how to obtain an access token.
 
 ```PowerShell
@@ -22,7 +23,7 @@ Group Link answers to the collections roles. A link is a property of a collectio
 Can only be assigned to users:
 
 | Role | Role value | Granted access |
-|------|------------|----------------|
+| - | - | - |
 | Collection - Administrator | collection_criteria_definition-administrator | Full access to group links |
 
 ### Applications
@@ -30,7 +31,7 @@ Can only be assigned to users:
 Can only be assigned to applications:
 
 | Role | Role value | Granted access |
-|------|------------|----------------|
+| - | - | - |
 | collections-criteria.criteria.read.all | collections-criteria.criteria.read.all | Read links, preview, and read sync jobs |
 | collections-criteria.criteria.readwrite.all | collections-criteria.criteria.readwrite.all | The above, plus create, update, delete and trigger a sync |
 
@@ -47,7 +48,7 @@ Everything is under `https://api.fortytwo.io/group-link/beta`, and every respons
 On failure, `error` carries the reason and `isSuccess` is `false`.
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `POST` | `/group-links` | Create a link. Queues its first sync. |
 | `GET` | `/group-links/{id}` | One link, by link id |
 | `GET` | `/group-links/by-collection/{collectionId}` | The link for a collection |
@@ -90,7 +91,7 @@ Returns the new link's id, and queues its first synchronization.
 The collection and the group are both checked before the link is created, so a link that exists is a link that can work:
 
 | Status | Meaning |
-|-|-|
+| - | - |
 | `400` | `collectionId` or `entraGroupId` is empty, or the collection does not exist |
 | `403` | The group does not exist, cannot be written, or is a [group type that cannot be linked](../plandesign/group-link-entraid.md#groups-that-cannot-be-linked) |
 | `409` | That Entra ID group is already linked to a collection |
@@ -131,7 +132,7 @@ Preview does not need an existing link, so it works as a dry run before linking 
 
 ### Trigger a synchronization
 
-```
+```http
 POST /group-link/beta/group-links/{collectionId}/sync
 ```
 
@@ -164,7 +165,7 @@ Accepted means queued, not finished. Poll the job to find out what happened.
 ```
 
 | Field | |
-|-|-|
+| - | - |
 | `type` | `ManualSync`, `LinkCreated` or `ScheduledSweep` — see [when a link synchronizes](../plandesign/group-link-entraid.md#when-a-link-synchronizes) |
 | `status` | `Queued`, `Running`, `Succeeded` or `Failed` |
 | `attempts` | A failed job is retried up to three times before it stays failed |

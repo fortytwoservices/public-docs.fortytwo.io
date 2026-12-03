@@ -5,7 +5,7 @@ Many organizations need to manage access for people who do not arrive through th
 ## The records
 
 | Record | What it represents |
-|-|-|
+| - | - |
 | **Source org unit** | An organizational unit, with its place in the hierarchy and optional manager, deputies and additional data. |
 | **Source person** | The [person record](./person.md), with properties like firstname, lastname and contact information. The source person object is usually synchronization in [IAM Core](../iam-core/) as a [Core identity](../iam-core/objecttypes/coreidentity.md). |
 | **Source relationship** | A [source person's](./person.md) [relationship](./relationship.md) to an [org unit](../iam-core/objecttypes/coreorgunit.md), including its relationship type and start and end dates. A source person can have more than one relationship. |

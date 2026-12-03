@@ -12,9 +12,9 @@ If you have student accounts in Active Directory, this is the guide for you, as 
 
 > **Note:** If the server is on Azure, you should not create an app registration, but instead use a managed service identity
 
-1. If you have not already consented to Fortytwo Universe, go to: https://login.microsoftonline.com/common/adminconsent?client_id=2808f963-7bba-4e66-9eee-82d0b178f408
+1. If you have not already consented to Fortytwo Universe, go to: [grant admin consent for Fortytwo Universe](https://login.microsoftonline.com/common/adminconsent?client_id=2808f963-7bba-4e66-9eee-82d0b178f408)
 
-2. Run the following in PowerShell on the server **as administrator**
+1. Run the following in PowerShell on the server **as administrator**
 
 ```PowerShell
 $Certificate = New-SelfSignedCertificate -Subject "studentpasswordagent" -NotAfter (Get-Date).AddYears(100)
@@ -22,25 +22,25 @@ $Certificate = New-SelfSignedCertificate -Subject "studentpasswordagent" -NotAft
 Write-Host "" "Thumbprint:       $($Certificate.ThumbPrint)" "Certificate file: studentpasswordagent-$($env:COMPUTERNAME).cer" "" -Separator "`n"
 ```
 
-2. In **Entra ID**, go to **App registrations** and click **New registration**
+1. In **Entra ID**, go to **App registrations** and click **New registration**
 
-3. Give it a name and create **Register**
+1. Give it a name and create **Register**
 
-4. Note down the **Client ID** and **Tenant ID**:
+1. Note down the **Client ID** and **Tenant ID**:
 
 ![Screenshot](media/image-7.png)
 
-5. Under **Certificates & secrets** upload the certificate file created above
+1. Under **Certificates & secrets** upload the certificate file created above
 
 ![Screenshot](media/image-8.png)
 
-6. Under **API permissions**, click **Add a permission**, select **APIs my organization uses** and locate **Fortytwo Universe**
+1. Under **API permissions**, click **Add a permission**, select **APIs my organization uses** and locate **Fortytwo Universe**
 
 ![alt text](media/image-9.png)
 
-7. Under **Application permissions** check **education.studentpasswordrequest.process.all** and click *Add permissions**.
+1. Under **Application permissions** check **education.studentpasswordrequest.process.all** and click *Add permissions**.
 
-8. Click **Grant admin consent**
+1. Click **Grant admin consent**
 
 ![alt text](media/image-10.png)
 
@@ -99,19 +99,19 @@ dsacls "OU=Sales,DC=contoso,DC=com" /I:S /G "contoso.com\studentpasswordagent$:r
 
 Run **certlm.msc**, locate the **studentpasswordagent** certificate under **Personal** certificates, and **Manage private keys**
 
-![](media/20250922140138.png)
+![Manage Private Keys](media/20250922140138.png)
 
 Locate the gMSA you created, and grant **Full control**
 
-![](media/20250922134853.png)
+![Full control to gMSA](media/20250922134853.png)
 
 ### Grant permission to Log on as a batch job
 
-![](media/20250922134729.png)
+![Grant permission to run as batch job](media/20250922134729.png)
 
 ### Create scheduled task for the agent
 
-3. Create a scheduled task running as the gMSA that:
+1. Create a scheduled task running as the gMSA that:
     - Runs the action ```pwsh``` with the arguments ```-file c:\studentpasswordagent\run.ps1```
     - Trigger at startup
         - Delay 1 minute
@@ -122,15 +122,15 @@ Locate the gMSA you created, and grant **Full control**
 
 Typical configuration:
 
-![](media/20250926093225.png)
+![Scheduled Task 1](media/20250926093225.png)
 
-![](media/20250926093723.png)
+![Scheduled Task 2](media/20250926093723.png)
 
-![](media/20250926093734.png)
+![Scheduled Task 3](media/20250926093734.png)
 
-![](media/20250926093754.png)
+![Scheduled Task 4](media/20250926093754.png)
 
-![](media/20250926093823.png)
+![Scheduled Task 4](media/20250926093823.png)
 
 Having trouble with adding the task as a gMSA? Create the task running as your own user acocunt first, and update the task using PowerShell:
 

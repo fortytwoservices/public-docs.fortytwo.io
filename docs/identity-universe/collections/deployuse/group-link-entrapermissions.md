@@ -1,9 +1,10 @@
-#  Group Link Entra write permissions
+# Group Link Entra write permissions
 
 The Group Provisioning app needs explicit write permissions to update group membership. You can grant these permissions in several ways:
--	[Make the Group Provisioning app the group owner](#make-the-group-provisioning-app-the-group-owner)
--	[Create an Administrative Unit where the Group Provisioning app can manage members](#create-an-administrative-unit)
--	[Grant the Group Provisioning app the GroupMember.ReadWrite.All permission](#grant-the-groupmemberreadwriteall-permission)
+
+- [Make the Group Provisioning app the group owner](#make-the-group-provisioning-app-the-group-owner)
+- [Create an Administrative Unit where the Group Provisioning app can manage members](#create-an-administrative-unit)
+- [Grant the Group Provisioning app the GroupMember.ReadWrite.All permission](#grant-the-groupmemberreadwriteall-permission)
 
 Select one option that suits you.
 
@@ -21,23 +22,23 @@ Entra does not allow dynamic queries on admin units targeting groups. It is not 
 
 In Microsoft Entra admin center, navigate to **Roles & admins** and **Admin units**. Click **+Add**.
 
-![](../media/au-1.png)
+![Add admin unit](../media/au-1.png)
 
 Give your admin unit a descriptive name and click **Review + create**. Click **Review + create** again without adding any roles (enterprise applications can't be assigned permissions at create). Click **Create**.
 
-![](../media/au-2.png)
+![Create admin unit](../media/au-2.png)
 
 Go to **Roles and administrators** and click **Groups Administrator**.
 
-![](../media/au-3.png)
+![Roles and administrators](../media/au-3.png)
 
 Click **+Add assignments** and search for the app **Fortytwo universe - Group Provisioning**. Click **Add**.
 
-![](../media/au-4.png)
+![Add assignment](../media/au-4.png)
 
 Under **Groups**, click **+Add** and add all groups Fortytwo universe should be able to manage.
 
-![](../media/au-5.png)
+![Select groups](../media/au-5.png)
 
 ## Grant the GroupMember.ReadWrite.All permission
 

@@ -8,7 +8,7 @@ A [first party connector](./index.md#first-party-connector) that imports people 
 ## Configuration inputs
 
 | Input | Kind | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | accesstoken | Secret | Yes | An Alexis HR API access token. Created in Alexis HR, and sent as a bearer token on every request. |
 
 There is nothing else to configure — the API host is fixed, so no hostname, client id or client secret is needed.
@@ -37,7 +37,7 @@ A newly created connector sits in the state `Created` until the first party conn
 Each import is a full export of the following resources. The external id of each object is the Alexis HR `id`.
 
 | Object type | Contents |
-|-|-|
+| - | - |
 | employee | People |
 | employment | Employments held by people |
 | employment-type | The employment type reference data |

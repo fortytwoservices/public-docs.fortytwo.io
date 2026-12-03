@@ -15,7 +15,7 @@ All API endpoints requires some kind of authorization.
 Can only be assigned to users:
 
 | Role | Role value | Granted access |
-|------|------------|----------------|
+| - | - | - |
 | Collection - Administrator | collection_criteria_definition-administrator | Full access to collections |
 
 ### Applications
@@ -23,7 +23,7 @@ Can only be assigned to users:
 Can only be assigned to applications:
 
 | Role                                        |  Role value | Granted access |
-|---------------------------------------------|-------------|----------------|
+| - | - |
 | collections-criteria.criteria.read.all      | collections-criteria.criteria.read.all | Read all criteria definitions and all results. |
 | collections-criteria.criteria.readwrite.all | collections-criteria.criteria.readwrite.all | Read and write all criteria definitions and read all results. |
 
@@ -32,7 +32,7 @@ Can only be assigned to applications:
 There are three route prefixes, all under `https://api.fortytwo.io`:
 
 | Prefix | Covers |
-|-|-|
+| - | - |
 | `/collections/beta` | Reading across both kinds of collection |
 | `/collections-criteria/beta` | Managing [criteria collections](../plandesign/criteria.md) |
 | `/collections-joinable/beta` | Managing [joinable collections](../plandesign/joinable.md) and their membership requests |
@@ -48,7 +48,7 @@ Every response is wrapped in an envelope:
 Read-only, and covers criteria and joinable collections together.
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `GET` | `/collections/beta` | List all collections. Optional `objectType` query parameter. |
 | `GET` | `/collections/beta/search` | Search by `tags` and `attributes`. Attributes are given as `key:value`. |
 | `GET` | `/collections/beta/{collectionId}` | A single collection |
@@ -61,7 +61,7 @@ Read-only, and covers criteria and joinable collections together.
 ### Criteria collections
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `GET` | `/collections-criteria/beta` | List |
 | `POST` | `/collections-criteria/beta` | Create. Returns the new id. |
 | `GET` | `/collections-criteria/beta/{id}` | Get one |
@@ -110,7 +110,7 @@ It responds with `preview`, `added` and `removed`. See [previewing](../plandesig
 ### Joinable collections
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `GET` | `/collections-joinable/beta` | List |
 | `POST` | `/collections-joinable/beta` | Create |
 | `GET` | `/collections-joinable/beta/{id}` | Get one |
@@ -135,7 +135,7 @@ Adding or removing members directly takes IAM Core identity ids:
 All under `/collections-joinable/beta/membership-requests`. These are the endpoints behind the request and approval experience in the web interface.
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `POST` | `/{collectionId}/submit` | Ask to join |
 | `POST` | `/{collectionId}/submit-on-behalf` | A manager asks on behalf of a direct report |
 | `GET` | `/{collectionId}` | Requests for a collection |

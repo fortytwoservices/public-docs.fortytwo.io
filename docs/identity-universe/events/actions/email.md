@@ -54,6 +54,7 @@ To change a sender's name, select **Rename**. The address cannot be changed: rem
 ## Send an email from a workflow
 
 ::::steps
+
 ### Create the workflow
 
 In Fortytwo Universe, open **Administration** > **Workflows** and create a workflow, or edit one. Choose its trigger as usual.
@@ -97,7 +98,7 @@ The subject can be up to 150 characters, the message up to 4,000 and the button 
 Fortytwo Universe tries again when Microsoft 365 is busy or unavailable: up to twelve times, spread over half an hour or more. When it gives up, the email is recorded as not delivered, with the reason:
 
 | Reason | What to do |
-|-|-|
+| - | - |
 | Microsoft 365 refused the email, because the application has not been consented to | An administrator consents to **Fortytwo Universe - Workflows** (see [Grant access](./grant-access-to-send-emails-through-microsoft-365.md)) |
 | Microsoft 365 refused the email, because the application is not allowed to send from this mailbox | Allow the mailbox, or correct **Send from** in the workflow. A new permission can take up to two hours to apply |
 | Microsoft 365 refused the email, because the sender's mailbox was not found | Correct **Send from** in the workflow |

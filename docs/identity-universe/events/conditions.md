@@ -22,7 +22,7 @@ Every step, whether a webhook, a Teams message, a Slack message or an email, end
 Select **Add condition** and fill in:
 
 | | |
-|-|-|
+| - | - |
 | **Value from the event** | The name of a value the event carries. These are the names a message uses between `{{` and `}}`, written here without the braces. The field suggests the values of the event you chose. |
 | **Comparison** | **is empty**, **is not empty**, **is one of** or **is none of**. |
 | **Values to compare with** | For the last two comparisons. Type a value and press Enter, as many times as you need. |

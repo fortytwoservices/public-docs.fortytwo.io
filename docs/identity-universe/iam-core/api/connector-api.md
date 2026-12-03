@@ -18,7 +18,7 @@ An API based connector is tied to exactly one Entra ID application registration,
     ```PowerShell
     Add-EntraIDInteractiveUserAccessTokenProfile -Profile "Default" -TenantId "TENANTID" -ClientId "68bf2f1d-b9e1-4477-8b90-81314861f05f" -Scope https://api.fortytwo.io/.default 
     ```
-    
+
 4. **Create the connector** from the `API` template, giving it the application's client id:
 
     ```PowerShell
@@ -38,7 +38,7 @@ The connector will only accept writes from that exact application. If a call is 
 
 ## Authenticate and Connect
 
-Get a token for the scope `https://api.fortytwo.io/.default` using the client credentials flow, and send it as a bearer token. 
+Get a token for the scope `https://api.fortytwo.io/.default` using the client credentials flow, and send it as a bearer token.
 
 See [authentication with PowerShell](connector-powershell-module.md#authenticate-and-connect) for how to do this with PowerShell.
 
@@ -64,7 +64,7 @@ Everything in a connector space is a connector object:
 ```
 
 | Field | Description |
-|-|-|
+| - | - |
 | `externalId` | The identifier this object has in the source system. Required. |
 | `objectType` | The kind of object, for example `person`, `position` or `department`. Required, and freely chosen by you. |
 | `data` | Arbitrary JSON. Nested objects and arrays are preserved exactly as you send them. |
@@ -82,7 +82,7 @@ Two constraints matter when choosing property names in `data`:
 ### Endpoints
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `GET` | `/sync/connectors/{connectorId}/data` | Everything currently in the connector space |
 | `POST` | `/sync/connectors/{connectorId}/data` | Create an object |
 | `GET` | `/sync/connectors/{connectorId}/data/{objectType}/{externalId}` | One object, by the identifiers you gave it |
@@ -105,7 +105,7 @@ A few behaviours worth knowing:
 
 Looking an object up by the identifiers you already have avoids keeping a map of your own ids to IAM Core ids:
 
-```
+```html
 GET /iamcore/beta/sync/connectors/{connectorId}/data/person/12345
 ```
 

@@ -6,7 +6,10 @@ description: Assigning access to the Change Email feature is done by locating th
 
 In these steps, we will grant all users access to the self-service page. You might want to change this and only include your test users initially.
 
+## Steps
+
 ::::steps
+
 ### Locate the Fortytwo Universe app
 
 In Entra under **Enterprise Apps**, locate **Fortytwo universe**.

@@ -36,7 +36,7 @@ from overwriting changes made by someone else.
 Other problems affect only one record, and the rest of the run continues:
 
 | Problem | Result |
-|-|-|
+| - | - |
 | A rule is faulty | The affected detail is left empty. |
 | A record matches more than one IAM Core object | The ambiguous record is flagged rather than choosing an object. |
 | A link cannot be resolved | The broken link is cleaned up. |

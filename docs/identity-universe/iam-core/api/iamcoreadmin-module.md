@@ -49,7 +49,7 @@ The application or user behind the token needs the appropriate roles — see [au
 ### Connectors
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Get-IAMCoreConnectorTemplate` | List the available connector templates. |
 | `New-IAMCoreConnector` | Create a connector from a template. |
 | `Get-IAMCoreConnector` | List connectors, or get one by `-Id`. |
@@ -60,7 +60,7 @@ The application or user behind the token needs the appropriate roles — see [au
 ### Connector data
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Find-IAMCoreConnectorDataObject` | Search a connector space. Takes `-ConnectorId`, `-ConnectorObjectType` and an optional `-SearchValue`. |
 | `Get-IAMCoreConnectorDataObjectSyncPreview` | Show what synchronizing one object would do, without writing anything. |
 | `Start-IAMCoreConnectorDataObjectSync` | Synchronize a single object. |
@@ -69,7 +69,7 @@ The application or user behind the token needs the appropriate roles — see [au
 ### Sync rules
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Get-IAMCoreSyncRule` | List sync rules, or get one by `-Id`. |
 | `New-IAMCoreSyncRule` | Create a sync rule. |
 | `Set-IAMCoreSyncRule` | Update a sync rule. Only the parameters you supply change. |
@@ -82,7 +82,7 @@ See [sync rules](../sync/syncrules.md#managing-sync-rules-with-powershell) for w
 ### Core objects
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Get-IAMCoreIdentity` | List identities, or get one by `-Id`. |
 | `Get-IAMCoreRelationship` | List relationships, or get one by `-Id`. |
 | `Get-IAMCoreOrgUnit` | List org units, or get one by `-Id`. Add `-IncludeParents` to walk up the tree. |
@@ -113,7 +113,7 @@ Find-IAMCoreRelationship -Text "Sykepleier"
 `-Text` must be between 3 and 100 characters, and at most 100 results come back, so this is a lookup rather than a way to enumerate. Which attributes are searched depends on the object type:
 
 | Object type | Matched exactly | Matched on a substring |
-|-|-|-|
+| - | - | - |
 | Identity | `nin`, `entraObjectId`, `entraOnPremisesSamAccountName` | `displayName`, `email`, `entraUserPrincipalName` |
 | OrgUnit | `externalId` | `displayName`, `email` |
 | Relationship | `employeeId` | `title` |
@@ -142,7 +142,7 @@ Get-IAMCoreRelationship |
 ### Sync jobs
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `New-IAMCoreSyncJob` | Queue a job. `-JobType` is `FullSyncTenant` (default) or `ConnectorImport` with a `-ConnectorId`. |
 | `Get-IAMCoreSyncJob` | List jobs, or get one by `-Id`. |
 | `Wait-IAMCoreSyncJob` | Block until a job finishes. `-TimeoutMinutes` defaults to 30, `-Sleep` to 5 seconds. |

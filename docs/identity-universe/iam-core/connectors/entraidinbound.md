@@ -10,6 +10,7 @@ It is expected that you already have an inbound HR connector configured and runn
 - [Admin consent our read access app](https://login.microsoftonline.com/common/adminconsent?client_id=2fcb40bf-98fd-499c-b47f-935aaa071984)
 
 ## Create connector
+
 You can create the connector either in the [Identity Universe Portal](#create-connector-in-the-identity-universe-portal) or with [PowerShell](#create-connector-using-powershell).
 
 ### Create connector in the Identity Universe Portal
@@ -24,7 +25,7 @@ You can create the connector either in the [Identity Universe Portal](#create-co
     ![Entra ID inbound connector step 2](./media/EntraID-AddConnector2.png)
 
 4. Confirm the connector settings and click **Create connector**.
-    
+
     ![Entra ID inbound connector step 3](./media/EntraID-AddConnector3.png)
 
 ### Create connector using PowerShell

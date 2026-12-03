@@ -32,7 +32,7 @@ Sections below cover each of these in turn.
 ## Anatomy of a sync rule
 
 | Property | Type | Description |
-|-|-|-|
+| - | - | - |
 | `name` | string | The name of the sync rule. Must be unique within the tenant. |
 | `description` | string | Optional free-text documentation of what the rule is for. |
 | `connectorId` | guid | The connector this rule reads from. |
@@ -167,7 +167,7 @@ An existing join always beats provisioning: if a core object was found, no new o
 `inboundAttributeFlows` is the list of values the rule writes. Each flow has a type matching the type of the target attribute, a `targetAttributeName`, and a `value` [expression](syncrule-expressions.md).
 
 | Flow `$type` | Writes to | Extra properties |
-|-|-|-|
+| - | - | - |
 | `string` | String attributes | `joinPriority` (makes it a join flow) |
 | `boolean` | Boolean attributes | |
 | `datetime` | Date/time attributes | |
@@ -193,31 +193,31 @@ Note the `names/firstname` path — nested connector data is addressed with `/`.
 
 The target attribute must exist on the core object type, and its type must match the flow type. Saving a rule with an invalid target fails with a validation error.
 
-=== "Identity"
+#### Identity
 
-    | Flow type | Valid target attributes |
-    |-|-|
-    | `string` | `id` (join only), `nin`, `displayName`, `firstName`, `lastName`, `mobile`, `privateMobile`, `email`, `privateEmail`, `countryCode`, `entraObjectId`, `entraUserPrincipalName`, `entraOnPremisesSamAccountName`, `entraOnPremisesDistinguishedName`, `anchor1`–`anchor9`, `custom/*` |
-    | `boolean` | `entraOnPremisesSyncEnabled` |
-    | `reference` | `primaryRelationship` |
+| Flow type | Valid target attributes |
+| --- | --- |
+| `string` | `id` (join only), `nin`, `displayName`, `firstName`, `lastName`, `mobile`, `privateMobile`, `email`, `privateEmail`, `countryCode`, `entraObjectId`, `entraUserPrincipalName`, `entraOnPremisesSamAccountName`, `entraOnPremisesDistinguishedName`, `anchor1`–`anchor9`, `custom/*` |
+| `boolean` | `entraOnPremisesSyncEnabled` |
+| `reference` | `primaryRelationship` |
 
-=== "Relationship"
+#### Relationship
 
-    | Flow type | Valid target attributes |
-    |-|-|
-    | `string` | `id` (join only), `title`, `employeeId`, `type`, `subType`, `positionCode`, `officeLocation`, `category`, `anchor1`–`anchor9`, `custom/*` |
-    | `datetime` | `startDate`, `endDate` |
-    | `reference` | `orgUnit`, `identity`, `manager` |
-    | `multivaluedstring` | `costCenters` |
+| Flow type | Valid target attributes |
+| --- | --- |
+| `string` | `id` (join only), `title`, `employeeId`, `type`, `subType`, `positionCode`, `officeLocation`, `category`, `anchor1`–`anchor9`, `custom/*` |
+| `datetime` | `startDate`, `endDate` |
+| `reference` | `orgUnit`, `identity`, `manager` |
+| `multivaluedstring` | `costCenters` |
 
-=== "OrgUnit"
+#### OrgUnit
 
-    | Flow type | Valid target attributes |
-    |-|-|
-    | `string` | `id` (join only), `displayName`, `type`, `subType`, `email`, `legalIdentifier`, `address`, `postalCode`, `city`, `educationStatus`, `educationSchoolYear`, `educationLanguage`, `educationCourse`, `educationSourcedId`, `externalId`, `anchor1`–`anchor9`, `custom/*` |
-    | `datetime` | `educationStartDate`, `educationEndDate` |
-    | `reference` | `parent`, `manager`, `deputies` |
-    | `multivaluedstring` | `educationGrades`, `educationSubjectCodes`, `educationCodes` |
+| Flow type | Valid target attributes |
+| --- | --- |
+| `string` | `id` (join only), `displayName`, `type`, `subType`, `email`, `legalIdentifier`, `address`, `postalCode`, `city`, `educationStatus`, `educationSchoolYear`, `educationLanguage`, `educationCourse`, `educationSourcedId`, `externalId`, `anchor1`–`anchor9`, `custom/*` |
+| `datetime` | `educationStartDate`, `educationEndDate` |
+| `reference` | `parent`, `manager`, `deputies` |
+| `multivaluedstring` | `educationGrades`, `educationSubjectCodes`, `educationCodes` |
 
 Any string flow whose target begins with `custom/` is accepted, which is how you store data that has no standard attribute. See [custom string values](../objecttypes/common.md#custom-string-values).
 
@@ -286,7 +286,7 @@ Connect-IAMCore
 ```
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Get-IAMCoreSyncRule` | List all sync rules, or get one by `-Id`. |
 | `New-IAMCoreSyncRule` | Create a sync rule. |
 | `Set-IAMCoreSyncRule` | Update a sync rule. Only the parameters you supply are changed. |
@@ -690,7 +690,7 @@ Test-IAMCoreSyncRuleExpression `
 
 The result carries one field per value type, and only the ones the expression can produce are filled in:
 
-```
+```text
 stringValue      : Nordmann, Ola
 integerValue     :
 booleanValue     :
@@ -725,7 +725,7 @@ Start-IAMCoreConnectorDataObjectSync -ConnectorId $HRConnector.id -ConnectorObje
 Sync rules can also be managed directly over [the API](../api/index.md). All routes are relative to `https://api.fortytwo.io/iamcore/beta`.
 
 | Method | Route | Description |
-|-|-|-|
+| - | - | - |
 | `GET` | `/sync/syncrules` | List all sync rules |
 | `POST` | `/sync/syncrules` | Create a sync rule |
 | `GET` | `/sync/syncrules/{syncRuleId}` | Get a single sync rule |

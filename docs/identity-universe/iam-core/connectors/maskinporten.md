@@ -11,14 +11,11 @@ Maskinporten-clients are created using the self service portal from Digdir::
 - For production, the client is created at [https://sjolvbetjening.samarbeid.digdir.no/](https://sjolvbetjening.samarbeid.digdir.no/)
 - For test (meaning the Digdir test environment), the client is created at [https://sjolvbetjening.test.samarbeid.digdir.no/](https://sjolvbetjening.test.samarbeid.digdir.no/)
 
-
 When you are signed, the organization you represent is shown in the top right corner:
 
 ![alt text](media/image-18.png)
 
 Make sure you have the correct active organization before the next step.
-
-
 
 On the **New integration ("Ny integrasjon")** experience, select the scopes you need to provide Fortytwo access to. This varies with the connector.
 
@@ -28,23 +25,23 @@ This is an example for accessing DFØ SAP:
 
 ![SAP DFØ Example](media/image-2.png)
 
-<hr />
+---
 
 Use the following information:
 
-| Setting | Value | 
-|-|-|
+| Setting | Value |
+| - | - |
 | Application type / Applikasjonstype | Web |
 | Allowed grant types / Tillatte grant types | urf:ietf:params:oauth:grant-type:jwt-bearer |
 | Client auth method / Klientautentiseringsmetode | private_key_jwt |
 
 ![alt text](media/image-3.png)
 
-<hr />
+---
 
 ### Adding keys
 
-After adding the application, use **add your own public keys ("Egne public nøkler")**. 
+After adding the application, use **add your own public keys ("Egne public nøkler")**.
 
 To be as secure as possible, we use separate keys per tenant. In order to get your keys, submit the below form with your Entra tenant ID, which you can find at [whatismytenantid.com](https://www.whatismytenantid.com/)
 
@@ -65,10 +62,9 @@ After you have added keys, it should look something like this:
 
 ![alt text](media/image-21.png)
 
-<hr />
+---
 
 The **Client ID** of the application must be provided in the connector configuration.
-
 
 ## Maintenance
 

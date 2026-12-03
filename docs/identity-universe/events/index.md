@@ -9,7 +9,7 @@ There are plenty of events being issued by the different Fortytwo Universe servi
 The following workflow steps are available:
 
 | | |
-|-|-|
+| - | - |
 | [Webhook](./actions/webhook.md) | Starts a LogicApp, Function app, Lambda, etc. |
 | [Teams message](./actions/teams.md) | Sends a message in Microsoft Teams to a person, a channel or both, through the Fortytwo Universe app |
 | [Slack message](./actions/slack.md) | Sends a message in Slack to a channel, to people or both, in a workspace you have connected |

@@ -5,7 +5,7 @@ A [first party connector](./index.md#first-party-connector) that imports schools
 ## Configuration inputs
 
 | Input | Kind | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | clientid | Configuration | Yes | The client ID issued for the OnEdHub API. |
 | clientsecret | Secret | Yes | The matching client secret. |
 | orgid | Configuration | Yes | The organisation identifier the connector reads data for. |
@@ -37,7 +37,7 @@ All three inputs are checked before the import starts, so a missing one fails im
 ## Connector object types
 
 | Object type | External id | Contents |
-|-|-|-|
+| - | - | - |
 | org | `sourcedId` | The organisation |
 | school | `sourcedId` | Schools |
 | class | `sourcedId` | Classes, both homeroom and scheduled |
@@ -54,7 +54,7 @@ All three inputs are checked before the import starts, so a missing one fails im
 Each membership carries:
 
 | Attribute | Description |
-|-|-|
+| - | - |
 | sourcedId | The pupil's or teacher's identifier |
 | schoolSourcedId | The school |
 | classSourcedId | The class |

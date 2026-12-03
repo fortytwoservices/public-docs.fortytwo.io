@@ -6,7 +6,7 @@ All education API endpoints are documented in the [swagger](https://api.fortytwo
 
 ## Authentication
 
-The API uses bearer token based authentication, with Entra ID as the identity provider. 
+The API uses bearer token based authentication, with Entra ID as the identity provider.
 
 ### PowerShell
 
@@ -22,5 +22,3 @@ Get-UniverseToken | Set-Clipboard
 ```
 
 ### Get it from the portal
-
-

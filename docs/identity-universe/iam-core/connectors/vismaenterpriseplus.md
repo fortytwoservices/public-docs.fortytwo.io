@@ -8,35 +8,35 @@ Visma has a very oldfashioned approach to APIs, where they need to _install_ the
 
 ### Company ID
 
-|||
-|-|-|
-| Description         | The company in Visma Enterprise that the connector will get data for. If you have multiple companies, add multiple connectors. |
-| Technical / API name| companyid|
-| Example value:      | 1 |
+| | |
+| - | - |
+| Description | The company in Visma Enterprise that the connector will get data for. If you have multiple companies, add multiple connectors. |
+| Technical / API name | companyid |
+| Example value: | 1 |
 
 ### FQDN
 
-|||
-|-|-|
-| Description         | The fully qualified domain name of the API |
-| Technical / API name| fqdn|
-| Example value:      | utkanten-kommune.enterprise.visma.no|
+| | |
+| - | - |
+| Description | The fully qualified domain name of the API |
+| Technical / API name | fqdn |
+| Example value: | utkanten-kommune.enterprise.visma.no |
 
 ### Client ID
 
-|||
-|-|-|
-| Description         | The client id of the connection|
-| Technical / API name| clientid|
-| Example value:      | Kommune_Fortytwo|
+| | |
+| - | - |
+| Description | The client id of the connection |
+| Technical / API name | clientid |
+| Example value: | Kommune_Fortytwo |
 
 ### Client Secret
 
-|||
-|-|-|
-| Description         | The secret of the client id |
-| Technical / API name| clientsecret|
-| Example value:      | Abc123|
+| | |
+| - | - |
+| Description | The secret of the client id |
+| Technical / API name | clientsecret |
+| Example value: | Abc123 |
 
 <!-- 
 # kk
@@ -54,7 +54,7 @@ Visma has a very oldfashioned approach to APIs, where they need to _install_ the
 ## Connector object types
 
 | Object type | Contents |
-|-|-|
+| - | - |
 | person | Employees, including starters and terminated employees |
 | position | The positions of the employees |
 | unit | The organization chart, including a synthetic root node with the external id `chart` |
@@ -65,8 +65,8 @@ The below sections contain example attribute flows for sync rules:
 
 ### Position
 
-|||
-|-|-|
+| | |
+| - | - |
 | Connector object type | position |
 | Core object type | relationship |
 
@@ -238,8 +238,8 @@ The below sections contain example attribute flows for sync rules:
 
 ### Person
 
-|||
-|-|-|
+| | |
+| - | - |
 | Connector object type | person |
 | Core object type | identity |
 
@@ -343,8 +343,8 @@ The below sections contain example attribute flows for sync rules:
 
 ### Unit
 
-|||
-|-|-|
+| | |
+| - | - |
 | Connector object type | unit |
 | Core object type | orgUnit |
 

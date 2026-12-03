@@ -21,12 +21,12 @@ A condition is a tree. Every node is either a **group**, which combines child no
 ## Group nodes
 
 | Property | Type | Description |
-|-|-|-|
+| - | - | - |
 | `groupOperator` | string | How the children are combined. |
 | `conditions` | array | The child nodes. May contain further groups. |
 
 | `groupOperator` | Matches when |
-|-|-|
+| - | - |
 | `AND` | Every child matches |
 | `OR` | At least one child matches |
 | `NOT` | No child matches |
@@ -62,7 +62,7 @@ Groups nest freely, which is how you express "in this department, but not these 
 ## Leaf nodes
 
 | Property | Type | Description |
-|-|-|-|
+| - | - | - |
 | `id` | string | The attribute being tested. Must exist in the tenant schema. |
 | `field` | string | The expression evaluated. Usually the same as `id`, or a [helper function](#helper-functions) wrapping it. |
 | `operator` | string | The comparison. |
@@ -73,7 +73,7 @@ Groups nest freely, which is how you express "in this department, but not these 
 ### Operators
 
 | Operator | Notes |
-|-|-|
+| - | - |
 | `Equals` | |
 | `NotEquals` | |
 | `Contains` | Also used for list attributes, to test membership |
@@ -96,7 +96,7 @@ Operator names are matched case insensitively, so `Equals` and `equals` both wor
 A `field` may wrap its attribute in one of these:
 
 | Function | Description |
-|-|-|
+| - | - |
 | `Substring(attribute, startIndex, length)` | Part of a string value |
 | `ToUpper(attribute)` | Upper case |
 | `ToLower(attribute)` | Lower case |
@@ -150,7 +150,7 @@ The IAM Core attributes are prefixed by the object they come from, so the [CoreI
 Three attributes are computed rather than stored, and are the ones worth knowing about:
 
 | Attribute | Use |
-|-|-|
+| - | - |
 | `directMemberOfEntraGroups` | `Contains` with an Entra group object id — membership of that group |
 | `assignedLicenses` | Licences assigned to the user |
 | `memberOfCollection` | `Equals` with a collection id — membership of another collection |
@@ -209,7 +209,7 @@ Use the preview when you want an immediate answer, and `Get-CollectionResult` wh
 Both collection kinds accept `metadata` with `tags` and `attributes`, used for grouping and searching:
 
 | Limit | Value |
-|-|-|
+| - | - |
 | Tags | 20 |
 | Tag length | 50 characters |
 | Attribute entries | 20 |

@@ -11,7 +11,7 @@ After completing the authentication documentation, add permissions as follows:
 - Select **Application permissions** and choose **iam-core.connector-data.readwrite.self**
 - After clicking **Add permission**, click **Grant admin consent** and make sure things look like this:
 
-![](media/image-19.png)
+![Result](media/image-19.png)
 
 ## Example run.ps1
 

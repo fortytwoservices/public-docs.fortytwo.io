@@ -5,7 +5,7 @@ This connector is a file upload based connector, which requires [setting up file
 ## Configuration inputs
 
 | Input | Description | Example value |
-|-|-|-|
+| - | - | - |
 | clientid | Client ID of the app registration allowed to upload the file | your-app-reg-clientid |
 | orgnumber | The Norwegian organisation number. Used to build the Feide group identifiers and entitlements. | 123456789 |
 
@@ -156,7 +156,6 @@ New-IAMCoreSyncRule `
 ```
 
 ### Group
-
 
 ```PowerShell
 $InboundAttributeFlows = @(
