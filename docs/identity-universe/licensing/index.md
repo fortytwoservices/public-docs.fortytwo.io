@@ -13,12 +13,13 @@ You see Licensing in the menu when you hold the **Licensing - administrator** or
 ::::steps
 
 ### Consent to Fortytwo Licensing (read)
+
 Licensing reads users, licenses, sign-ins, usage reports, applications and group memberships from your tenant through its own application. A Global Administrator or Privileged Role Administrator consents to it:
 
 [Fortytwo Licensing (read)](https://login.microsoftonline.com/common/adminconsent?client_id=6511886a-300a-466b-8c7b-09539178e242)
 
 | Microsoft Graph application permission | Used for |
-|-|-|
+| - | - |
 | `User.Read.All` | Users, their account state and their last sign-in |
 | `LicenseAssignment.Read.All` | The licenses each user holds and how they were given |
 | `Organization.Read.All` | The subscriptions the tenant has |
@@ -30,19 +31,22 @@ Licensing reads users, licenses, sign-ins, usage reports, applications and group
 | `MailboxSettings.Read` | Shared, room and equipment mailboxes, which are never warned |
 
 ### Consent to Fortytwo Licensing (reclaim)
+
 Only needed if licenses are to be removed. Removing a license is done by a second application, so a tenant that only reports and warns never grants write access. Consent to it before you turn on **Allow reclaiming licenses** under **Settings**:
 
 [Fortytwo Licensing (reclaim)](https://login.microsoftonline.com/common/adminconsent?client_id=c928b742-23ab-4c3b-8a5d-65abc8a7529d)
 
 | Microsoft Graph application permission | Used for |
-|-|-|
+| - | - |
 | `LicenseAssignment.ReadWrite.All` | Removing and putting back a direct license |
 | `GroupMember.ReadWrite.All` | Removing and putting back the group membership that gave a license |
 
 ### Assign the roles
+
 Give administrators **Licensing - administrator** or **Licensing - reader** on the **Fortytwo Universe** enterprise application, as described in [Permissions](../get-started/permissions/index.md).
 
 ### Check Entra ID P1 and usage reports
+
 Sign-in evidence needs Entra ID P1 in your tenant. Microsoft 365 usage reports hide user names by default: turn off **Display concealed user, group, and site names in all reports** in the Microsoft 365 admin center under **Settings → Org settings → Reports**, or nobody counts as using Exchange, OneDrive, SharePoint, Teams, Viva Engage or Copilot.
 
 ::::
@@ -61,22 +65,29 @@ A collector that is missing a consent or a permission is shown as **Refused** un
 ## Getting started
 
 ::::steps
+
 ### Turn on collection
+
 Turn on **Collect from Entra ID** under **Settings**. Microsoft subscriptions appear after the first directory collection.
 
 ### Price the products
+
 Give each product a price (**Products → Import prices**, or on the product), so the overview can say what idle licenses cost.
 
 ### Choose what to follow
+
 Track the enterprise applications and add the external products you want to follow.
 
 ### Preview a report policy
+
 Create a policy from the built-in **Report idle licenses** template, and look at its **Preview** before anyone is warned.
 
 ### Decide how warnings reach people
+
 Licensing sends no message itself: someone with a Workflows role creates a [workflow](../events/index.md) under **Administration → Workflows** that runs on the Licensing event **License holder warned** and sends an [email](../events/actions/email.md), a [Teams message](../events/actions/teams.md) or calls a [webhook](../events/actions/webhook.md). Without one, a warning shows only on the holder's **My licenses**.
 
 ### Warn, then reclaim
+
 When the preview looks right, move the policy to **Notify**, and to **Reclaim** once you trust it.
 ::::
 
@@ -148,7 +159,7 @@ A policy has three parts.
 The three modes:
 
 | Mode | What happens |
-|---|---|
+| --- | --- |
 | **Report** | Shows who would be warned. Nothing is changed and nobody is told. |
 | **Notify** | Warns idle holders. No license is removed. |
 | **Reclaim** | Warns, then removes the license when the warning period is over, unless someone presses **Keep**. |
@@ -164,7 +175,7 @@ Under the form, **Last run** says when the policy ran and how many holders it wa
 **Templates**, on the **Policies** tab, are ready-made settings for a new policy: everything a policy has except the product.
 
 | Built-in template | Mode | Idle after | Warning | Minimum account age | Keep | Most removals per run |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **Report idle licenses** | Report | 60 | 7 | 30 | 90 | 25 |
 | **Warn idle users** | Notify | 60 | 14 | 30 | 90 | 25 |
 | **Reclaim after a warning** | Reclaim | 90 | 14 | 30 | 90 | 25 |
@@ -195,7 +206,7 @@ If any evidence a product relies on is not current (a collector stopped, consent
 **Cases** lists every warning, filtered by state and policy and searchable. Select a person to see all their licenses and cases.
 
 | State | Means |
-|---|---|
+| --- | --- |
 | **Warned** | The holder has a warning on **My licenses**, and the warning was published for a workflow to pass on. **Will be removed** or **Warning only** says whether the license goes when the period is over. |
 | **Kept** | Someone pressed **Keep**. The holder is not warned again until the keep period is over. |
 | **Removing** | The license is being removed right now. |

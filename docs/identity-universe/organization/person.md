@@ -1,6 +1,5 @@
 # Person
 
-
 :::note
 Pending documentation
 :::

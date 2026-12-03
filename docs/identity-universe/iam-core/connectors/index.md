@@ -6,7 +6,7 @@ Each connector has its own space for data, where no other connector can touch. T
 
 In order to make the [sync rules](../sync/syncrules.md) as powerfull as possible, while also providing you as the IAM Admin insight into connector data, changes that have happened, etc. the goal of connectors is that the connector space is as similar to the originating data as possible. This means that if the first name of a person record in the HR system is named _given_, it should also be named _given_ in that connector's connector space. This way it is much easier to understand what was actually changed in the HR system, and it is up to the [sync rules](../sync/syncrules.md) to map the information from _given_ in the connector space to the _firstName_ attribute of a [CoreIdentity](../objecttypes/coreidentity.md).
 
-For organizations with multiple source systems, [sync rules](../sync/syncrules.md) have join functionality to ensure that certain objects, such as the [CoreIdentity](../objecttypes/coreidentity.md) of an employee exists only once, even though that employee is registered in multiple HR systems, with multiple part time positions. 
+For organizations with multiple source systems, [sync rules](../sync/syncrules.md) have join functionality to ensure that certain objects, such as the [CoreIdentity](../objecttypes/coreidentity.md) of an employee exists only once, even though that employee is registered in multiple HR systems, with multiple part time positions.
 
 ## Connector types
 
@@ -29,7 +29,7 @@ Which connectors are enabled varies per tenant. Run `Get-IAMCoreConnectorTemplat
 ### HR and payroll
 
 | Connector | Source system |
-|-|-|
+| - | - |
 | [Alexis HR](./alexishr.md) | Alexis HR |
 | [Simployer](./simployer.md) | Simployer |
 | [SAP SuccessFactors](./successfactors.md) | SAP SuccessFactors |
@@ -39,24 +39,23 @@ Which connectors are enabled varies per tenant. Run `Get-IAMCoreConnectorTemplat
 ### Education
 
 | Connector | Source system |
-|-|-|
+| - | - |
 | [Vigilo OnEdHub](./vigiloonedhub.md) | Vigilo, through the OnEdHub OneRoster API |
 | [Visma Flyktning og Voksenopplæring](./vismaflyvo.md) | Visma FLYVO |
 
 ### Entra ID
 
 | Connector | Purpose |
-|-|-|
+| - | - |
 | [Entra ID Inbound](./entraidinbound.md) | IAM Core reads users from Entra ID, populating `entraObjectId` and related attributes |
 
 ### Other
 
 | Connector | Purpose |
-|-|-|
+| - | - |
 | [Demo data — HR](./demodatahr.md) | Fictional HR data for a demo municipality |
 | [Demo data — SAS](./demodatasas.md) | Fictional school information system data for the same municipality |
 | [File upload](./fileupload.md) | How file based connectors receive their data |
 | [Maskinporten](./maskinporten.md) | A prerequisite for connectors that authenticate through Maskinporten, rather than a connector itself |
 
 If the system you need is not listed, an [API based connector](#api-based-connector) can bring in data from anywhere — see the [Connector API](../api/connector-api.md).
-

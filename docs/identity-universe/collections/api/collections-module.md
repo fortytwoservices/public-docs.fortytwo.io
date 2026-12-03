@@ -47,7 +47,7 @@ Which tenant you are working in comes from the token, so there is no tenant para
 ### Reading
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `Get-Collection` | All collections of both kinds, or one by `-Id`. |
 | `Get-CriteriaCollection` | Criteria collections, or one by `-Id`. |
 | `Get-JoinableCollection` | Joinable collections, or one by `-Id`. |
@@ -57,7 +57,7 @@ Which tenant you are working in comes from the token, so there is no tenant para
 ### Criteria collections
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `New-CriteriaCollectionTemplate` | Build an empty collection hashtable locally. Makes no API call. |
 | `Test-CriteriaCollectionMember` | Evaluate a condition without saving it. |
 | `New-CriteriaCollection` | Create one from a hashtable. |
@@ -66,7 +66,7 @@ Which tenant you are working in comes from the token, so there is no tenant para
 ### Joinable collections
 
 | Cmdlet | Purpose |
-|-|-|
+| - | - |
 | `New-JoinableCollectionTemplate` | Build an empty collection hashtable locally. Makes no API call. |
 | `New-JoinableCollection` | Create one from a hashtable. |
 | `Set-JoinableCollection` | Update one. |
@@ -187,7 +187,7 @@ Get-Collection |
     Get-CollectionResult
 ```
 
-```
+```text
 collectionId : 2ddb976e-3d7a-4f2f-bbca-8c6ca69a275a
 name         : Employees in Bergen
 description  : Everyone employed at the Bergen office

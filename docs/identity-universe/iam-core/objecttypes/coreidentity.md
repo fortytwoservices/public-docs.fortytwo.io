@@ -4,7 +4,7 @@ A CoreIdentity is not a person. It can be an employee, a student, a consultant, 
 
 The CoreIdentity holds information such as names and contact details, as well as information about the Entra user of the identity. There should be a 1:1 or 1:0 relationship between CoreIdentity and Entra ID account. A single identity should only have one account.
 
-What a person, student or consultant *does* belongs on a [CoreRelationship](corerelationship.md). As an example, someone who holds two positions in your company will have one CoreIdentity, but two relationships that ties their CoreIdentity to different [CoreOrgUnits](coreorgunit.md).
+What a person, student or consultant _does_ belongs on a [CoreRelationship](corerelationship.md). As an example, someone who holds two positions in your company will have one CoreIdentity, but two relationships that ties their CoreIdentity to different [CoreOrgUnits](coreorgunit.md).
 
 ## Default attributes
 
@@ -12,23 +12,23 @@ What a person, student or consultant *does* belongs on a [CoreRelationship](core
 All [common attributes](common.md) are available as well
 :::
 
-| Type   | Attribute                           | Description                                                        |
-|--------|-------------------------------------|--------------------------------------------------------------------|
-| string | displayName                         | Display name                                                       |
-| string | firstName                           | First name                                                         |
-| string | lastName                            | Last name                                                          |
-| string | mobile                              | Work mobile phone number                                           |
-| string | privateMobile                       | Private mobile phone number                                        |
-| string | email                               | Work email address                                                 |
-| string | privateEmail                        | Private email address                                              |
-| string | countryCode                         | Country the person is associated with                              |
-| string | nin                                 | National identity number                                           |
-| string | entraObjectId                       | The Entra Object ID, required for any user accessing the services  |
-| string | entraUserPrincipalName              | The user principal name of the Entra ID account                    |
-| string | entraOnPremisesSamAccountName       | The on-premises Active Directory sAMAccountName                    |
-| string | entraOnPremisesDistinguishedName    | The on-premises Active Directory distinguished name                |
-| boolean | entraOnPremisesSyncEnabled         | Whether the Entra ID account is synchronized from on-premises AD   |
-| reference to CoreRelationship | primaryRelationship   | The person's main position, where they hold more than one          |
+| Type | Attribute | Description |
+| - | - | - |
+| string | displayName | Display name |
+| string | firstName | First name |
+| string | lastName | Last name |
+| string | mobile | Work mobile phone number |
+| string | privateMobile | Private mobile phone number |
+| string | email | Work email address |
+| string | privateEmail | Private email address |
+| string | countryCode | Country the person is associated with |
+| string | nin | National identity number |
+| string | entraObjectId | The Entra Object ID, required for any user accessing the services |
+| string | entraUserPrincipalName | The user principal name of the Entra ID account |
+| string | entraOnPremisesSamAccountName | The on-premises Active Directory sAMAccountName |
+| string | entraOnPremisesDistinguishedName | The on-premises Active Directory distinguished name |
+| boolean | entraOnPremisesSyncEnabled | Whether the Entra ID account is synchronized from on-premises AD |
+| reference to CoreRelationship | primaryRelationship | The person's main position, where they hold more than one |
 
 ## Primary relationship
 

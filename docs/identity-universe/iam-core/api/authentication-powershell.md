@@ -24,9 +24,9 @@ EntraIDAccessToken has multiple ways of creating an **access token profile** usi
 
 To issue an Entra ID access token profile some common methods for an interactive user session are:
 
-* Add-EntraIDClientSecretAccessTokenProfile
-* Add-EntraIDClientCertificateAccessTokenProfile
-* Add-EntraIDInteractiveUserAccessTokenProfile (here we are using this profile)
+- Add-EntraIDClientSecretAccessTokenProfile
+- Add-EntraIDClientCertificateAccessTokenProfile
+- Add-EntraIDInteractiveUserAccessTokenProfile (here we are using this profile)
 
 ### Using EntraIDInteractiveUserAccessTokenProfile
 
@@ -64,7 +64,6 @@ With these steps completed you will have been issued an access_token that can be
 ### More ways to issue an Entra ID access_token
 
 A few common EntraIDAccessToken methods are described in this article. For a more extensive list, using system-assigned identities, or an Azure Arc identity, you may want to take a look [here](../../iam-core/api/authentication-powershell.md).
-
 
 This page describes different ways of authenticating PowerShell to the Fortytwo Universe, for different automations, such as [uploading file data](../connectors/fileupload.md), talking to the [connector API](connector-api.md), etc.
 
@@ -114,13 +113,13 @@ Write-Host "" "Thumbprint:       $($Certificate.ThumbPrint)" "Certificate file: 
 - Go to the Entra ID portal as an **Global Admin**, **Application admin**, **Cloud application admin**
 - Create a new **App registration** with a name that suits your naming convention:
 
-![](media/image-3.png)
+![App registration](media/image-3.png)
 
 - Note down the **Client ID** and **Tenant ID** on the first page you get to after creating the app registration
 - Go to **Certificates & secrets**, select **Certificates** and click **Upload certificate**
 - Upload the exported .CER file from the PowerShell above
 
-![](media/image-4.png)
+![Upload certificate](media/image-4.png)
 
 You have now configured authentication, and can authenticate to Fortytwo Universe as follows:
 

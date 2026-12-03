@@ -8,11 +8,11 @@ To configure this solution, you need a few steps:
 **Step 2:** Create a connector with the ```PrimaryRelationship``` template
 **Step 3:** Add two sync rules to the created connector
 
-# Step 1
+## Step 1
 
 In this step will be create a collection of all the candidate relationships, meaning which relationships are considered as possible to actually set as primary by the end users. Usually we recommend something like this:
 
-```
+```text
 relationshipStartDate is on 1 days from today
 any of these are true:
     relationshipEndDate is empty
@@ -29,7 +29,7 @@ In the **Collection details** choose to target the **Object Type** of **Relation
 
 Save the collection.
 
-# Step 2
+## Step 2
 
 In this step, we will create a connector for the primary relationship feature. This is needed because information never is owned by IAM Core itself, instead this is split into a separate connector for storage.
 
@@ -41,7 +41,7 @@ Give the connector a name and choose the **Candidate Collection** that you just 
 
 ![alt text](media/image-pr-4.png)
 
-# Step 3
+## Step 3
 
 In this last step, we will create sync rules for the connector we just created. This is to synchronize from the connector into the **primaryRelationship** attribute on identities. We need **two sync rules**.
 

@@ -7,7 +7,7 @@ Connectoren mot Helsepersonellregisteret benytter Maskinporten-autentisering, sl
 ## Konfigurasjon av connector
 
 | Input | Verdi |
-|-|-|
+| - | - |
 | Client ID | Maskinporten-klient-ID for applikasjonen du oppretter ved å følge [Maskinporten-dokumentasjonen](./maskinporten.md). |
 | Scoping collection | En collection av identiter som vi skal hente HPR-informasjon for. |
 

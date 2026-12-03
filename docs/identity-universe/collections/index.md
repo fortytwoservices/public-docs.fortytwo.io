@@ -4,9 +4,9 @@
 
 Collections is a logical grouping of objects. Collection membership is evaluated using either one of two approaches, or a combination of both:
 
-* Criteria
-* Request to join (joinable)
-* Criteria and request to join
+- Criteria
+- Request to join (joinable)
+- Criteria and request to join
 
 **Criteria** uses filter conditions and will hold members based on data attributes available to the Identity Universe IAM Core.
 
@@ -14,8 +14,8 @@ Collections is a logical grouping of objects. Collection membership is evaluated
 
 There are two types of collections in the Identity Universe:
 
-* [Criteria collections](#criteria-collections)
-* [Joinable collections](#joinable-collections)
+- [Criteria collections](#criteria-collections)
+- [Joinable collections](#joinable-collections)
 
 ## Criteria collections
 
@@ -33,8 +33,8 @@ Criteria collection is an important building block for the Identity Universe sta
 
 There are two types of joinable collections:
 
-* Open to join
-* Requires approval (most used)
+- Open to join
+- Requires approval (most used)
 
 To attain membership in a joinable collection the user must request access. Collections that the user is eligible to join is configured using scoping (filtering) settings.
 
@@ -49,7 +49,7 @@ Both collection types *open to join* and *requires approval* require the user to
 A collection holds one kind of object, fixed when it is created:
 
 | Object type | Holds |
-|-|-|
+| - | - |
 | `Identity` | [CoreIdentities](../iam-core/objecttypes/coreidentity.md) — people |
 | `Relationship` | [CoreRelationships](../iam-core/objecttypes/corerelationship.md) — a person in a particular position |
 | `OrgUnit` | [CoreOrgUnits](../iam-core/objecttypes/coreorgunit.md) — parts of the organisation |

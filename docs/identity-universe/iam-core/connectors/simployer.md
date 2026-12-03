@@ -8,7 +8,7 @@ A [first party connector](./index.md#first-party-connector) that imports people,
 ## Configuration inputs
 
 | Input | Kind | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | clientid | Configuration | Yes | The client ID issued by Simployer. |
 | clientsecret | Secret | Yes | The matching client secret. |
 
@@ -40,7 +40,7 @@ A newly created connector stays in the state `Created` until the first party con
 ## Connector object types
 
 | Object type | External id | Contents |
-|-|-|-|
+| - | - | - |
 | person | `id` | People |
 | personIdentityIdentifier | `id` | Identity numbers belonging to a person |
 | personExtendedProperty | `id` | Additional properties held against a person |

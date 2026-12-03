@@ -5,7 +5,7 @@ sidebarTitle: Grant access to send email
 
 # Grant access to send emails through Microsoft 365
 
-Fortytwo Universe allows you to use your own email addresses in Microsoft 365 as sender addresses for emails. This means that your users see a sender like **noreply@contoso.com**, which is a known domain, and you will have no issues with spam filters blocking the email.
+Fortytwo Universe allows you to use your own email addresses in Microsoft 365 as sender addresses for emails. This means that your users see a sender like [noreply@contoso.com](**noreply@contoso.com**), which is a known domain, and you will have no issues with spam filters blocking the email.
 
 There are a few steps required to grant Fortytwo Universe access to send emails. They are done once per mailbox.
 
@@ -23,11 +23,12 @@ You need:
 ## Grant the access
 
 ::::steps
+
 ### Consent to the application
 
 If you have not already done so, consent to the **Fortytwo Universe - Workflows** application:
 
-https://login.microsoftonline.com/common/adminconsent?client_id=a215ca40-216b-49aa-ac23-f5256a8d6555
+`https://login.microsoftonline.com/common/adminconsent?client_id=a215ca40-216b-49aa-ac23-f5256a8d6555`
 
 The application will now appear under **Enterprise applications** in the Microsoft Entra admin center.
 

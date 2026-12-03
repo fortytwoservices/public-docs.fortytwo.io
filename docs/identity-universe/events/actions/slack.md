@@ -23,7 +23,7 @@ It can be the same person. Whoever connects the workspace must be both.
 When you connect a workspace, Slack shows what the app asks for. This is what it means:
 
 | Slack permission | What Fortytwo Universe uses it for |
-|-|-|
+| - | - |
 | Send messages as the app (`chat:write`) | Posting the messages your workflows send, and writing to people directly |
 | Send messages to channels the app is not a member of (`chat:write.public`) | Posting in a public channel without first adding the app to it |
 | View basic information about public channels (`channels:read`) | Listing the channels to choose from in a workflow |
@@ -40,6 +40,7 @@ When you connect a workspace, Slack shows what the app asks for. This is what it
 This is done once per workspace.
 
 ::::steps
+
 ### Open Slack workspaces
 
 In Fortytwo Universe, open **Administration** > **Workflows** and select **Connections** > **Slack workspaces**.
@@ -68,6 +69,7 @@ The app can post in every public channel straight away. To let it post in a priv
 ## Send a message from a workflow
 
 ::::steps
+
 ### Create the workflow
 
 In Fortytwo Universe, open **Administration** > **Workflows** and create a workflow, or edit one. Choose its trigger as usual.
@@ -116,7 +118,7 @@ The title can be up to 150 characters, the message up to 4,000 and the button te
 Fortytwo Universe tries again when Slack is busy or unavailable: up to twelve times, spread over half an hour or more. When it gives up, the message is recorded as not delivered, with the reason:
 
 | Reason | What to do |
-|-|-|
+| - | - |
 | Slack refused the message, because the app is not a member of the channel | Add the app to the private channel in Slack (see [Private channels](#private-channels)) |
 | Slack refused the message, because the channel was not found or is archived | Choose another channel in the workflow |
 | Slack refused the message, because nobody in the workspace has this email address | Correct the address, or make sure the person's Slack account has the address the event gives |

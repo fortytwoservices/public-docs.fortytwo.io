@@ -20,7 +20,7 @@ Every joinable collection has a `joinPolicy`:
 ```
 
 | Property | Type | Description |
-|-|-|-|
+| - | - | - |
 | `approvalRequired` | bool | Whether requests need approving. Required. |
 | `approvalGates` | array | The approval steps, in order. At least one is required when `approvalRequired` is true. |
 | `joinableBy` | object | Who is eligible to request. Omit for everyone. |
@@ -44,13 +44,13 @@ This is what makes the pattern in the [introduction](../index.md#joinable-collec
 When approval is required, each gate is one step that must be passed. Gates run in ascending `order`, and each must be approved before the next begins.
 
 | Property | Type | Description |
-|-|-|-|
+| - | - | - |
 | `order` | int | Must be greater than zero, and unique within the policy. |
 | `type` | string | `Identity`, `Collection` or `Manager`. |
 | `approvers` | array | Who approves, interpreted according to `type`. |
 
 | `type` | `approvers` holds | Who can approve |
-|-|-|-|
+| - | - | - |
 | `Identity` | Identity ids | Any of the named people |
 | `Collection` | Collection ids | Anyone who is a member of one of those collections |
 | `Manager` | Nothing — leave it empty | The requester's own manager, resolved at approval time |
@@ -84,7 +84,7 @@ flowchart LR
 ```
 
 | Status | Meaning |
-|-|-|
+| - | - |
 | `Requested` | Submitted. Where every request starts. |
 | `PendingApproval` | Waiting at a gate. A request sits here once per gate. |
 | `Approved` | Recorded in the history each time a gate passes. |

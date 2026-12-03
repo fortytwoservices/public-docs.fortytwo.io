@@ -7,7 +7,7 @@ Under organization, you'll find **Org units**. This view will show you a mix of 
 
 ![alt text](media/image.png)
 
-In the left menu, under **Organization** -> **Settings**, you will find **Org unit attributes**. 
+In the left menu, under **Organization** -> **Settings**, you will find **Org unit attributes**.
 
 ![alt text](media/image-1.png)
 

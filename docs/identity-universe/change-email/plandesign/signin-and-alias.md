@@ -4,7 +4,7 @@ For most organizations, you do not want the user to add variations of the name a
 
 If we break down what the end-user will see with this feature, it becomes clear. In our scenario, the user has married and changed their name. The display name has already changed and is visible in the top-right corner.
 
-![](../media/me-changeemail.png)
+![User change email](../media/me-changeemail.png)
 
 In the right-hand box, you can see that the user still has the old name in email addresses and sign-in name. You can also see that our email policy adds an alias with mailNickname as the prefix by default; our company uses the employeeID as mailNickname to keep it stable over time. In the top-left box the user can select the new name to use. The current name will automatically be added to the aliases when the name is changed. In the bottom-left box, the user can also add additional email addresses from other domains we use.
 

@@ -20,7 +20,7 @@ This page describes how a link behaves. For how to compose the collections behin
 A link is one collection and one Entra ID group:
 
 | | |
-|-|-|
+| - | - |
 | `collectionId` | The source collection. Its members are the desired membership. |
 | `entraGroupId` | The target group, given as its Entra ID object id. |
 | `state` | `Enabled` or `Disabled`. A disabled link is left alone — no sweep, no reconciliation. |
@@ -35,7 +35,7 @@ A collection can feed several groups.
 Three things produce a full [sync job](../api/grouplink-api.md#sync-jobs) — a comparison of the whole collection against the whole group:
 
 | Trigger | Job type |
-|-|-|
+| - | - |
 | The link is created | `LinkCreated` — queued automatically, so a new link does not sit idle until something else happens |
 | Someone asks for one | `ManualSync` |
 | The periodic sweep | `ScheduledSweep` — every enabled link, hourly |
@@ -65,7 +65,7 @@ So a link that reports skips will add but never remove. If removals matter, reso
 The group is checked when the link is created, and a group that cannot be written is refused there rather than failing silently later:
 
 | Refused | Why |
-|-|-|
+| - | - |
 | Dynamic membership groups | Membership comes from a rule. Entra ID refuses every membership write against them. |
 | Distribution lists | Mail-enabled without being security-enabled. The membership belongs to Exchange. |
 | Groups Identity Universe cannot write | The group does not exist, or the service has no write access to it. |

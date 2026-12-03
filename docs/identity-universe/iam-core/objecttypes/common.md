@@ -5,7 +5,7 @@ Every core object — [CoreIdentity](coreidentity.md), [CoreRelationship](corere
 ## Common attributes
 
 | Type | Attribute | Description |
-|-|-|-|
+| - | - | - |
 | string | id | The identifier of the core object (Guid) |
 | string | joinScope | The join scope used by [sync rules](../sync/syncrules.md) |
 | string | source | Generic string useful for tracking source of authority |

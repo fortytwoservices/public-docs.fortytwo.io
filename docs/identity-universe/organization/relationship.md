@@ -1,6 +1,5 @@
 # Relationship
 
-
 :::note
 Pending documentation
 :::

@@ -8,22 +8,22 @@ If you have cloud only students, you need to [consent to this application](https
 
 In the [Entra portal](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/AdminUnitManagementBlade), search for **Administrative unit** and click **+ Add**:
 
-![](media/image-2.png)
+![Admin unit](media/image-2.png)
 
 Give the AU a name, and click through all creation steps without assigning roles (You cannot grant a service principal access during this phase, for some reason):
 
-![alt text](media/image-3.png)
+![Add admin unit](media/image-3.png)
 
 Now, click on the AU you just created and update the membership type to **Dynamic user**:
 
-![alt text](media/image-4.png)
+![Properties](media/image-4.png)
 
 Define a criteria that matches your students:
 
-![alt text](media/image-5.png)
+![Define criteria](media/image-5.png)
 
 Last, under **Roles and administrators**, locate **Password administrator** and click **+Add assignment**:
 
-![alt text](media/image-6.png)
+![Add assignment](media/image-6.png)
 
 Grant the **Fortytwo - Education** enterprise application permanent active access.

@@ -5,7 +5,7 @@ There are two dedicated demo data connectors for a non-existing Norwegian munici
 ## Configuration inputs
 
 | Input | Description | Example value |
-|-|-|-|
+| - | - | - |
 | schoolyear | The starting school year of the connector. Choose from the list; the value is the four-digit start year, so the school year shown as 2025/2026 is supplied as `2025`. | 2025 |
 
 ## Creating a connector using PowerShell
@@ -26,7 +26,7 @@ Write-Host "Created with id $($Connector.id)"
 ## Connector object types
 
 | Object type | Contents |
-|-|-|
+| - | - |
 | student | Pupils |
 | teacher | Teachers |
 | group | Schools and teaching groups |

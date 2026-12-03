@@ -35,7 +35,7 @@ In PowerShell the same expression is a hashtable. `$type` must be in single quot
 Each expression produces one or more of the following types, and can only be used where that type is expected. A `datetime` attribute flow needs an expression that produces a date/time; a `scope` entry needs one that produces a boolean.
 
 | Type | Used by |
-|-|-|
+| - | - |
 | String | `string` attribute flows |
 | Boolean | `scope`, `boolean` attribute flows |
 | Date/time | `datetime` attribute flows |
@@ -79,7 +79,7 @@ Reads an attribute from the connector object. The most commonly used expression 
 Produces: **string**, **boolean** or **multi-valued string**.
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | `attribute` | string | Yes | Attribute path, `/`-separated for nested data. |
 
 ```json
@@ -102,7 +102,7 @@ A fixed value, ignoring the connector object entirely. Used for classification, 
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `value` | string | Yes |
 
 ```json
@@ -132,7 +132,7 @@ Concatenates several string expressions into one.
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `inputs` | expression[] | Yes |
 
 ```json
@@ -156,7 +156,7 @@ Returns the first input that produces a value. The standard way to express a fal
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `inputs` | expression[] | Yes |
 
 ```json
@@ -180,7 +180,7 @@ Flattens a multi-valued string into a single string.
 Produces: **string**.
 
 | Property | Type | Required | Default |
-|-|-|-|-|
+| - | - | - | - |
 | `input` | multi-valued string expression | Yes | |
 | `separator` | string | No | Empty |
 
@@ -201,7 +201,7 @@ Splits a string and returns one part of it.
 Produces: **string**.
 
 | Property | Type | Required | Default |
-|-|-|-|-|
+| - | - | - | - |
 | `input` | string expression | Yes | |
 | `index` | integer | Yes | |
 | `separator` | string | No | A single space |
@@ -226,7 +226,7 @@ Extracts part of a string by position.
 Produces: **string**.
 
 | Property | Type | Required | Default |
-|-|-|-|-|
+| - | - | - | - |
 | `input` | string expression | Yes | |
 | `startIndex` | integer | Yes | |
 | `length` | integer | No | To the end of the string |
@@ -249,7 +249,7 @@ Changes the case of a string.
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | string expression | Yes |
 
 ```json
@@ -266,7 +266,7 @@ Removes leading and trailing whitespace.
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | string expression | Yes |
 
 ```json
@@ -285,7 +285,7 @@ Applies a regular expression replacement. All matches are replaced.
 Produces: **string**, or a **multi-valued string** of one value where a multi-valued flow needs it.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | string expression | Yes |
 | `pattern` | string | Yes |
 | `replacement` | string | Yes |
@@ -321,7 +321,7 @@ Chooses between values by matching a string against a series of patterns. The eq
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `value` | string expression | Yes |
 | `cases` | case[] | Yes |
 | `default` | string expression | No |
@@ -349,7 +349,7 @@ Returns the raw JSON text of an attribute, whatever its shape — useful for sta
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `attribute` | string | Yes |
 
 !!! note "Strings keep their quotes"
@@ -362,7 +362,7 @@ Reads a string out of a single object produced by [`selectindex`](#selectindex).
 Produces: **string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | object expression | Yes |
 | `attribute` | string | Yes |
 
@@ -375,7 +375,7 @@ Follows a pointer held by the current object, and evaluates an expression agains
 Produces: **string**.
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | `referencingattribute` | string | Yes | The attribute _on the current object_ holding the pointer. |
 | `referredattribute` | string | Yes | The attribute to match on the target object. |
 | `subrule` | string expression | Yes | Evaluated against the target object. |
@@ -405,7 +405,7 @@ The reverse lookup: finds the object that points _at_ the current one. Use it to
 Produces: **string**.
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | `referredattribute` | string | Yes | The attribute _on the current object_ that others point at. |
 | `referencingattribute` | string | Yes | The attribute on the other object holding the pointer. |
 | `objecttype` | string | Yes | The connector object type to search. |
@@ -441,7 +441,7 @@ True when every input is true.
 Produces: **boolean**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `inputs` | boolean expression[] | Yes |
 
 An input that produces no value counts as false. An empty `inputs` list is true.
@@ -453,7 +453,7 @@ True when at least one input is true.
 Produces: **boolean**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `inputs` | boolean expression[] | Yes |
 
 ```json
@@ -483,7 +483,7 @@ Inverts a boolean.
 Produces: **boolean**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | boolean expression | Yes |
 
 !!! warning "`not` of a missing value is not `true`"
@@ -496,7 +496,7 @@ Compares two strings.
 Produces: **boolean**.
 
 | Property | Type | Required | Default |
-|-|-|-|-|
+| - | - | - | - |
 | `left` | string expression | Yes | |
 | `right` | string expression | Yes | |
 | `stringComparison` | string | No | `OrdinalIgnoreCase` |
@@ -521,7 +521,7 @@ True when `input` is strictly later than `after`.
 Produces: **boolean**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | date/time expression | Yes |
 | `after` | date/time expression | Yes |
 
@@ -532,7 +532,7 @@ True when `input` is strictly earlier than `before`.
 Produces: **boolean**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | date/time expression | Yes |
 | `before` | date/time expression | Yes |
 
@@ -567,7 +567,7 @@ Parses a string into a date/time.
 Produces: **date/time**.
 
 | Property | Type | Required | Default |
-|-|-|-|-|
+| - | - | - | - |
 | `input` | string expression | Yes | |
 | `format` | string | No | Flexible parsing |
 
@@ -591,7 +591,7 @@ Shifts a date/time by a whole number of days.
 Produces: **date/time**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | date/time expression | Yes |
 | `days` | integer | Yes |
 
@@ -616,7 +616,7 @@ The most recent time a given day of the year went past.
 Produces: **date/time**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `day` | integer | Yes |
 | `month` | integer | Yes |
 
@@ -633,7 +633,7 @@ The mirror image: the next time a given day of the year will come round.
 Produces: **date/time**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `day` | integer | Yes |
 | `month` | integer | Yes |
 
@@ -677,7 +677,7 @@ Resolves a pointer in the connector space to a core object, for use in a `refere
 Produces: **reference**.
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | `objectType` | string | Yes | The connector object type to look in. |
 | `referencedAttribute` | string | Yes | The attribute to match on that object. |
 | `input` | string expression | Yes | The value to match. |
@@ -709,7 +709,7 @@ Pulls one attribute out of every object in a collection, producing a list of str
 Produces: **multi-valued string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | multi-valued object expression | Yes |
 | `attribute` | string | Yes |
 
@@ -733,7 +733,7 @@ Applies a regular expression replacement to every value in a multi-valued string
 Produces: **multi-valued string**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | multi-valued string expression | Yes |
 | `pattern` | string | Yes |
 | `replacement` | string | Yes |
@@ -768,7 +768,7 @@ Reads an array of objects from the connector object, as input to the expressions
 Produces: **multi-valued object**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `attribute` | string | Yes |
 
 ```json
@@ -784,7 +784,7 @@ Filters a collection of objects down to those where one property matches a fixed
 Produces: **multi-valued object**.
 
 | Property | Type | Required | Description |
-|-|-|-|-|
+| - | - | - | - |
 | `input` | multi-valued object expression | Yes | |
 | `attribute` | string | Yes | A single property name. |
 | `value` | string | Yes | The exact value to match. |
@@ -808,7 +808,7 @@ Picks a single object out of a collection by position, for use with [`tostring`]
 Produces: **object**.
 
 | Property | Type | Required |
-|-|-|-|
+| - | - | - |
 | `input` | multi-valued object expression | Yes |
 | `index` | integer | Yes |
 
@@ -836,7 +836,7 @@ Produces: **object**.
 ## Quick reference
 
 | `$type` | Produces | Summary |
-|-|-|-|
+| - | - | - |
 | [`attribute`](#attribute) | String, boolean, multi-valued string | Read an attribute from the connector object |
 | [`constant`](#constant) | String | A fixed value |
 | [`externalid`](#externalid) | String | The connector object's external id |

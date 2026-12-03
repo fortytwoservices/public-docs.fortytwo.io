@@ -476,7 +476,7 @@ Check the metadata currently stored on the collection and remember:
 Current documented limits are:
 
 | Metadata item | Limit |
-|---|---:|
+| --- | ---: |
 | Tags | 20 |
 | Tag length | 50 characters |
 | Attribute entries | 20 |

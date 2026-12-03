@@ -39,6 +39,7 @@ Only for tenants connected to Fortytwo's development environment, not for produc
 ## Install the app
 
 ::::steps
+
 ### Add the app to your organization
 
 1. Open the [Teams admin center](https://admin.teams.microsoft.com) and go to **Teams apps** > **Manage apps**.
@@ -66,6 +67,7 @@ In Teams, open the team, select **...** > **Manage team** > **Apps**, find **For
 ## Send a message from a workflow
 
 ::::steps
+
 ### Create the workflow
 
 In Fortytwo Universe, open **Administration** > **Workflows** and create a workflow, or edit one. Choose its trigger as usual.
@@ -105,7 +107,7 @@ The title can be up to 150 characters, the message up to 4,000 and the button te
 ### Who can be taken from the event
 
 | Trigger | A person from the event |
-|-|-|
+| - | - |
 | When a member joins or leaves | The member, when every chosen collection is built from a rule, all of users or all of identities |
 | When a student is added to or removed from a policy | The student |
 | When a Licensing event happens | The license holder, or for a reclaim the license holder's manager |
@@ -139,7 +141,7 @@ Both give the organization's tenant id. Anything else written to the app gets a 
 The app tries again when Teams is busy or unavailable: up to twelve times, spread over half an hour or more. When it gives up, the message is recorded as not delivered, with the reason:
 
 | Reason | What to do |
-|-|-|
+| - | - |
 | The app is not installed for the recipient | Install the app for that person, or add it to that team (see [Install the app](#install-the-app)). If it is installed, have the person write `status` to the app, or write `channels` in the team |
 | Teams refused the message | Check that the person or the channel still exists and that the app is still added there |
 | Teams did not take it after every attempt | Teams was unavailable for a long time. The next message is tried again as usual |

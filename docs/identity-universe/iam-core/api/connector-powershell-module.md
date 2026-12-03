@@ -37,6 +37,7 @@ New-IAMCoreSyncJob -Jobtype ConnectorImport -ConnectorId $connector.id
 ```
 
 ### API based connector
+
 The heart of the module is the import session. Rather than issuing individual creates and deletes, you declare the complete set of objects the source system currently contains, and the module compares that against the connector space to work out what actually changed.
 
 ```PowerShell
