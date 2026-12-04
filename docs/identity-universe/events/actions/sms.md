@@ -93,7 +93,7 @@ A new employee is often registered before their account exists, and their privat
 
 1. Choose the event **When identity attributes change**, and list the attribute `entraObjectId`.
 2. Add **Send SMS**, to `{{CoreObjectPrivateMobile}}`.
-3. Add two [conditions](./conditions.md) to the action: `CoreObjectEntraObjectId` **is not empty**, and `CoreObjectPrivateMobile` **is not empty**.
+3. Add two [conditions](../conditions.md) to the action: `CoreObjectEntraObjectId` **is not empty**, and `CoreObjectPrivateMobile` **is not empty**.
 
 The SMS goes out when the account arrives, and people without a private mobile number are skipped.
 

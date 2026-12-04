@@ -16,7 +16,7 @@ You decide what is sent, to whom and when, under **Workflows** in Fortytwo Unive
 You need:
 
 - a **Teams administrator** in your organization, to add the app;
-- a person with the **Workflow - administrator** role in Fortytwo Universe, to build the workflows (see [Permissions](../get-started/permissions/index.md));
+- a person with the **Workflow - administrator** role in Fortytwo Universe, to build the workflows (see [Permissions](../../get-started/permissions/index.md));
 - the app package, a zip file you download below.
 
 ### What the app can do in your tenant
@@ -153,7 +153,7 @@ Two things are worth knowing about how messages are delivered:
 
 You can find the messages that were not delivered in two places:
 
-- **The audit log** shows **Message sent**, **Message not delivered**, **Teams app installed** and **Teams app removed**, from the source **Notifications**. Open an event to see who the message was for and why it failed. See [Audit log](../auditlog/index.md).
+- **The audit log** shows **Message sent**, **Message not delivered**, **Teams app installed** and **Teams app removed**, from the source **Notifications**. Open an event to see who the message was for and why it failed. See [Audit log](../../auditlog/index.md).
 - **A workflow can react to it.** The trigger **When a message cannot be delivered**, under **Notifications**, starts a workflow each time a Teams message, a [Slack message](./slack.md) or an [email](./email.md) is given up on, for example to tell an operations channel or to call a webhook.
 
 ![The trigger When a message cannot be delivered, under Notifications](../media/message-failed-trigger.png)

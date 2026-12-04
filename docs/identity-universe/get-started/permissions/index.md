@@ -129,7 +129,7 @@ Techincal explanation on how to sign in with an app registration, creating it et
 
 ![alt text](media/image-3.png)
 
-Your application can now access the Fortytwo Universe API by requesting an access token for the scope **<https://api.fortytwo.io/.default>**
+Your application can now access the Fortytwo Universe API by requesting an access token for the scope **`<https://api.fortytwo.io/.default>`**
 
 ### How to assign - Managed service identity
 
