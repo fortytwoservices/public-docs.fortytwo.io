@@ -52,3 +52,24 @@ The connection is shown under **Settings**, **Provisioning**, on the **GitHub Ap
 - Creates one repository per app, from Fortytwo's app template.
 - Sets up GitHub Actions in that repository, so the app deploys to your Azure subscription. Actions sign in to Azure without any stored secret.
 - Turns on Dependabot alerts and security updates. See [Vulnerabilities](../governance/vulnerabilities.md).
+
+## Permissions the GitHub App asks for
+
+The platform creates the GitHub App with the permissions below already set, so you do not choose them. Your security team can review them before an owner of the organisation approves the installation. All of them are repository permissions: the App asks for no organisation or account permissions, subscribes to no webhook events, and is private to your organisation.
+
+| Permission | Access | What the platform uses it for |
+|-|-|-|
+| Metadata | Read | Required by GitHub for every App. Reads basic repository information. |
+| Contents | Read and write | Creates each app's repository from the app template and reads its branches and commits. |
+| Workflows | Read and write | Writes the GitHub Actions workflow files into the app's repository. |
+| Actions | Read and write | Starts the app's first deploy and reads the status of its workflow runs. |
+| Variables | Read and write | Writes the Actions variables the deploy workflow reads, such as the gateway URL and the Azure IDs it signs in with. |
+| Secrets | Read and write | Writes the token for the package feed the app installs platform libraries from, when your platform uses one. |
+| Administration | Read and write | Creates the repository, protects `main`, adds the people who build the app as collaborators, and turns on Dependabot alerts and security updates. |
+| Pull requests | Read and write | Reads open pull requests, such as Dependabot's security updates. |
+| Checks | Read | Reads the results of checks on a pull request. |
+| Commit statuses | Read | Reads the status of a commit. |
+
+:::note[An App created by an earlier version]
+GitHub changes an App's permissions only when a person edits them, so a platform upgrade cannot add a permission to the App you already have. When a newer version needs one, the **GitHub App** card under **Settings**, **Provisioning** shows *Add the missing GitHub App permissions* with the list. Open the App's settings on GitHub, go to **Permissions & events**, add each permission at the access level shown, and save. An owner of the organisation then approves the request.
+:::
