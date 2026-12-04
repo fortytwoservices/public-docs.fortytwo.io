@@ -37,7 +37,7 @@ Access - Budget application
 
 This approach separates organizational membership from application-specific access rules.
 
-### Benefits
+**Benefits:**
 
 - The organizational membership logic is defined in one place.
 - Changes to the underlying criteria are inherited by collections that reference it.
@@ -45,7 +45,7 @@ This approach separates organizational membership from application-specific acce
 - Membership rules are easier to review and explain.
 - Application-specific collections remain focused on business access.
 
-### When direct criteria may be sufficient
+**When direct criteria may be sufficient:**
 
 A separate reusable collection may not be necessary when:
 
@@ -74,7 +74,7 @@ This collection should describe organizational affiliation only. It should not c
 
 The collection can be reused as an input to one or more access collections.
 
-### Appropriate uses
+**Appropriate uses:**
 
 - Access granted to everyone in a department
 - Access granted to everyone at a location
@@ -82,7 +82,7 @@ The collection can be reused as an input to one or more access collections.
 - Common licensing or notification scopes
 - Reusable organizational scopes for several applications
 
-### Design consideration
+**Design consideration:**
 
 Determine whether membership should include only identities directly associated with the organizational unit or also identities associated with subordinate units.
 
@@ -116,7 +116,7 @@ Include active employee relationships where employment type is permanent.
 
 Attribute-based collections should use attributes with a defined source and understood data quality.
 
-### Recommendations
+**Recommendations:**
 
 - Prefer normalized IAM Core attributes over system-specific source attributes.
 - Use attributes with stable meaning.
@@ -154,7 +154,7 @@ The approval configuration should reflect who is accountable for granting the ac
 - members of another collection;
 - another configured approval mechanism.
 
-### Recommendations
+**Recommendations:**
 
 - Use a clear name that distinguishes requested access from automatic access.
 - Describe who may request access.
@@ -196,14 +196,14 @@ This pattern supports two valid paths to the same access:
 
 The access collection becomes the consolidated representation of who should have the access.
 
-### Benefits
+**Benefits:**
 
 - Automatic and approved access paths remain separately understandable.
 - Approval logic is not mixed into organizational criteria.
 - The final access membership can be evaluated in one place.
 - Additional access paths can be introduced without rewriting the original criteria.
 
-### Important consideration
+***Important consideration:**
 
 The combined collection should represent the final desired membership. Avoid maintaining the same identities manually in several underlying collections.
 
@@ -281,7 +281,7 @@ Access - Finance reporting
     contains Exceptions - Finance reporting - Exclude
 ```
 
-### Recommendations
+**Recommendations:**
 
 - Give the exception collection a narrow and explicit purpose.
 - Document who owns the exceptions.
@@ -487,43 +487,43 @@ The objective is not to maximize the number of collections. The objective is to 
 
 ## Common anti-patterns
 
-### One collection for several unrelated accesses
+**One collection for several unrelated accesses:**
 
 Avoid using the same final collection for applications or permissions with different business ownership or approval requirements.
 
 Create separate collections when access can be granted, changed, or removed independently.
 
-### Duplicating organization criteria
+**Duplicating organization criteria:**
 
 Avoid copying the same organizational criteria into every application collection.
 
 Create a reusable organizational collection when the membership has independent meaning and will be reused.
 
-### Overly complex criteria
+**Overly complex criteria:**
 
 Avoid criteria that attempt to address every exception in one expression.
 
 Complex expressions are difficult to understand, validate, and maintain. Use dedicated collections for reusable conditions and explicit exceptions.
 
-### Manual membership for data that already exists
+**Manual membership for data that already exists:**
 
 Avoid manually maintaining membership when the required information is reliably available through IAM Core.
 
 Use criteria collections for deterministic membership based on authoritative data.
 
-### Permanent migration collections
+**Permanent migration collections:**
 
 A migration collection should have an owner, a defined purpose, and an exit condition.
 
 Do not allow imported legacy membership to become a permanent and undocumented access mechanism.
 
-### Mixing requested access with automatic access
+**Mixing requested access with automatic access:**
 
 Do not place manual approval logic inside a collection whose purpose is organizational membership.
 
 Keep organizational criteria and request-based membership separate, then combine them in the final access collection.
 
-### Linking every component collection to the target group
+**Linking every component collection to the target group:**
 
 Use the consolidated final access collection as the source for Group Link.
 
@@ -533,15 +533,15 @@ Linking several component collections independently to the same access target ma
 
 Before using a collection for access control, verify the following:
 
-- [ ] The collection has one clear business purpose.
-- [ ] The collection name describes its purpose.
-- [ ] The membership logic is understandable.
-- [ ] Reusable criteria are not unnecessarily duplicated.
-- [ ] Source attributes have understood ownership and data quality.
-- [ ] Request and approval paths are separated from automatic membership.
-- [ ] Exceptions are explicit and traceable.
-- [ ] Migration membership has an exit condition.
-- [ ] The final access collection represents one independently managed access.
-- [ ] The expected membership has been previewed and validated.
-- [ ] The collection owner is known.
-- [ ] The corresponding Entra ID group and Group Link are documented where applicable.
+- The collection has one clear business purpose.
+- The collection name describes its purpose.
+- The membership logic is understandable.
+- Reusable criteria are not unnecessarily duplicated.
+- Source attributes have understood ownership and data quality.
+- Request and approval paths are separated from automatic membership.
+- Exceptions are explicit and traceable.
+- Migration membership has an exit condition.
+- The final access collection represents one independently managed access.
+- The expected membership has been previewed and validated.
+- The collection owner is known.
+- The corresponding Entra ID group and Group Link are documented where applicable.
