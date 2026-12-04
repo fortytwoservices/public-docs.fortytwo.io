@@ -15,7 +15,7 @@ You need:
 
 - an **Exchange administrator** in your organization, to let Fortytwo Universe send from a mailbox;
 - a mailbox to send from, for example a shared mailbox such as `noreply@contoso.com`;
-- a person with the **Workflow - administrator** role in Fortytwo Universe, to build the workflows (see [Permissions](../get-started/permissions/index.md)).
+- a person with the **Workflow - administrator** role in Fortytwo Universe, to build the workflows (see [Permissions](../../get-started/permissions/index.md)).
 
 ### What Fortytwo Universe can do in your tenant
 
@@ -114,7 +114,7 @@ Three things are worth knowing about how emails are delivered:
 
 You can find the emails that were not delivered in two places:
 
-- **The audit log** shows **Message sent** and **Message not delivered**, from the source **Notifications**. Open an event to see who the email was for, which mailbox it was sent from and why it failed. See [Audit log](../auditlog/index.md).
+- **The audit log** shows **Message sent** and **Message not delivered**, from the source **Notifications**. Open an event to see who the email was for, which mailbox it was sent from and why it failed. See [Audit log](../../auditlog/index.md).
 - **A workflow can react to it.** The trigger **When a message cannot be delivered** starts a workflow each time an email, a [Teams message](./teams.md) or a [Slack message](./slack.md) is given up on, for example to tell an operations channel or to call a webhook.
 
 ## Stop sending

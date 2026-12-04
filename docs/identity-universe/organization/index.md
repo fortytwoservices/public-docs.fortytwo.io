@@ -15,7 +15,7 @@ The distinction between a [person](./person.md) record and a [relationship](./re
 
 ## How it fits with IAM Core
 
-Organization sends its [source org units](./orgunit.md), [source persons](./person.md) and [relationships](./relationship.md) to an IAM Core connector every 10 minutes. The connector and its [sync rules](./sync/syncrules.md) determine how those records are matched and represented as [Core objects](../iam-core/objecttypes/common.md). A record in Organization does not by itself define the final Core data; that is the job of the IAM Core configuration.
+Organization sends its [source org units](./orgunit.md), [source persons](./person.md) and [relationships](./relationship.md) to an IAM Core connector every 10 minutes. The connector and its [sync rules](../iam-core/sync/syncrules.md) determine how those records are matched and represented as [Core objects](../iam-core/objecttypes/common.md). A record in Organization does not by itself define the final Core data; that is the job of the IAM Core configuration.
 
 [Relationship types](./relationshiptype.md) use IAM Core collections to limit the identities and org units that can participate in a workflow. This lets the organization define its workflow rules while relying on the shared identity and organizational data in IAM Core.
 
@@ -37,4 +37,4 @@ In org-unit workflow responses, the national identity number (NIN) is not return
 
 ## Working with Organization
 
-Organization exposes the organization workflows through its public API. An internal API supports source-data integration and tenant synchronization. For the shared identity model and synchronization configuration, see [IAM Core](./index.md) and [sync rules](./sync/syncrules.md).
+Organization exposes the organization workflows through its public API. An internal API supports source-data integration and tenant synchronization. For the shared identity model and synchronization configuration, see [IAM Core](./index.md) and [sync rules](../iam-core/sync/syncrules.md).

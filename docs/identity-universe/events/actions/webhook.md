@@ -12,8 +12,8 @@ The important claims you should verify in your receiving end:
 
 | Claim | Example | Description |
 | - | - | - |
-| aud | [https://management.azure.com](https://management.azure.com) | Identifies the intended recipient of the token. Where have chosen to use management.azure.com by default, which is what Microsoft uses for these purposes. |
-| iss | [https://sts.windows.net/YOURTENANTID/](https://sts.windows.net/YOURTENANTID/) | Identifier your tenant as the issuer of the token |
+| aud | `https://management.azure.com` | Identifies the intended recipient of the token. Where have chosen to use management.azure.com by default, which is what Microsoft uses for these purposes. |
+| iss | `https://sts.windows.net/YOURTENANTID/` | Identifier your tenant as the issuer of the token |
 | iat, nbf, exp | Unix timestamps | Issued at, not before and expiration |
 | appid | a215ca40-216b-49aa-ac23-f5256a8d6555 | Will always be a215ca40-216b-49aa-ac23-f5256a8d6555, which is the app **Fortytwo Universe - Workflows** |
 
@@ -28,7 +28,7 @@ The important claims you should verify in your receiving end:
 | Claim | Example | Description |
 | - | - | - |
 | aud | 75b405a9-691b-4c32-b599-de25737662b8 | The audience string for your receiveing app. |
-| iss | [https://login.microsoftonline.com/YOURTENANTID/v2.0](https://login.microsoftonline.com/YOURTENANTID/v2.0) | Identifier your tenant as the issuer of the token |
+| iss | `https://login.microsoftonline.com/YOURTENANTID/v2.0` | Identifier your tenant as the issuer of the token |
 | iat, nbf, exp | Unix timestamps | Issued at, not before and expiration |
 | azp | a215ca40-216b-49aa-ac23-f5256a8d6555 | Will always be a215ca40-216b-49aa-ac23-f5256a8d6555, which is the app **Fortytwo Universe - Workflows** |
 
@@ -56,8 +56,8 @@ Skip to step 6.
 
 | Claim | Value |
 | - | - |
-| Issuer | [https://sts.windows.net/YOURTENANTID/](https://sts.windows.net/YOURTENANTID/) |
-| Audience | [https://management.azure.com](https://management.azure.com) |
+| Issuer | `https://sts.windows.net/YOURTENANTID/` |
+| Audience | `https://management.azure.com` |
 | appid | a215ca40-216b-49aa-ac23-f5256a8d6555 |
 
 This allows the Fortytwo Universe events service to invoke the LogicApp without needing any shared access signature in the url.

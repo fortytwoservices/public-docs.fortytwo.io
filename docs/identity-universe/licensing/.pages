@@ -1,8 +1,10 @@
-icon: receipt
+icon: ticket
 title: Licensing
 
 arrange:
   - index.md
+  - plandesign
+  - deployuse
   - my-licenses.md
   - api
   - ...

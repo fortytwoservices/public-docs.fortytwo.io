@@ -14,7 +14,7 @@ You decide what is sent, to whom and when, under **Workflows** in Fortytwo Unive
 You need:
 
 - a person who is allowed to **install apps** in your Slack workspace. In many workspaces that is a workspace administrator or owner;
-- a person with the **Workflow - administrator** role in Fortytwo Universe, to connect the workspace and build the workflows (see [Permissions](../get-started/permissions/index.md)).
+- a person with the **Workflow - administrator** role in Fortytwo Universe, to connect the workspace and build the workflows (see [Permissions](../../get-started/permissions/index.md)).
 
 It can be the same person. Whoever connects the workspace must be both.
 
@@ -134,7 +134,7 @@ Two things are worth knowing about how messages are delivered:
 
 You can find the messages that were not delivered in two places:
 
-- **The audit log** shows **Message sent** and **Message not delivered**, from the source **Notifications**. Open an event to see the channel or the person it was for and why it failed. See [Audit log](../auditlog/index.md).
+- **The audit log** shows **Message sent** and **Message not delivered**, from the source **Notifications**. Open an event to see the channel or the person it was for and why it failed. See [Audit log](../../auditlog/index.md).
 - **A workflow can react to it.** The trigger **When a message cannot be delivered**, under **Notifications**, starts a workflow each time a Slack message, a [Teams message](./teams.md) or an [email](./email.md) is given up on, for example to tell an operations channel or to call a webhook.
 
 ## Disconnect a workspace
