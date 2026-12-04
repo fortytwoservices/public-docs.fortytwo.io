@@ -1,11 +1,13 @@
 ---
-description: Buy AI Universe on Microsoft Marketplace, then paste one command to install it in your subscription. After that, everything happens in the control panel.
+description: Follow this guide to install AI Universe in your own Azure subscription.
 icon: download
 ---
 
 # Install AI Universe
 
-AI Universe is bought on Microsoft Marketplace and installed into your own Azure subscription. The install page asks four questions and gives you one command to paste. It always offers the newest release of the installer, `fortytwo-setup`.
+Check [Before you install](before-you-install.md) before you start.
+
+## Installation Steps
 
 ::::::steps
 ### Buy it on Microsoft Marketplace
@@ -56,10 +58,14 @@ The installer asks which subscription to install into. When it asks, add one NS 
 The install takes 20 to 45 minutes. If it stops, or Cloud Shell disconnects, see [Resume the install](troubleshoot-install.md#resume-the-install).
 ::::::
 
+## What gets created
+
+The installer creates everything inside the subscription you give it: networking, the control panel, the kernel, the AI gateway, a PostgreSQL database, a Key Vault, a container registry and Microsoft Foundry for the models. Nothing is reachable from the internet except through the Application Gateway and its web application firewall.
+
 ## When it finishes
 
 Open the control panel address and sign in. See [First sign-in](first-sign-in.md).
 
-:::note
-There is no separate upgrade tool. Once installed, the platform is upgraded from the control panel. See [Upgrades](../operations/upgrades.md).
+:::tip
+If the install stops or fails, see [Troubleshoot an install](troubleshoot-install.md).
 :::
