@@ -1,11 +1,9 @@
 ---
-description: What you need in Azure, Entra ID and DNS before AI Universe can be installed in your tenant.
+description: What you need in Azure, Entra ID, DNS, GitHub and Microsoft Marketplace before AI Universe can be installed in your tenant.
 icon: clipboard-check
 ---
 
 # Before you install
-
-AI Universe is installed into your own Azure subscription by someone in your organisation, after buying it on Microsoft Marketplace. See [Install AI Universe](install.md). Have these ready before you start.
 
 ## Checklist
 
@@ -35,15 +33,19 @@ Changing the app domain later means every app has to be set up again. Pick one y
 
 A shared mailbox or distribution list for the platform's alerts, for example `platform-admins@yourcompany.com`. Without one, the deployment raises no alerts at all.
 
-### A GitHub organisation
+### A GitHub.com organisation
 
 Every app's code lives in its own repository. After the install you connect the platform to a GitHub **organisation** (not a personal account). See [Connect GitHub](connect-github.md).
+
+:::note
+The organisation must be on github.com.
+:::
+
+### Enroll in Microsoft Marketplace Subscription
+
+Buy [Fortytwo AI Universe on Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/fortytwoio.fortytwo_ai_universe) in the same tenant as the subscription you will install into. The subscription is active as soon as the purchase is done.
 ::::
 
-## What gets created
+## Ready to go?
 
-The installer creates everything inside the subscription you give it: networking, the control panel, the kernel, the AI gateway, a PostgreSQL database, a Key Vault, a container registry and Microsoft Foundry for the models. Nothing is reachable from the internet except through the Application Gateway and its web application firewall.
-
-:::tip
-If an install stops part-way, `fortytwo-setup --diagnose -g <resource group>` gives a read-only report of what is wrong. It changes nothing. Send the whole output to Fortytwo support. Common stops and their fixes are in [Troubleshoot an install](troubleshoot-install.md).
-:::
+Continue to [Install AI Universe](install.md).
