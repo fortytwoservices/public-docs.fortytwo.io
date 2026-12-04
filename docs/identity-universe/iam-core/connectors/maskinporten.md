@@ -45,6 +45,8 @@ After adding the application, use **add your own public keys ("Egne public nøkl
 
 To be as secure as possible, we use separate keys per tenant. In order to get your keys, submit the below form with your Entra tenant ID, which you can find at [whatismytenantid.com](https://www.whatismytenantid.com/)
 
+<!-- markdownlint-capture -->
+<!-- markdownlint-disable MD033 -->
 <form action="https://prod-22.norwayeast.logic.azure.com:443/workflows/99f74391cd854a02b5446d804f273759/triggers/When_an_HTTP_request_is_received/paths/invoke" method="GET" target="_blank">
     <input type="hidden" name="api-version" value="2016-10-01">
     <input type="hidden" name="sp" value="/triggers/When_an_HTTP_request_is_received/run">
@@ -53,6 +55,7 @@ To be as secure as possible, we use separate keys per tenant. In order to get yo
     <input type="text" style='border: 1px solid #000000;' name="tenantid" placeholder="Entra tenant ID" required pattern="[0-9a-z]{8}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{4}-[0-9a-z]{12}" title="Input a valid guid">
     <input type="submit" value="Get JWKS">
 </form>
+<!-- markdownlint-restore -->
 
 All the keys must be added to your client in Maskinporten using the *Add key (Legg til nøkkel)* feature:
 

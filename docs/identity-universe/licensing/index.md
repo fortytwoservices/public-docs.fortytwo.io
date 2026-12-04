@@ -13,6 +13,7 @@ You see Licensing in the menu when you hold the **Licensing - administrator** or
 ::::steps
 
 ### Consent to Fortytwo Universe - Licensing - Read
+
 Licensing reads users, licenses, sign-ins, usage reports, applications and group memberships from your tenant through its own application. A Global Administrator or Privileged Role Administrator consents to it:
 
 [Fortytwo Universe - Licensing - Read](https://login.microsoftonline.com/common/adminconsent?client_id=6511886a-300a-466b-8c7b-09539178e242)
@@ -30,6 +31,7 @@ Licensing reads users, licenses, sign-ins, usage reports, applications and group
 | `MailboxSettings.Read` | Shared, room and equipment mailboxes, which are never warned |
 
 ### Consent to Fortytwo Universe - Licensing - Reclaim
+
 Only needed if licenses are to be removed. Removing a license is done by a second application, so a tenant that only reports and warns never grants write access. Consent to it before you turn on **Allow reclaiming licenses** under **Settings**:
 
 [Fortytwo Universe - Licensing - Reclaim](https://login.microsoftonline.com/common/adminconsent?client_id=c928b742-23ab-4c3b-8a5d-65abc8a7529d)
