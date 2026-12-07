@@ -39,6 +39,9 @@ The page also counts the replies blocked in the last thirty days. Each one is a 
 
 - agents stop responding in every app
 - app tools stop running
+- the AI gateway rejects every new model call
+
+A reply an app is already receiving straight from the AI gateway when you pause AI runs to its end. Every call after that is rejected.
 
 Nothing is deleted and nothing is changed. You are asked to confirm first.
 
