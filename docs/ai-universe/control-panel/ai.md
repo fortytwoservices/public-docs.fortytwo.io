@@ -41,7 +41,7 @@ The page also counts the replies blocked in the last thirty days. Each one is a 
 - app tools stop running
 - the AI gateway rejects every new model call
 
-A reply an app is already receiving straight from the AI gateway when you pause AI runs to its end. Every call after that is rejected.
+A reply an app is already receiving straight from the AI gateway when you pause AI runs to its end. Every call after that is rejected. If the platform cannot update the gateway's pause setting, an app calling the gateway directly can still get replies for up to one minute after you pause.
 
 Nothing is deleted and nothing is changed. You are asked to confirm first.
 
