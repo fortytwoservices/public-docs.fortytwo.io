@@ -74,6 +74,12 @@ An agent that names no model of its own uses its app's default.
 
 There are no model aliases: the deployment name is the name an app or agent asks for.
 
+## Claude models
+
+A Claude model deployed from the list is used by apps and agents like any other model, and is added to an app the same way. The AI gateway sends a Claude call to the model in Anthropic's own Messages format, after the same checks as every other call: whether AI is paused, the app's permitted models, its call rate and its token limit.
+
+A Claude call may describe only the app's own tools. The gateway refuses a call that asks Claude to run one of its built-in server tools or to connect to an MCP server, so every tool an agent runs is one the platform governs (see [Agents](../apps/agents.md)).
+
 :::note[Another provider]
 To use a provider outside Microsoft Foundry's catalogue, add it as a **connection** in the Foundry project. The **Foundry project** card on the AI tab counts the connections, models, agents and tools the project holds.
 :::

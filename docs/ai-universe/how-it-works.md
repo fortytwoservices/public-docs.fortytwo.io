@@ -56,6 +56,6 @@ People sign in with their normal work account. An app only lets in the people an
 
 1. Someone asks an app's agent a question.
 2. The app sends it to the AI gateway, never straight to a model. Apps hold no model keys.
-3. The gateway checks the question against your [safety rules](control-panel/ai.md#safety-rules), records usage, and passes it to the model.
+3. The gateway checks which app is asking, whether that app may use the model, and the app's call rate and token limit. It checks the question against your [safety rules](control-panel/ai.md#safety-rules), records usage, and passes it to the model.
 4. The reply comes back through the same rules before the person sees it.
 5. If the agent needs to look something up, it calls one of the app's own tools. The platform only lets it use the tools you allowed on the [Agents](apps/agents.md) page.
