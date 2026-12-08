@@ -78,6 +78,8 @@ There are no model aliases: the deployment name is the name an app or agent asks
 
 A Claude model deployed from the list is used by apps and agents like any other model, and is added to an app the same way. The AI gateway sends a Claude call to the model in Anthropic's own Messages format, after the same checks as every other call: whether AI is paused, the app's permitted models, its call rate and its token limit.
 
+The [safety rules](ai.md#safety-rules) do not apply to Claude. Microsoft Foundry applies no content filter to Claude models, and the AI gateway adds none, so a Claude question or reply is not checked for harmful content. Deploy a Claude model only for apps whose content you accept without that check.
+
 A Claude call may describe only the app's own tools. The gateway refuses a call that asks Claude to run one of its built-in server tools or to connect to an MCP server, so every tool an agent runs is one the platform governs (see [Agents](../apps/agents.md)).
 
 :::note[Another provider]
