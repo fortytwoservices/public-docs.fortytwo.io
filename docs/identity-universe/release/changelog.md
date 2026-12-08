@@ -5,6 +5,11 @@
 - New [CoreIdentity](../iam-core/objecttypes/coreidentity.md) attributes available: ```entraAccountEnabled```
 - New [CoreRelationship](../iam-core/objecttypes/corerelationship.md) attributes available: ```leaveStartDate```, ```leaveEndDate```, ```leaveType```, ```leaveLength```, ```leavePercentage```
 - New [sync rule expressions](../iam-core/sync/syncrule-expressions.md#daysbetween) available: ```daysbetween```
+- Some updates to user roles and app permission naming:
+    - The user role "Collections - Administrator" previously had the value ```collection_criteria_definition-administrator``` in the bearer token. This is now the value ```collections-administrator```.
+    - The app role ```collections-criteria.criteria.read.all``` is now ```collections.collection.read.all```, with the same app role id as before
+    - The app role ```collections-criteria.criteria.readwrite.all``` is now ```collections.collection.readwrite.all```, with the same app role id as before
+    - The already deprecated user role ```iam-core-user``` has been disabled
 
 ## 2026-11-30
 
