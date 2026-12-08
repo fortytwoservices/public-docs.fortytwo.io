@@ -700,6 +700,32 @@ If more than one connector object matches, the sync fails for that object with a
 
 ---
 
+## Numeric expression
+
+### daysbetween
+
+Calculates the number of days between two input dates
+
+Procudes: **double**
+
+| Property | Type | Required |
+| - | - | - |
+| `start` | date-time expression | Yes |
+| `end` | date-time expression | Yes |
+
+```json
+{
+  "$type": "daysbetween",
+  "start": {
+    "$type": "datetimeutcnow"
+  },
+  "end": {
+    "$type": "todatetime",
+    "input": { "$type": "attribute", "attribute": "startdate" }
+  }
+}
+```
+
 ## Multi-valued expressions
 
 ### tostrings

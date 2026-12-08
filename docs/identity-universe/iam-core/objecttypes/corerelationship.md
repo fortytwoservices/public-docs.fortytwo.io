@@ -20,6 +20,11 @@ It carries everything that is true about a particular connection between a perso
 | multi-valued string       | costCenters                           | Cost centres the relationship is charged to                        |
 | datetime                  | startDate                             | When the relationship starts                                       |
 | datetime                  | endDate                               | When the relationship ends                                         |
+| datetime                  | leaveEndDate                          | When the relationship leave ends                                   |
+| datetime                  | leaveStartDate                        | When the relationship leave starts                                 |
+| string                    | leaveType                             | The type of leave a relationship is on                             |
+| double                    | leaveLength                           | The length of the current leave                                    |
+| double                    | leavePercentage                       | The percentage of the current leave                                |
 | reference to CoreOrgUnit  | orgUnit                               | The org unit the relationship is placed in                         |
 | reference to CoreIdentity | identity                              | The identity that has the relationship to the CoreOrgUnit          |
 | reference to CoreIdentity | manager                               | Not really used, but available                                     |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08
+
+- New [CoreIdentity](../iam-core/objecttypes/coreidentity.md) attributes available: ```entraAccountEnabled```
+- New [CoreRelationship](../iam-core/objecttypes/corerelationship.md) attributes available: ```leaveStartDate```, ```leaveEndDate```, ```leaveType```, ```leaveLength```, ```leavePercentage```
+- New [sync rule expressions](../iam-core/sync/syncrule-expressions.md#daysbetween) available: ```daysbetween```
+
 ## 2026-11-30
 
 - [Licensing](../licensing/index.md) is now available: see who holds which license, whether they use it and what it costs, and let policies warn idle holders and reclaim what nobody uses. It needs consent to the two new [Licensing applications](../get-started/index.md#admin-consent) and the new roles ```Licensing - administrator``` and ```Licensing - reader```.

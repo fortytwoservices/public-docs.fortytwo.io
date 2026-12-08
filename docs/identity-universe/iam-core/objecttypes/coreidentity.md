@@ -28,6 +28,7 @@ All [common attributes](common.md) are available as well
 | string | entraOnPremisesSamAccountName | The on-premises Active Directory sAMAccountName |
 | string | entraOnPremisesDistinguishedName | The on-premises Active Directory distinguished name |
 | boolean | entraOnPremisesSyncEnabled | Whether the Entra ID account is synchronized from on-premises AD |
+| boolean | entraAccountEnabled | Whether the Entra ID account is enabled or not |
 | reference to CoreRelationship | primaryRelationship | The person's main position, where they hold more than one |
 
 ## Primary relationship
