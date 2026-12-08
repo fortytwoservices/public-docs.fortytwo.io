@@ -59,11 +59,16 @@ export function md(text: string | null): string {
   return text ? String(markdown.processSync(text)) : '';
 }
 
-// Same code block (highlighting, label, copy button) as the Markdown pages.
-export async function codeBlock(lang: string, code: string): Promise<string> {
-  const fence = '~~~~~~';
+// Our own Markdown, rendered like the docs pages: building blocks, code blocks with copy buttons, heading anchors.
+// Links must be site paths (/identity-universe/...), since these pages have no file to resolve relative links from.
+export async function siteMarkdown(source: string): Promise<string> {
   const ctx = { dir: apiReference.path, resolvePage: () => null, isDir: () => false, assetFile: () => null };
-  return (await renderMarkdown(`${fence}${lang}\n${code}\n${fence}`, ctx)).html;
+  return (await renderMarkdown(source, ctx)).html;
+}
+
+export function codeBlock(lang: string, code: string): Promise<string> {
+  const fence = '~~~~~~';
+  return siteMarkdown(`${fence}${lang}\n${code}\n${fence}`);
 }
 
 function kebab(name: string): string {

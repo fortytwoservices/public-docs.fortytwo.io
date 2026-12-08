@@ -1,9 +1,10 @@
 ---
 import ApiReference from '../../../layouts/ApiReference.astro';
 import Operation from '../../../components/api/Operation.astro';
-import { apiUrl, getGalaxies, md, type Galaxy, type Tag } from '../../../lib/openapi';
+import { apiUrl, getGalaxies, md, siteMarkdown, type Galaxy, type Tag } from '../../../lib/openapi';
 import { apiReference } from '../../../config/openapi';
 import { icon } from '../../../lib/icons';
+import overviewSource from './_overview.md?raw';
 
 // One overview page, one page per galaxy (API) and one per object type (OpenAPI tag),
 // with every operation of that object type as a section.
@@ -21,6 +22,7 @@ export function getStaticPaths() {
 const { galaxy, tag } = Astro.props as { galaxy?: Galaxy; tag?: Tag };
 const galaxies = getGalaxies();
 const methods = (t: Tag) => [...new Set(t.operations.map((o) => o.method))];
+const overview = galaxy ? '' : await siteMarkdown(overviewSource.replaceAll('{baseUrl}', apiReference.baseUrl).replaceAll('{tokenScope}', apiReference.tokenScope));
 ---
 
 {
@@ -89,17 +91,7 @@ const methods = (t: Tag) => [...new Set(t.operations.map((o) => o.method))];
     <ApiReference title="API reference" description="Reference for the Identity Universe APIs, generated from their OpenAPI specifications, with a console to try each endpoint." eyebrow="Identity Universe" galaxies={galaxies}>
       <h1 class="page-title">API reference</h1>
       <p class="page-lead">Every Identity Universe API, generated from its OpenAPI specification. Pick an API, then an object type, to see its endpoints and try them.</p>
-      <div class="prose">
-        <h2 id="base-url">Base URL</h2>
-        <p>
-          All endpoints are relative to <code>{apiReference.baseUrl}</code>.
-        </p>
-        <h2 id="authentication">Authentication</h2>
-        <p>
-          Every request needs an Entra ID access token in the <code>Authorization: Bearer</code> header, for the scope <code>{apiReference.tokenScope}</code>. See <a href="/identity-universe/iam-core/api/authentication-powershell/">Authenticating PowerShell</a> for how to get one. Endpoints that list permissions accept a token that carries any one of them.
-        </p>
-        <h2 id="apis">APIs</h2>
-      </div>
+      <div class="prose" set:html={overview} />
       <div class="api-galaxy-grid">
         {galaxies.map((g) => (
           <a class="api-galaxy-card" href={apiUrl(g.id)}>
