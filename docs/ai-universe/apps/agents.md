@@ -37,7 +37,15 @@ Changes apply from the next question. Replies already given stay as they were.
 
 The **Try it** panel lets you ask the agent something the way your team would, before you invite anyone. Questions about the app's own data work best.
 
-The **Ask** button at the top of every app page opens the same conversation.
+The **Ask** button at the top of every app page opens the same conversation. The reply is shown as the agent writes it, word by word, and gets its AI mark when it is complete.
+
+- If the safety rules stop a reply partway, the text shown so far is removed and the app says that the request did not complete.
+- If AI is paused for the whole platform while the agent is writing, the text shown so far stays, with a line saying the reply is incomplete.
+- Apps created before this release show the whole reply at once, when it is complete. Their own code decides when to switch.
+
+### How long a question may run
+
+A question asked in an app may run for up to 220 seconds. In the **Try it** panel the limit is 120 seconds. When a question reaches the limit, the app says it did not respond in time. Asking again starts a new run; it does not continue the old one.
 
 ## More than one agent
 
