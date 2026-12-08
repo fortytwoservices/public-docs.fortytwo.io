@@ -47,3 +47,31 @@ Choose your coding tool and copy the command that opens the app in it.
 ## Publishing changes
 
 A new app runs the platform's starter version. To ship your own code, **publish a release** in the app's repository on GitHub. GitHub Actions builds it and deploys it to your Azure subscription. The app's **Home** tab shows under *What is running* which release is live.
+
+## Calling a model from your app's code
+
+Your app's server code can call the AI models the app may use: Claude in Claude's own Messages format, and every other chat model in the OpenAI chat completions format. Each call goes through the platform's AI gateway with the app's own identity, so the code contains no key.
+
+```ts
+import { createGalaxyInferenceClient } from '@fortytwoservices/ai-universe-galaxy-runtime';
+
+const models = createGalaxyInferenceClient();
+const reply = await models.anthropicMessages({
+  model: 'claude-sonnet',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Summarise this ticket.' }],
+});
+```
+
+`model` is the name of the model as it is listed on the control panel's [Models](../control-panel/models.md) page. Use `anthropicMessages` for a Claude model and `chatCompletions` for any other model. Add `stream: true` to the body to receive the reply as it is written.
+
+The gateway applies the same rules as to every other AI call of the app:
+
+| The gateway returns | When |
+| --- | --- |
+| 403 | the model is not the app's **Model** or one of the models it is allowed to use (see [App settings](app-settings.md)) |
+| 429 | the app has used up its **Rate limit** |
+| 503 | an administrator has paused AI on the platform |
+| 400 | the body contains no model, or asks for more than one completion |
+
+A call that sets no output limit is limited to 8,192 tokens, and no call writes more than 32,768. The usage is counted on the app's cost like every other AI call. Claude calls are not content-filtered; see [How it works](../how-it-works.md).
