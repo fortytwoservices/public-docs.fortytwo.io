@@ -162,7 +162,7 @@ const sendable = op.parameters.filter((p) => p.in === 'path' || p.in === 'query'
         <span class="api-field-name">Access token</span>
         <input class="api-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a bearer token" />
         <span class="api-field-hint">
-          A token for <code>{apiReference.tokenScope}</code>, see <a href="/identity-universe/iam-core/api/authentication-powershell/">Authenticating PowerShell</a>. It is kept only in this browser tab.
+          A token for <code>{apiReference.tokenScope}</code>, see <a href={`/${apiReference.path}/#authentication`}>Authentication</a>. It is kept only in this browser tab.
         </span>
       </label>
       {
