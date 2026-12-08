@@ -13,10 +13,8 @@ type Props = {
   updated?: Date | null;
   noindex?: boolean;
   hasSidebar?: boolean;
-  // Drops the max width, so header, sidebar and content use the whole window.
-  wide?: boolean;
 };
-const { title, description, productId = null, crumbs = [], updated = null, noindex = false, hasSidebar = false, wide = false } = Astro.props;
+const { title, description, productId = null, crumbs = [], updated = null, noindex = false, hasSidebar = false } = Astro.props;
 const product = products.find((p) => p.id === productId);
 const fullTitle = [title, product && product.name !== title ? product.name : null, title === site.title ? null : site.title]
   .filter(Boolean)
@@ -77,7 +75,7 @@ const jsonLd = [
       } catch {}
     </script>
   </head>
-  <body class:list={{ wide }}>
+  <body>
     <header class="site-header">
       <div class="container header-row">
         <button class="icon-button menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
