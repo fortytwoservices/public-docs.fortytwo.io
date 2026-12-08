@@ -40,6 +40,9 @@ CI runs the build and the link check on every pull request and fails on any prob
 - **Old MkDocs redirects** live in `redirects` in `src/config/products.ts`. Keep them.
 - **Heading text is an anchor.** Changing a heading changes its `#id`. Search `docs/` for links to that
   anchor and update them, then run the link check.
+- **The API reference** is generated from the live OpenAPI specs listed in `src/config/openapi.ts`, fetched into
+  `.sources/openapi/` at build time. Fix wording in the API itself, not here. Set `OPENAPI_HOST` to build
+  against another environment, for example `OPENAPI_HOST=https://dev-api.byfortytwo.com npm run build`.
 - **Remote products** (a product with `source` in `src/config/products.ts`) are fetched into `.sources/`
   at build time. Edit those docs in their own repository, never in `.sources/`.
 
@@ -70,15 +73,17 @@ CI runs the build and the link check on every pull request and fails on any prob
 |-|-|
 | `docs/<product>/` | Content, one folder per product, sidebar order in `.pages` files |
 | `src/config/products.ts` | Products, header tabs, remote sources, MkDocs redirects |
+| `src/config/openapi.ts` | The OpenAPI specs behind the Identity Universe API reference (`/identity-universe/api/`) |
 | `src/lib/content.ts` | Reads `docs/` and `.sources/`, builds pages and the sidebar |
 | `src/lib/markdown.ts` | Markdown pipeline: building blocks, links, image sizing, code highlighting |
 | `src/lib/mkdocs-compat.ts` | Converts MkDocs syntax in older pages |
 | `src/lib/llms.ts` | `/llms.txt`, `/llms-full.txt` and the per-page `.md` versions |
+| `src/lib/openapi.ts`, `src/pages/identity-universe/api/` | Turns the fetched specs into the API reference pages |
 | `src/layouts/` | Page shell (`Base.astro`) and doc page (`Doc.astro`) |
 | `src/scripts/client.ts` | All browser code: search, theme, mobile menu, lightbox, copy buttons |
 | `src/styles/tokens.css` | Design tokens, mirrored from the AI Universe design system |
 | `src/integrations/` | Build steps: legacy URLs and redirects, WebP copies |
-| `scripts/` | Fetching remote sources, the link check |
+| `scripts/` | Fetching remote sources and OpenAPI specs, the link check |
 
 ## Changing the site code
 

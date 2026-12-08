@@ -1,0 +1,116 @@
+---
+import ApiReference from '../../../layouts/ApiReference.astro';
+import Operation from '../../../components/api/Operation.astro';
+import { apiUrl, getGalaxies, md, type Galaxy, type Tag } from '../../../lib/openapi';
+import { apiReference } from '../../../config/openapi';
+import { icon } from '../../../lib/icons';
+
+// One overview page, one page per galaxy (API) and one per object type (OpenAPI tag),
+// with every operation of that object type as a section.
+export function getStaticPaths() {
+  const galaxies = getGalaxies();
+  return [
+    { params: { path: undefined }, props: {} },
+    ...galaxies.flatMap((galaxy) => [
+      { params: { path: galaxy.id }, props: { galaxy } },
+      ...galaxy.tags.map((tag) => ({ params: { path: `${galaxy.id}/${tag.slug}` }, props: { galaxy, tag } })),
+    ]),
+  ];
+}
+
+const { galaxy, tag } = Astro.props as { galaxy?: Galaxy; tag?: Tag };
+const galaxies = getGalaxies();
+const methods = (t: Tag) => [...new Set(t.operations.map((o) => o.method))];
+---
+
+{
+  galaxy && tag ? (
+    <ApiReference
+      title={`${tag.title} · ${galaxy.name} API`}
+      description={`${tag.title} endpoints in the Identity Universe ${galaxy.name} API: ${tag.operations.map((o) => o.title).slice(0, 4).join(', ')}${tag.operations.length > 4 ? ' and more' : ''}.`}
+      eyebrow={`${galaxy.name} API`}
+      galaxies={galaxies}
+      galaxy={galaxy}
+      tag={tag}
+    >
+      <h1 class="page-title">{tag.title}</h1>
+      {tag.description ? <div class="page-lead" set:html={md(tag.description)} /> : <p class="page-lead">{tag.operations.length} {tag.operations.length === 1 ? 'endpoint' : 'endpoints'} in the {galaxy.name} API.</p>}
+      <ul class="api-summary" data-pagefind-ignore>
+        {tag.operations.map((op) => (
+          <li>
+            <a href={`#${op.id}`}>
+              <span class={`method method-${op.method}`}>{op.method.toUpperCase()}</span>
+              <code>{op.path}</code>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {tag.operations.map((op) => <Operation op={op} />)}
+    </ApiReference>
+  ) : galaxy ? (
+    <ApiReference
+      title={`${galaxy.name} API`}
+      description={`Reference for the Identity Universe ${galaxy.name} API: ${galaxy.tags.map((t) => t.title).join(', ')}.`}
+      eyebrow="API reference"
+      galaxies={galaxies}
+      galaxy={galaxy}
+    >
+      <h1 class="page-title">{galaxy.name} API</h1>
+      <p class="page-lead">
+        {galaxy.operationCount} endpoints across {galaxy.tags.length} object types.
+      </p>
+      <div class="api-meta" data-pagefind-ignore>
+        <span>
+          <Fragment set:html={icon('tag', 14)} />
+          {galaxy.title} {galaxy.version}
+        </span>
+        <a href={galaxy.specUrl}>
+          <Fragment set:html={icon('file-json', 14)} />
+          OpenAPI specification
+        </a>
+      </div>
+      <div class="api-tag-grid">
+        {galaxy.tags.map((t) => (
+          <a class="api-tag-card" href={apiUrl(galaxy.id, t.slug)}>
+            <strong>{t.title}</strong>
+            <span class="api-tag-count">
+              {t.operations.length} {t.operations.length === 1 ? 'endpoint' : 'endpoints'}
+            </span>
+            <span class="api-tag-methods">
+              {methods(t).map((m) => (
+                <span class={`method method-${m}`}>{m === 'delete' ? 'DEL' : m.toUpperCase()}</span>
+              ))}
+            </span>
+          </a>
+        ))}
+      </div>
+    </ApiReference>
+  ) : (
+    <ApiReference title="API reference" description="Reference for the Identity Universe APIs, generated from their OpenAPI specifications, with a console to try each endpoint." eyebrow="Identity Universe" galaxies={galaxies}>
+      <h1 class="page-title">API reference</h1>
+      <p class="page-lead">Every Identity Universe API, generated from its OpenAPI specification. Pick an API, then an object type, to see its endpoints and try them.</p>
+      <div class="prose">
+        <h2 id="base-url">Base URL</h2>
+        <p>
+          All endpoints are relative to <code>{apiReference.baseUrl}</code>.
+        </p>
+        <h2 id="authentication">Authentication</h2>
+        <p>
+          Every request needs an Entra ID access token in the <code>Authorization: Bearer</code> header, for the scope <code>{apiReference.tokenScope}</code>. See <a href="/identity-universe/iam-core/api/authentication-powershell/">Authenticating PowerShell</a> for how to get one. Endpoints that list permissions accept a token that carries any one of them.
+        </p>
+        <h2 id="apis">APIs</h2>
+      </div>
+      <div class="api-galaxy-grid">
+        {galaxies.map((g) => (
+          <a class="api-galaxy-card" href={apiUrl(g.id)}>
+            <span class="api-galaxy-icon" set:html={icon(g.icon, 20)} />
+            <strong>{g.name}</strong>
+            <span>
+              {g.operationCount} endpoints · {g.tags.length} object types
+            </span>
+          </a>
+        ))}
+      </div>
+    </ApiReference>
+  )
+}

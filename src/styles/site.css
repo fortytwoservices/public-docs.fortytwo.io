@@ -54,6 +54,10 @@ svg {
   padding: 0 24px;
 }
 
+.wide .container {
+  max-width: none;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {

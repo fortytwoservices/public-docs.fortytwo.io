@@ -1,0 +1,230 @@
+---
+import SchemaTree from './SchemaTree.astro';
+import { codeBlock, md, type Operation } from '../../lib/openapi';
+import { icon } from '../../lib/icons';
+import { apiReference } from '../../config/openapi';
+
+type Props = { op: Operation };
+const { op } = Astro.props;
+
+const LOCATIONS: Record<string, string> = { path: 'Path parameters', query: 'Query parameters', header: 'Headers', cookie: 'Cookies' };
+const groups = Object.entries(LOCATIONS)
+  .map(([where, label]) => ({ where, label, params: op.parameters.filter((p) => p.in === where) }))
+  .filter((g) => g.params.length);
+const bodyExample = op.body?.example ? await codeBlock('json', op.body.example) : null;
+const responses = await Promise.all(
+  op.responses.map(async (r) => ({ ...r, exampleHtml: r.example && r.example !== '{}' ? await codeBlock('json', r.example) : null })),
+);
+const tone = (status: string) => (status.startsWith('2') ? 'ok' : status.startsWith('4') || status.startsWith('5') ? 'error' : 'info');
+const sendable = op.parameters.filter((p) => p.in === 'path' || p.in === 'query' || p.in === 'header');
+---
+
+<section class="prose api-op" id={op.id} data-pagefind-weight="2">
+  {
+    op.titleIsPath ? (
+      <h2 class="api-op-title api-endpoint">
+        <span class={`method method-${op.method}`}>{op.method.toUpperCase()}</span>
+        <code>{op.path}</code>
+        {op.deprecated && <span class="api-flag api-flag-deprecated">deprecated</span>}
+        <a class="anchor" href={`#${op.id}`} aria-label="Link to this endpoint" set:html={icon('link', 14)} />
+      </h2>
+    ) : (
+      <>
+        <h2 class="api-op-title">
+          {op.title}
+          <a class="anchor" href={`#${op.id}`} aria-label="Link to this endpoint" set:html={icon('link', 14)} />
+        </h2>
+        <div class="api-endpoint">
+          <span class={`method method-${op.method}`}>{op.method.toUpperCase()}</span>
+          <code>{op.path}</code>
+          {op.deprecated && <span class="api-flag api-flag-deprecated">deprecated</span>}
+        </div>
+      </>
+    )
+  }
+
+  {op.description && <div class="api-desc" set:html={md(op.description)} />}
+
+  {
+    op.scopes && (
+      <div class="api-scopes">
+        <p class="api-label">
+          <Fragment set:html={icon('shield-check', 14)} />
+          Requires one of these permissions
+        </p>
+        <ul>
+          {op.scopes.map((s) => (
+            <li>
+              <code>{s}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    groups.map((g) => (
+      <div class="api-block">
+        <h3>{g.label}</h3>
+        <ul class="api-props">
+          {g.params.map((p) => (
+            <li>
+              <div class="api-prop-head">
+                <code class="api-prop-name">{p.name}</code>
+                <span class="api-type">{p.schema.type}</span>
+                {p.required && <span class="api-flag api-flag-required">required</span>}
+                {p.schema.deprecated && <span class="api-flag api-flag-deprecated">deprecated</span>}
+              </div>
+              {(p.description ?? p.schema.description) && <div class="api-prop-desc" set:html={md(p.description ?? p.schema.description)} />}
+              {p.schema.enum && (
+                <p class="api-prop-meta">
+                  Allowed values: {p.schema.enum.map((v, i) => (<>{i > 0 && ', '}<code>{v}</code></>))}
+                </p>
+              )}
+              {p.schema.default && (
+                <p class="api-prop-meta">
+                  Default: <code>{p.schema.default}</code>
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+
+  {
+    op.body && (
+      <div class="api-block">
+        <h3>
+          Request body
+          <span class="api-content-type">{op.body.contentType}</span>
+          {op.body.required && <span class="api-flag api-flag-required">required</span>}
+        </h3>
+        {op.body.description && <div class="api-desc" set:html={md(op.body.description)} />}
+        <p class="api-type-line">
+          <span class="api-type">{op.body.schema.type}</span>
+        </p>
+        {op.body.schema.properties.length > 0 && <SchemaTree node={op.body.schema} />}
+        {bodyExample && (
+          <details class="api-example">
+            <summary>Example request body</summary>
+            <Fragment set:html={bodyExample} />
+          </details>
+        )}
+      </div>
+    )
+  }
+
+  {
+    responses.length > 0 && (
+      <div class="api-block">
+        <h3>Responses</h3>
+        <div class="api-responses">
+          {responses.map((r) => {
+            const hasDetail = (r.schema && (r.schema.properties.length > 0 || r.schema.type !== 'object')) || r.exampleHtml;
+            const head = (
+              <>
+                <span class={`api-status api-status-${tone(r.status)}`}>{r.status}</span>
+                <span class="api-response-desc">{r.description}</span>
+                {r.schema && <span class="api-type">{r.schema.type}</span>}
+              </>
+            );
+            return hasDetail ? (
+              <details class="api-response">
+                <summary>
+                  {head}
+                  <span class="chevron" set:html={icon('chevron-right', 14)} />
+                </summary>
+                <div class="api-response-body">
+                  {r.schema && r.schema.properties.length > 0 && <SchemaTree node={r.schema} />}
+                  {r.exampleHtml && <Fragment set:html={r.exampleHtml} />}
+                </div>
+              </details>
+            ) : (
+              <div class="api-response api-response-plain">{head}</div>
+            );
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  <details class="api-try" data-pagefind-ignore>
+    <summary>
+      <Fragment set:html={icon('play', 14)} />
+      Try it
+      <span class="chevron" set:html={icon('chevron-right', 14)} />
+    </summary>
+    <form class="api-try-form" data-method={op.method.toUpperCase()} data-path={op.path} data-base={apiReference.baseUrl} data-content-type={op.body?.contentType ?? ''} method="dialog" novalidate>
+      <label class="api-field">
+        <span class="api-field-name">Access token</span>
+        <input class="api-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a bearer token" />
+        <span class="api-field-hint">
+          A token for <code>{apiReference.tokenScope}</code>, see <a href="/identity-universe/iam-core/api/authentication-powershell/">Authenticating PowerShell</a>. It is kept only in this browser tab.
+        </span>
+      </label>
+      {
+        sendable.map((p) => (
+          <label class="api-field">
+            <span class="api-field-name">
+              {p.name} <small>{p.in}</small>
+              {p.required && <small class="api-field-required">required</small>}
+            </span>
+            {p.schema.enum ? (
+              <select data-in={p.in} data-name={p.name} data-required={p.required ? '' : undefined}>
+                {!p.required && <option value="" />}
+                {p.schema.enum.map((v) => (
+                  <option value={v}>{v}</option>
+                ))}
+              </select>
+            ) : (
+              <input data-in={p.in} data-name={p.name} data-required={p.required ? '' : undefined} type="text" autocomplete="off" spellcheck="false" placeholder={p.schema.type} />
+            )}
+          </label>
+        ))
+      }
+      {
+        op.body && (
+          <label class="api-field">
+            <span class="api-field-name">
+              Body <small>{op.body.contentType}</small>
+            </span>
+            <textarea data-body rows={Math.min(16, Math.max(4, (op.body.example ?? '').split('\n').length))} spellcheck="false">{op.body.example ?? ''}</textarea>
+          </label>
+        )
+      }
+      <div class="api-field">
+        <span class="api-field-name">Request as code</span>
+        <div class="tabs api-snippets">
+          <div class="tab" data-label="curl">
+            <div class="code-block">
+              <div class="code-header">bash</div>
+              <pre class="shiki" tabindex="0"><code data-snippet="curl"></code></pre>
+            </div>
+          </div>
+          <div class="tab" data-label="PowerShell">
+            <div class="code-block">
+              <div class="code-header">PowerShell</div>
+              <pre class="shiki" tabindex="0"><code data-snippet="powershell"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="api-try-actions">
+        <button class="btn" type="submit">
+          <Fragment set:html={icon('send', 14)} />
+          Send request
+        </button>
+      </div>
+      <div class="api-try-result" hidden>
+        <p class="api-try-status" role="status"></p>
+        <div class="code-block api-try-response">
+          <div class="code-header">Response</div>
+          <pre class="shiki" tabindex="0"><code></code></pre>
+        </div>
+      </div>
+    </form>
+  </details>
+</section>

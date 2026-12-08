@@ -46,6 +46,14 @@
   --tone-success-border: rgb(16 185 129 / 0.3);
   --tone-success-text: #065f46;
 
+  /* HTTP methods in the API reference: GET blue, POST green, PUT and PATCH amber, DELETE red. */
+  --method-get: #1d4ed8;
+  --method-post: #047857;
+  --method-put: #b45309;
+  --method-patch: #b45309;
+  --method-delete: #b91c1c;
+  --method-other: #475569;
+
   --radius-pill: 48px;
   --radius-feature: 28px;
   --radius-card: 24px;
@@ -96,6 +104,12 @@
   --tone-warning-text: #fcd34d;
   --tone-error-text: #fca5a5;
   --tone-success-text: #a7f3d0;
+  --method-get: #93c5fd;
+  --method-post: #6ee7b7;
+  --method-put: #fcd34d;
+  --method-patch: #fcd34d;
+  --method-delete: #fca5a5;
+  --method-other: #cbd5e1;
   --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
   color-scheme: dark;
