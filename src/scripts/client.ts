@@ -196,6 +196,23 @@ if (tocLinks.length) {
   update();
 }
 
+// ---------- API reference ----------
+if ($('.api-try-form')) import('./api-console').then(({ mountApiConsoles }) => mountApiConsoles());
+
+// The sidebar marks the operation in view, like the table of contents does.
+const opLinks = $$<HTMLAnchorElement>('.api-op-link[data-op]');
+if (opLinks.length) {
+  const ops = $$('.api-op');
+  const update = () => {
+    let current = ops[0];
+    for (const op of ops) if (op.getBoundingClientRect().top < 160) current = op;
+    opLinks.forEach((a) => a.classList.toggle('active', a.dataset.op === current?.id));
+  };
+  addEventListener('scroll', update, { passive: true });
+  update();
+  opLinks.find((a) => a.classList.contains('active'))?.scrollIntoView({ block: 'nearest' });
+}
+
 // ---------- Search (Pagefind, built by `npm run build`) ----------
 const dialog = $<HTMLDialogElement>('#search-dialog')!;
 const input = $<HTMLInputElement>('#search-input')!;

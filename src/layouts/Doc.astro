@@ -6,6 +6,7 @@ import type { NavItem, Page } from '../lib/content';
 import { icon } from '../lib/icons';
 import { encodePath } from '../lib/markdown';
 import { site } from '../config/products';
+import { apiReference } from '../config/openapi';
 
 type Props = { page: Page; nav: NavItem[]; prev: Page | null; next: Page | null; eyebrow: string; productIndex: Page | null };
 const { page, nav, prev, next, eyebrow, productIndex } = Astro.props;
@@ -36,6 +37,16 @@ const updated = page.updated?.toLocaleDateString('en-GB', { day: 'numeric', mont
                   <a class="nav-link" href={`/${encodePath(productIndex.slug)}`} aria-current={productIndex.slug === page.slug ? 'page' : undefined}>
                     <span class="nav-icon" set:html={icon(productIndex.icon ?? 'book-open', 16)} />
                     {productIndex.navTitle === page.product.name ? 'Introduction' : productIndex.navTitle}
+                  </a>
+                </li>
+              )
+            }
+            {
+              apiReference.product === page.product.id && (
+                <li>
+                  <a class="nav-link" href={`/${apiReference.path}/`}>
+                    <span class="nav-icon" set:html={icon('braces', 16)} />
+                    API reference
                   </a>
                 </li>
               )

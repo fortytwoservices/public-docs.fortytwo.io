@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sources": "node scripts/fetch-sources.mjs",
+    "sources": "node scripts/fetch-sources.mjs && node scripts/fetch-openapi.mjs",
     "dev": "npm run sources && astro dev",
     "build": "npm run sources && astro build && pagefind --site dist",
     "preview": "astro preview",

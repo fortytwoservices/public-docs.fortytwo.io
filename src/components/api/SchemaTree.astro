@@ -1,0 +1,41 @@
+---
+import type { SchemaNode } from '../../lib/openapi';
+import { md } from '../../lib/openapi';
+
+type Props = { node: SchemaNode; label?: string };
+const { node, label = 'attributes' } = Astro.props;
+---
+
+<ul class="api-props">
+  {
+    node.properties.map(({ name, required, schema }) => (
+      <li>
+        <div class="api-prop-head">
+          <code class="api-prop-name">{name}</code>
+          <span class="api-type">{schema.type}</span>
+          {required && <span class="api-flag api-flag-required">required</span>}
+          {schema.nullable && <span class="api-flag">nullable</span>}
+          {schema.readOnly && <span class="api-flag">read-only</span>}
+          {schema.deprecated && <span class="api-flag api-flag-deprecated">deprecated</span>}
+        </div>
+        {schema.description && <div class="api-prop-desc" set:html={md(schema.description)} />}
+        {schema.enum && (
+          <p class="api-prop-meta">
+            Allowed values: {schema.enum.map((v, i) => (<>{i > 0 && ', '}<code>{v}</code></>))}
+          </p>
+        )}
+        {schema.default && (
+          <p class="api-prop-meta">
+            Default: <code>{schema.default}</code>
+          </p>
+        )}
+        {schema.properties.length > 0 && (
+          <details class="api-children">
+            <summary>Show child {label}</summary>
+            <Astro.self node={schema} label={label} />
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>

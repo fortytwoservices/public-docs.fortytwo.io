@@ -1,0 +1,99 @@
+---
+import Base from './Base.astro';
+import DrawerProducts from '../components/DrawerProducts.astro';
+import { icon } from '../lib/icons';
+import { apiUrl, type Galaxy, type Tag } from '../lib/openapi';
+import { apiReference } from '../config/openapi';
+import { products } from '../config/products';
+import '../styles/api.css';
+
+type Props = {
+  title: string;
+  description: string;
+  eyebrow: string;
+  galaxies: Galaxy[];
+  galaxy?: Galaxy;
+  tag?: Tag;
+};
+const { title, description, eyebrow, galaxies, galaxy, tag } = Astro.props;
+const product = products.find((p) => p.id === apiReference.product)!;
+const crumbs = [
+  { name: 'Docs', path: '/' },
+  { name: product.name, path: `/${product.id}/` },
+  { name: 'API reference', path: apiUrl() },
+  ...(galaxy ? [{ name: galaxy.name, path: apiUrl(galaxy.id) }] : []),
+  ...(galaxy && tag ? [{ name: tag.title, path: apiUrl(galaxy.id, tag.slug) }] : []),
+];
+const current = Astro.url.pathname;
+---
+
+<Base title={title} description={description} productId={product.id} crumbs={crumbs} hasSidebar wide>
+  <div class="container docs-grid api-grid">
+    <aside class="sidebar" id="sidebar" aria-label="API reference navigation">
+      <nav>
+        <div class="nav-section">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href={`/${product.id}/`}>
+                <span class="nav-icon" set:html={icon('arrow-left', 16)} />
+                {product.name} docs
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href={apiUrl()} aria-current={current === apiUrl() ? 'page' : undefined}>
+                <span class="nav-icon" set:html={icon('braces', 16)} />
+                API reference
+              </a>
+            </li>
+          </ul>
+        </div>
+        {
+          galaxies.map((g) => (
+            <div class="nav-section">
+              <a class="nav-section-title api-galaxy-title" href={apiUrl(g.id)} aria-current={current === apiUrl(g.id) ? 'page' : undefined}>
+                <span set:html={icon(g.icon, 16)} />
+                {g.name}
+              </a>
+              <ul class="nav-list">
+                {g.tags.map((t) => {
+                  const href = apiUrl(g.id, t.slug);
+                  return (
+                    <li>
+                      <details class="nav-group" open={current === href}>
+                        <summary>
+                          {t.title}
+                          <span class="chevron" set:html={icon('chevron-right', 14)} />
+                        </summary>
+                        <ul class="nav-list api-op-list">
+                          {t.operations.map((op) => (
+                            <li>
+                              <a class="nav-link api-op-link" href={`${href}#${op.id}`} data-op={current === href ? op.id : undefined}>
+                                <span class={`method method-${op.method}`}>{op.method === 'delete' ? 'DEL' : op.method.toUpperCase()}</span>
+                                <span class:list={['api-op-label', { 'is-path': op.titleIsPath }]}>{op.titleIsPath ? op.path : op.title}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        }
+        <DrawerProducts current={product.id} />
+      </nav>
+    </aside>
+
+    <main class="main" data-pagefind-body>
+      <article class="article api-article">
+        <div class="article-head" data-pagefind-ignore>
+          <p class="eyebrow">{eyebrow}</p>
+        </div>
+        <span data-pagefind-filter="product" data-pagefind-meta="product" data-pagefind-ignore hidden>{product.name}</span>
+        <slot />
+      </article>
+    </main>
+  </div>
+</Base>
