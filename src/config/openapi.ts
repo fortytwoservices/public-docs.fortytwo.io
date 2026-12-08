@@ -20,5 +20,7 @@ export const apiReference = {
     { id: 'organization', name: 'Organization', icon: 'users', spec: '/organization/swagger/v1/swagger.json' },
     { id: 'change-email', name: 'Change email', icon: 'mail', spec: '/changeemail/swagger/v1/swagger.json' },
     { id: 'education', name: 'Education', icon: 'graduation-cap', spec: '/education/swagger/v1/swagger.json' },
+    { id: 'notifications', name: 'Notifications', icon: 'info', spec: '/notifications/swagger/v1/swagger.json' },
+    { id: 'workflows', name: 'Workflows', icon: 'clipboard-check', spec: '/events-manager/swagger/v1/swagger.json' },
   ] satisfies ApiSpec[],
 };
