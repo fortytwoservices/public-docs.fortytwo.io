@@ -70,6 +70,8 @@ $('.toc-mobile')?.addEventListener('click', (e) => {
 function addCopyButton(block: HTMLElement) {
   const pre = $('pre', block)!;
   const button = document.createElement('button');
+  // Not a submit button: code blocks and tabs also sit inside forms, such as Try it on the API reference.
+  button.type = 'button';
   button.className = 'copy-button';
   button.setAttribute('aria-label', 'Copy code');
   button.innerHTML = COPY;
@@ -105,6 +107,7 @@ for (const tabs of $$('.tabs')) {
   list.setAttribute('role', 'tablist');
   panes.forEach((pane, i) => {
     const button = document.createElement('button');
+    button.type = 'button';
     button.setAttribute('role', 'tab');
     button.textContent = pane.dataset.label ?? `Tab ${i + 1}`;
     button.addEventListener('click', () => {
