@@ -71,7 +71,7 @@ By default, apps and tools outside your network call the AI gateway (Azure API M
 ```
 
 - An address directly under your workspace domain, such as `api.ai.example.com`, uses the workspace certificate and DNS name, so there is nothing more to set up.
-- For any other address, the installer creates a self-signed certificate, which callers do not trust until you replace it on the Application Gateway. Add a DNS record that points the address at the Application Gateway's public IP address.
+- For any other address, the platform creates a self-signed certificate and creates it again at every upgrade, so a certificate you put on the Application Gateway yourself is replaced. Use an address directly under your workspace domain for callers that check the certificate. Add a DNS record that points any other address at the Application Gateway's public IP address.
 - The public API Management address keeps working, so nothing that already calls it has to change.
 - The platform's own services always call API Management over a private endpoint in the platform network, with or without an API address.
 
