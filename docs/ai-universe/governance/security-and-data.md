@@ -20,6 +20,8 @@ Fortytwo has no access to your deployment. The only connections to Fortytwo are 
 | Browsers, to the control panel and apps | One Application Gateway with a web application firewall in prevention mode. Nothing else is reachable from the internet. |
 | Sign-in | Your own Entra ID, with your Conditional Access policies. Each app has its own registration and only lets in the people given access to it. |
 | AI and API calls | Through Azure API Management only. The platform's internal services accept calls from nothing else. |
+| The platform's own calls to API Management | Over a private endpoint in the platform network, so they do not leave your virtual network. |
+| API calls from outside, optionally behind the firewall | Install with an API address to put API Management behind the Application Gateway and its web application firewall as well. See [Install AI Universe](../get-started/install.md#put-the-api-gateway-behind-the-firewall). The public API Management endpoint remains on. |
 | Optionally, by network | Install with restricted access to allow only your own IP ranges. |
 
 ## How every AI call is governed

@@ -62,6 +62,19 @@ The install takes 20 to 45 minutes. If it stops, or Cloud Shell disconnects, see
 
 The installer creates everything inside the subscription you give it: networking, the control panel, the kernel, the AI gateway, a PostgreSQL database, a Key Vault, a container registry and Microsoft Foundry for the models. Nothing is reachable from the internet except through the Application Gateway and its web application firewall.
 
+## Put the API gateway behind the firewall
+
+By default, apps and tools outside your network call the AI gateway (Azure API Management) on its own public address. To route those calls through the Application Gateway and its web application firewall too, add an API address to the install command:
+
+```bash
+--api-host api.ai.example.com
+```
+
+- An address directly under your workspace domain, such as `api.ai.example.com`, uses the workspace certificate and DNS name, so there is nothing more to set up.
+- For any other address, the installer creates a self-signed certificate, which callers do not trust until you replace it on the Application Gateway. Add a DNS record that points the address at the Application Gateway's public IP address.
+- The public API Management address keeps working, so nothing that already calls it has to change.
+- The platform's own services always call API Management over a private endpoint in the platform network, with or without an API address.
+
 ## When it finishes
 
 Open the control panel address and sign in. See [First sign-in](first-sign-in.md).
