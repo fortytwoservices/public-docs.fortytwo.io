@@ -1,4 +1,4 @@
-# API and PowerShell
+# ChangeMail API
 
 [Swagger](https://api.fortytwo.io/changeemail/swagger/index.html)
 

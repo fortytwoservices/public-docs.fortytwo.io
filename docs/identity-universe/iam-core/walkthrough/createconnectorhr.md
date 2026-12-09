@@ -1,10 +1,8 @@
-# Create Connectors
+# Create Connector for HR
 
 Our HR system is representing an employee (person) as a single record in the API. There is also an API to read the organization structure. The person will have a reference to the department number in the org structure.
 
 In Identity Universe, there is fundamental support for having multiple employment records at the same time for one person. When you have an HR system that doesn't represent this, you might think you can ignore the [relationship object](../objecttypes/corerelationship.md) and synchronize everything directly to the [identity](../objecttypes/coreidentity.md). But the self-service interface for end-users assumes it can show a user's position, and for the best experience, we represent the single person object we have in HR with two objects in the connector space.
-
-There is also an Entra tenant. We will connect to it and read users from it so they can sign in to the portal.
 
 ## Steps
 
@@ -12,7 +10,7 @@ There is also an Entra tenant. We will connect to it and read users from it so t
 
 ### Create an Entra app and create connector
 
-To authenticate with Identity Universe, you will need an Entra app. Follow the [setup steps in connector API](../api/connector-api.md#setting-up). Also create the connector itself in these steps and use the name **My HR system**.
+To authenticate with Identity Universe, you will need an Entra app. Follow the [setup steps in connector API](../api/connector-api.md#setting-up) (only that single section). Also create the connector itself in these steps and use the name **My HR system**.
 
 Create a secret for the Entra app and note it.
 
@@ -49,21 +47,7 @@ Go to **Identity Hub** and click **My HR system**. Click **Connector space**
 
 Look at the imported objects in “Person”, “Employment”, and “Org Unit”. Note that Org Unit has a space in the portal, but its core name is still orgUnit.
 
-### Create an Entra ID connector
-
-Create an Entra ID connector following the steps in [Entra ID inbound](../connectors/entraidinbound.md). You can skip the step for creating a sync rule; we will do that in the next step of this guide.
-
-To actually complete the guide, create some of the users in the [employees](#employeescsv) file in Entra.
-
-Click **Sync now** on the connector to read data from your Entra tenant.
-
-Since your tenant probably has other users, use the filter option to find relevant users; for example, **employeeId is not empty**.
-
-![Result of running import Entra](./media/importentra-result.png)
-
 ::::
-
-At the end of this, you should have two connectors with data. The next step is to create sync rules and bring the data in.
 
 ## Appendix
 

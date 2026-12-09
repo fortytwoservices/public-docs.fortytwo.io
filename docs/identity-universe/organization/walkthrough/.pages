@@ -1,0 +1,8 @@
+icon: footprints
+title: Walkthrough
+
+arrange:
+  - index.md
+  - configure-orgunits.md
+  - configure-usersync.md
+  - verify.md
