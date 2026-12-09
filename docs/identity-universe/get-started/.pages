@@ -1,1 +1,9 @@
 icon: rocket
+title: Get started
+
+arrange:
+- index.md
+- permissions
+- jml
+- ...
+- walkthrough
