@@ -1,6 +1,6 @@
 # Collections API
 
-[Swagger](https://api.fortytwo.io/collections-criteria/swagger/index.html)
+Every endpoint is described in the [Collections API reference](/identity-universe/api/collections/).
 
 ## Authentication
 
@@ -49,11 +49,11 @@ Read-only, and covers criteria and joinable collections together.
 
 | Method | Route | Description |
 | - | - | - |
-| `GET` | `/collections/beta` | List all collections. Optional `objectType` query parameter. |
-| `GET` | `/collections/beta/search` | Search by `tags` and `attributes`. Attributes are given as `key:value`. |
-| `GET` | `/collections/beta/{collectionId}` | A single collection |
-| `GET` | `/collections/beta/{collectionId}/results` | Its members |
-| `POST` | `/collections/beta/{collectionId}/filter-members` | Given a list of object ids, return those that are members |
+| `GET` | [`/collections/beta`](/identity-universe/api/collections/collections/#get-collections-beta) | List all collections. Optional `objectType` query parameter. |
+| `GET` | [`/collections/beta/search`](/identity-universe/api/collections/collections/#get-collections-beta-search) | Search by `tags` and `attributes`. Attributes are given as `key:value`. |
+| `GET` | [`/collections/beta/{collectionId}`](/identity-universe/api/collections/collections/#get-collections-beta-collectionid) | A single collection |
+| `GET` | [`/collections/beta/{collectionId}/results`](/identity-universe/api/collections/collections/#get-collections-beta-collectionid-results) | Its members |
+| `POST` | [`/collections/beta/{collectionId}/filter-members`](/identity-universe/api/collections/collections/#post-collections-beta-collectionid-filter-members) | Given a list of object ids, return those that are members |
 
 !!! note "The kind is not on the payload"
     A collection returned by `/collections/beta` does not say whether it is a criteria or a joinable collection. If you need to know, look it up under the prefix for that kind.
@@ -62,15 +62,15 @@ Read-only, and covers criteria and joinable collections together.
 
 | Method | Route | Description |
 | - | - | - |
-| `GET` | `/collections-criteria/beta` | List |
-| `POST` | `/collections-criteria/beta` | Create. Returns the new id. |
-| `GET` | `/collections-criteria/beta/{id}` | Get one |
-| `PUT` | `/collections-criteria/beta/{id}` | Update |
-| `DELETE` | `/collections-criteria/beta/{id}` | Delete |
-| `GET` | `/collections-criteria/beta/{id}/results` | Members |
-| `POST` | `/collections-criteria/beta/{id}/results/filter-members` | Filter a candidate list down to members |
-| `POST` | `/collections-criteria/beta/preview` | Evaluate a condition without saving |
-| `GET` | `/collections-criteria/beta/tenant-schemas` | The attributes available to filter on |
+| `GET` | [`/collections-criteria/beta`](/identity-universe/api/collections/collections-criteria/#get-collections-criteria-beta) | List |
+| `POST` | [`/collections-criteria/beta`](/identity-universe/api/collections/collections-criteria/#post-collections-criteria-beta) | Create. Returns the new id. |
+| `GET` | [`/collections-criteria/beta/{id}`](/identity-universe/api/collections/collections-criteria/#get-collections-criteria-beta-id) | Get one |
+| `PUT` | [`/collections-criteria/beta/{id}`](/identity-universe/api/collections/collections-criteria/#put-collections-criteria-beta-id) | Update |
+| `DELETE` | [`/collections-criteria/beta/{id}`](/identity-universe/api/collections/collections-criteria/#delete-collections-criteria-beta-id) | Delete |
+| `GET` | [`/collections-criteria/beta/{id}/results`](/identity-universe/api/collections/collections-criteria/#get-collections-criteria-beta-id-results) | Members |
+| `POST` | [`/collections-criteria/beta/{id}/results/filter-members`](/identity-universe/api/collections/collections-criteria/#post-collections-criteria-beta-id-results-filter-members) | Filter a candidate list down to members |
+| `POST` | [`/collections-criteria/beta/preview`](/identity-universe/api/collections/collections-criteria/#post-collections-criteria-beta-preview) | Evaluate a condition without saving |
+| `GET` | [`/collections-criteria/beta/tenant-schemas`](/identity-universe/api/collections/schemas/#get-collections-criteria-beta-tenant-schemas) | The attributes available to filter on |
 
 Creating one takes `objectType`, `name` and `condition`, with `description` and `metadata` optional:
 
@@ -111,16 +111,16 @@ It responds with `preview`, `added` and `removed`. See [previewing](../plandesig
 
 | Method | Route | Description |
 | - | - | - |
-| `GET` | `/collections-joinable/beta` | List |
-| `POST` | `/collections-joinable/beta` | Create |
-| `GET` | `/collections-joinable/beta/{id}` | Get one |
-| `PUT` | `/collections-joinable/beta/{id}` | Update |
-| `DELETE` | `/collections-joinable/beta/{id}` | Delete |
-| `GET` | `/collections-joinable/beta/{id}/results` | Members |
-| `POST` | `/collections-joinable/beta/{id}/results/members` | Add members directly, bypassing the request flow |
-| `DELETE` | `/collections-joinable/beta/{id}/results/members` | Remove members directly |
-| `GET` | `/collections-joinable/beta/member-of` | Collections the caller is a member of |
-| `GET` | `/collections-joinable/beta/search` | Search by `tags` and `attributes` |
+| `GET` | [`/collections-joinable/beta`](/identity-universe/api/collections/joinable-collection/#get-collections-joinable-beta) | List |
+| `POST` | [`/collections-joinable/beta`](/identity-universe/api/collections/joinable-collection/#post-collections-joinable-beta) | Create |
+| `GET` | [`/collections-joinable/beta/{id}`](/identity-universe/api/collections/joinable-collection/#get-collections-joinable-beta-id) | Get one |
+| `PUT` | [`/collections-joinable/beta/{id}`](/identity-universe/api/collections/joinable-collection/#put-collections-joinable-beta-id) | Update |
+| `DELETE` | [`/collections-joinable/beta/{id}`](/identity-universe/api/collections/joinable-collection/#delete-collections-joinable-beta-id) | Delete |
+| `GET` | [`/collections-joinable/beta/{id}/results`](/identity-universe/api/collections/joinable-collection/#get-collections-joinable-beta-id-results) | Members |
+| `POST` | [`/collections-joinable/beta/{id}/results/members`](/identity-universe/api/collections/joinable-collection/#post-collections-joinable-beta-id-results-members) | Add members directly, bypassing the request flow |
+| `DELETE` | [`/collections-joinable/beta/{id}/results/members`](/identity-universe/api/collections/joinable-collection/#delete-collections-joinable-beta-id-results-members) | Remove members directly |
+| `GET` | [`/collections-joinable/beta/member-of`](/identity-universe/api/collections/joinable-collection/#get-collections-joinable-beta-member-of) | Collections the caller is a member of |
+| `GET` | [`/collections-joinable/beta/search`](/identity-universe/api/collections/joinable-collection/#get-collections-joinable-beta-search) | Search by `tags` and `attributes` |
 
 Creating one takes `objectType`, `name` and `joinPolicy` — see [the join policy](../plandesign/joinable.md#the-join-policy).
 
@@ -136,20 +136,20 @@ All under `/collections-joinable/beta/membership-requests`. These are the endpoi
 
 | Method | Route | Description |
 | - | - | - |
-| `POST` | `/{collectionId}/submit` | Ask to join |
-| `POST` | `/{collectionId}/submit-on-behalf` | A manager asks on behalf of a direct report |
-| `GET` | `/{collectionId}` | Requests for a collection |
-| `GET` | `/{collectionId}/{requestId}` | A single request |
-| `POST` | `/{collectionId}/{requestId}/approve` | Approve at the current gate |
-| `POST` | `/{collectionId}/{requestId}/reject` | Reject at the current gate |
-| `POST` | `/{collectionId}/{requestId}/cancel` | Withdraw a request not yet decided |
-| `POST` | `/{collectionId}/{requestId}/leave` | Leave a collection you are a member of |
-| `GET` | `/eligible` | Collections the caller may request to join |
-| `GET` | `/eligible/{userId}` | The same, for another user |
-| `GET` | `/submitted-on-behalf` | Requests the caller filed for other people |
-| `GET` | `/pending-approval` | The caller's own requests awaiting a decision |
-| `GET` | `/pending-approval-review` | Collections where the caller is the current approver |
-| `GET` | `/pending-approval-review/{collectionId}` | The requests in one of those collections awaiting the caller |
+| `POST` | [`/{collectionId}/submit`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-submit) | Ask to join |
+| `POST` | [`/{collectionId}/submit-on-behalf`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-submit-on-behalf) | A manager asks on behalf of a direct report |
+| `GET` | [`/{collectionId}`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-collectionid) | Requests for a collection |
+| `GET` | [`/{collectionId}/{requestId}`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-collectionid-requestid) | A single request |
+| `POST` | [`/{collectionId}/{requestId}/approve`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-requestid-approve) | Approve at the current gate |
+| `POST` | [`/{collectionId}/{requestId}/reject`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-requestid-reject) | Reject at the current gate |
+| `POST` | [`/{collectionId}/{requestId}/cancel`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-requestid-cancel) | Withdraw a request not yet decided |
+| `POST` | [`/{collectionId}/{requestId}/leave`](/identity-universe/api/collections/membership-request/#post-collections-joinable-beta-membership-requests-collectionid-requestid-leave) | Leave a collection you are a member of |
+| `GET` | [`/eligible`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-eligible) | Collections the caller may request to join |
+| `GET` | [`/eligible/{userId}`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-eligible-userid) | The same, for another user |
+| `GET` | [`/submitted-on-behalf`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-submitted-on-behalf) | Requests the caller filed for other people |
+| `GET` | [`/pending-approval`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-pending-approval) | The caller's own requests awaiting a decision |
+| `GET` | [`/pending-approval-review`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-pending-approval-review) | Collections where the caller is the current approver |
+| `GET` | [`/pending-approval-review/{collectionId}`](/identity-universe/api/collections/membership-request/#get-collections-joinable-beta-membership-requests-pending-approval-review-collectionid) | The requests in one of those collections awaiting the caller |
 
 Submitting takes optional `notes` and a `relationshipId` naming the position the membership is for. Approve and reject take the same two; cancel and leave take just `relationshipId`. All of them expect a body, so send `{}` if you have nothing to say.
 

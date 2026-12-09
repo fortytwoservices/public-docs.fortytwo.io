@@ -1,3 +1,3 @@
 # API and PowerShell
 
-[Swagger](https://api.fortytwo.io/organization/swagger/index.html)
+Every endpoint is described in the [Organization API reference](/identity-universe/api/organization/).

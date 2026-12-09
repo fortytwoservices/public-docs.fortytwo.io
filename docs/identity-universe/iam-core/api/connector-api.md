@@ -83,12 +83,12 @@ Two constraints matter when choosing property names in `data`:
 
 | Method | Route | Description |
 | - | - | - |
-| `GET` | `/sync/connectors/{connectorId}/data` | Everything currently in the connector space |
-| `POST` | `/sync/connectors/{connectorId}/data` | Create an object |
-| `GET` | `/sync/connectors/{connectorId}/data/{objectType}/{externalId}` | One object, by the identifiers you gave it |
-| `PUT` | `/sync/connectors/{connectorId}/data/{connectorObjectId}` | Replace an object |
-| `DELETE` | `/sync/connectors/{connectorId}/data/{connectorObjectId}` | Delete an object |
-| `GET` | `/sync/connectors/{connectorId}/data/configuration` | The connector's own configuration |
+| `GET` | [`/sync/connectors/{connectorId}/data`](/identity-universe/api/iam-core/connector-data/#get-all-connector-objects) | Everything currently in the connector space |
+| `POST` | [`/sync/connectors/{connectorId}/data`](/identity-universe/api/iam-core/connector-data/#create-a-new-connector-object) | Create an object |
+| `GET` | [`/sync/connectors/{connectorId}/data/{objectType}/{externalId}`](/identity-universe/api/iam-core/connector-data/#get-a-connector-object-by-externalid) | One object, by the identifiers you gave it |
+| `PUT` | [`/sync/connectors/{connectorId}/data/{connectorObjectId}`](/identity-universe/api/iam-core/connector-data/#update-connector-object) | Replace an object |
+| `DELETE` | [`/sync/connectors/{connectorId}/data/{connectorObjectId}`](/identity-universe/api/iam-core/connector-data/#delete-connector-object) | Delete an object |
+| `GET` | [`/sync/connectors/{connectorId}/data/configuration`](/identity-universe/api/iam-core/connector-data/#get-configuration) | The connector's own configuration |
 
 Responses are wrapped in an envelope:
 

@@ -2,7 +2,7 @@
 
 !!! note "Unfinished, this will be expanded"
 
-All education API endpoints are documented in the [swagger](https://api.fortytwo.io/education/swagger).
+All education API endpoints are documented in the [Education API reference](/identity-universe/api/education/).
 
 ## Authentication
 
