@@ -14,7 +14,7 @@ AI Universe is installed once per organisation, in a subscription you own. It is
 | **Control panel** | Where admins and app owners create apps, choose models, manage people and follow cost. Sign-in is with your own Entra ID. |
 | **Apps** | The AI apps your teams use. Each app has its own code repository, its own cloud resources, its own people and its own agent. In the platform's technical pages an app is also called a *galaxy*. |
 | **Kernel** | The engine behind the control panel. It creates apps, runs upgrades and talks to Entra ID and Azure on the platform's behalf. |
-| **AI gateway** | Every call to a model goes through it. It holds the only credential for the models, applies the safety rules and records usage for cost reporting. |
+| **AI gateway** | Every call to a model goes through it. It holds the only credential for the models, applies the safety rules to every model except Claude and records usage for cost reporting. |
 | **Microsoft Foundry** | Hosts the models and agents, in your subscription. |
 
 ```mermaid
@@ -56,6 +56,23 @@ People sign in with their normal work account. An app only lets in the people an
 
 1. Someone asks an app's agent a question.
 2. The app sends it to the AI gateway, never straight to a model. Apps hold no model keys.
-3. The gateway checks the question against your [safety rules](control-panel/ai.md#safety-rules), records usage, and passes it to the model.
-4. The reply comes back through the same rules before the person sees it.
+3. The gateway checks which app is asking, whether that app may use the model, and the app's call rate and token limit. For every model except Claude, it checks the question against your [safety rules](control-panel/ai.md#safety-rules). It records usage and passes the question to the model. Claude questions and replies are not checked against the safety rules (see [Claude models](control-panel/models.md#claude-models)).
+4. The reply comes back through the same rules and is shown to the person as the model writes it. If the rules stop the reply partway, the app removes what it has shown.
 5. If the agent needs to look something up, it calls one of the app's own tools. The platform only lets it use the tools you allowed on the [Agents](apps/agents.md) page.
+
+## Reading a reply as it is written
+
+An app asks for the streamed reply by sending `Accept: text/event-stream` with the question. Without that header it receives the whole reply as one JSON response, as before. In an app's own code, the galaxy runtime's `streamAgent()` returns the reply this way, and the `readAgentRun` reader in the galaxy kit package reads either form. Each piece of text arrives as it is written, followed by the complete reply with its record id.
+
+## The model APIs of the AI gateway
+
+The AI gateway serves two OpenAI model APIs at the same address:
+
+| API | Path | State |
+|-|-|-|
+| **Responses** | `POST /responses` | The API to use for OpenAI models. |
+| **Chat Completions** | `POST /chat/completions` | Deprecated. It still works, and every reply from the model contains a `Deprecation` header and a `Link` header to this page. |
+
+A Responses call passes the same checks as every other model call. Each call contains its whole conversation and its function tools, and nothing is stored in Microsoft Foundry between calls. The gateway rejects a call that refers to a previous response, a conversation, a stored prompt, a background run, a stored item or an uploaded file, a call with an input item other than a message, a function call, a function call output or a reasoning item, and a call with a tool that is not a function tool, so every tool runs in the app's own code. To keep a reasoning model's reasoning between turns, request `reasoning.encrypted_content` and send the reasoning items back in the next call.
+
+An app calls the Responses API through its inference client (see [Call a model](apps/call-a-model.md)). Move OpenAI calls from `/chat/completions` to `/responses`.

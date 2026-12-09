@@ -35,6 +35,56 @@ To check the connection from a terminal:
 pnpm mcp:check
 ```
 
+## Use the platform's models in Claude Code
+
+Claude Code can call the platform's Claude deployments instead of a provider account of your own. Each call goes through the platform's API gateway: it is checked against the AI pause, the models the app may call, the app's call rate and its token limit, and the gateway's log records the app and your Entra object ID for every call. There is no key to issue, store or rotate.
+
+You can use it when you are the app's owner, or have **Runs it** or **Can help build it** on its [People](people.md) tab. A role removed on the People tab stops your calls within five minutes.
+
+::::steps
+### Run the setup script
+
+The [setup script](build.md) on the app's **Build** tab asks *Set up Claude Code to use this platform's models?* after you sign in to Azure. Answer yes, or run the script with `--yes` (`-Yes` on Windows). The step is offered when the app may call at least one Claude deployment.
+
+### Start Claude Code in the repository
+
+The first time Claude Code starts in the folder, it asks whether you trust it. The settings apply only after you accept.
+::::
+
+The script writes these settings to `.claude/settings.local.json` in the repository. The file is in `.gitignore`, so it is never committed. To set it up by hand, write the same keys with your own values:
+
+```json
+{
+  "apiKeyHelper": "az account get-access-token --tenant <tenant ID> --scope api://<platform client ID>/access_as_user --query accessToken --output tsv",
+  "env": {
+    "ANTHROPIC_BASE_URL": "<gateway URL>/anthropic",
+    "ANTHROPIC_CUSTOM_HEADERS": "x-fortytwo-galaxy-id: <app ID>",
+    "ANTHROPIC_MODEL": "<Claude deployment name>",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "<Claude deployment name>",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "<Claude deployment name>",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<Claude deployment name>"
+  }
+}
+```
+
+The setup script contains the tenant ID, the gateway URL and the app ID. The platform client ID is the `BACKEND_APP_CLIENT_ID` value in the app's `.env`. The deployment name is a Claude deployment the app may call, from its settings page.
+
+Claude Code then signs in with the Azure CLI every five minutes and sends each call for this app only. To work on another app, run that app's setup script in its own repository.
+
+:::details[Calls are rejected]
+- **401**: the Azure sign-in has expired or is for another tenant. Run `az login --tenant <tenant ID>`.
+- **403, no role on this platform**: you were given a role recently. Run `az logout`, then `az login`, to get a token that contains it.
+- **403, not the owner, a galaxy-admin or a galaxy-developer**: ask someone who **Runs it** to add you on the [People](people.md) tab.
+- **403, the model is not one the app may call**: choose another deployment, or ask an administrator to allow it on the app's settings page.
+- **Claude Code still uses your own account**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX` and `CLAUDE_CODE_USE_FOUNDRY` take precedence over these settings, in your shell, in `~/.claude/settings.json` or in the repository's `.claude/settings.json`. The setup script lists each one it finds. Remove them.
+:::
+
+:::details[Your network must be allowed]
+The API gateway accepts calls only from the address ranges in the deployment's network access rule. Calls from a network outside those ranges are rejected before they reach a model. Ask the platform's administrator to add your network.
+:::
+
+Only Claude Code's command line is supported. The Claude Code extension for VS Code, and tools that take only a fixed key, are not.
+
 ## What your assistant can do
 
 | Tool | Who gets it | What it does |

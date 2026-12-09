@@ -20,7 +20,9 @@ Get the code and work in Claude Code, Codex, VS Code or Cursor.
 
 ## In your browser with Studio
 
-Choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
+When your platform has [Studio2](studio.md), the **Build** tab is not shown: choose **Change in Studio** at the top of the app's page instead.
+
+On a platform with the earlier Studio add-on, choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
 
 ## In your own coding tool
 
@@ -32,6 +34,7 @@ Choose your operating system, then **Download setup script** or copy the one-lin
 - checks for the tools it needs and offers to install any that are missing
 - signs you in to GitHub through your browser, so git can clone and push
 - asks for a folder and clones the app's repository into it
+- signs you in to Azure, then offers to set up Claude Code to use the platform's models for this app (see [Connect your coding assistant](coding-assistant.md#use-the-platforms-models-in-claude-code))
 
 It is safe to run twice.
 
@@ -47,3 +50,7 @@ Choose your coding tool and copy the command that opens the app in it.
 ## Publishing changes
 
 A new app runs the platform's starter version. To ship your own code, **publish a release** in the app's repository on GitHub. GitHub Actions builds it and deploys it to your Azure subscription. The app's **Home** tab shows under *What is running* which release is live.
+
+## Calling a model from your app's code
+
+Your app's server code can call the AI models the app may use, through the platform's AI gateway and with the app's own identity, so the code contains no key. See [Call a model from an app](call-a-model.md).

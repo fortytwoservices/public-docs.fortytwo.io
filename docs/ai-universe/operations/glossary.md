@@ -19,5 +19,9 @@ icon: languages
 | **Safety rules** | The checks every question and reply passes through, also called guardrails. |
 | **Pause all AI** | The switch that stops every agent and tool in every app, without deleting anything. |
 | **Studio** | Changing an app in your browser by describing the change in plain words. |
+| **Studio2** | The in-browser app builder add-on: it builds an app from a description in a live preview, then sets it up and publishes it. |
+| **Draft** | An app in Studio2 that is not published yet. Only the person who started it sees it. |
+| **Brief** | The list of requirements and rules for an app that Studio2 reads before every change. |
+| **Novi** | The platform assistant for administrators. It answers questions about the deployment and changes nothing. |
 | **Kernel** | The engine behind the control panel. |
 | **Foundry** | Microsoft Foundry, where your models and agents run in your Azure subscription. |

@@ -9,7 +9,7 @@ Your brand is set once, for the whole platform, and every new app starts from it
 
 ## Set once for every app
 
-An administrator sets the brand under **Settings** > **Branding**, which opens the **Your brand** section of the Designsystem: name, logo, browser icon, colours for light and dark, and the layout every app is built with. Each change shows straight away on the components below it.
+An administrator sets the brand under **Administration** > **Branding**: name, logo, browser icon, colours for light and dark, and the layout every app is built with. The colours set every colour of the portal's design system, in light and in dark mode, and the **Live preview** shows each change straight away. The whole brand can be downloaded and uploaded as a styling package, see [Branding](../control-panel/settings.md#branding).
 
 If a colour would make text, focus rings or markers hard to read, the page lists which pairs fail, refuses to save, and offers the nearest shade that passes WCAG 2.2 AA.
 
