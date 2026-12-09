@@ -1,6 +1,6 @@
 # ChangeMail API
 
-[Swagger](https://api.fortytwo.io/changeemail/swagger/index.html)
+Every endpoint is described in the [Change email API reference](/identity-universe/api/change-email/).
 
 The APIs for Change email are shared with the managed service [bytt.email](../../../managed-identity-services/Bytt.Email/index.md). The latter stores its configuration in Entra and Change email stores its configuration in Identity Universe. For this reason, some APIs are intended for one or the other service and cannot be used by the other.
 

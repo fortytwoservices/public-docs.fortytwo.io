@@ -1,3 +1,3 @@
 # API and PowerShell
 
-[Swagger](https://api.fortytwo.io/events-manager/swagger/index.html)
+The audit log is read through the [events endpoints](/identity-universe/api/workflows/events/) of the Workflows API.

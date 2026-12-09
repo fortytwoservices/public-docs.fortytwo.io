@@ -1,6 +1,6 @@
 # API and PowerShell
 
-[Swagger](https://api.fortytwo.io/iamcore/swagger)
+Every endpoint is described in the [IAM Core API reference](/identity-universe/api/iam-core/).
 
 ## Authentication
 
@@ -23,7 +23,7 @@ Invoke-RestMethod "https://api.fortytwo.io/iamcore/sync/connectors" -Headers (Ge
 
 ## Authorization
 
-All API endpoints requires some kind of authorization, which should be listed on the swagger.
+All API endpoints requires some kind of authorization, which is listed for each endpoint in the [API reference](/identity-universe/api/iam-core/).
 
 ### Users
 
@@ -52,23 +52,23 @@ Each core object type has its own set of routes under `https://api.fortytwo.io/i
 
 | Method | Route | Description |
 | - | - | - |
-| `GET` | `/coreobjects/identities` | List identities |
-| `GET` | `/coreobjects/identities/{id}` | One identity |
-| `GET` | `/coreobjects/identities/{id}/relationships` | The relationships that identity holds |
-| `GET` | `/coreobjects/identities/search?text=` | Search identities |
-| `POST` | `/coreobjects/identities/multiple` | Several identities by id, body `{ "ids": [] }` |
-| `GET` | `/coreobjects/orgunits` | List org units |
-| `GET` | `/coreobjects/orgunits/{id}` | One org unit |
-| `GET` | `/coreobjects/orgunits/{id}/relationships` | The relationships attached to that org unit |
-| `GET` | `/coreobjects/orgunits/search?text=` | Search org units |
-| `POST` | `/coreobjects/orgunits/multiple` | Several org units by id, body `{ "ids": [], "includeParents": false }` |
-| `GET` | `/coreobjects/relationships` | List relationships |
-| `GET` | `/coreobjects/relationships/{id}` | One relationship |
-| `GET` | `/coreobjects/relationships/search?text=` | Search relationships |
-| `POST` | `/coreobjects/relationships/multiple` | Several relationships by id, body `{ "ids": [] }` |
+| `GET` | [`/coreobjects/identities`](/identity-universe/api/iam-core/identities/#get-all-core-identities) | List identities |
+| `GET` | [`/coreobjects/identities/{id}`](/identity-universe/api/iam-core/identities/#get-a-single-core-identity) | One identity |
+| `GET` | [`/coreobjects/identities/{id}/relationships`](/identity-universe/api/iam-core/identities/#get-all-core-relationships-for-an-identity) | The relationships that identity holds |
+| `GET` | [`/coreobjects/identities/search?text=`](/identity-universe/api/iam-core/identities/#search-identities) | Search identities |
+| `POST` | [`/coreobjects/identities/multiple`](/identity-universe/api/iam-core/identities/#get-multiple-core-identities) | Several identities by id, body `{ "ids": [] }` |
+| `GET` | [`/coreobjects/orgunits`](/identity-universe/api/iam-core/org-unit/#get-all-core-org-units) | List org units |
+| `GET` | [`/coreobjects/orgunits/{id}`](/identity-universe/api/iam-core/org-unit/#get-a-single-core-org-unit) | One org unit |
+| `GET` | [`/coreobjects/orgunits/{id}/relationships`](/identity-universe/api/iam-core/org-unit/#get-relationships-for-org-unit) | The relationships attached to that org unit |
+| `GET` | [`/coreobjects/orgunits/search?text=`](/identity-universe/api/iam-core/org-unit/#search-org-units) | Search org units |
+| `POST` | [`/coreobjects/orgunits/multiple`](/identity-universe/api/iam-core/org-unit/#get-multiple-core-organizational-units) | Several org units by id, body `{ "ids": [], "includeParents": false }` |
+| `GET` | [`/coreobjects/relationships`](/identity-universe/api/iam-core/relationships/#get-all-core-relationships) | List relationships |
+| `GET` | [`/coreobjects/relationships/{id}`](/identity-universe/api/iam-core/relationships/#get-a-single-core-relationship) | One relationship |
+| `GET` | [`/coreobjects/relationships/search?text=`](/identity-universe/api/iam-core/relationships/#search-relationships) | Search relationships |
+| `POST` | [`/coreobjects/relationships/multiple`](/identity-universe/api/iam-core/relationships/#get-multiple-core-relationships) | Several relationships by id, body `{ "ids": [] }` |
 
 !!! warning "One deprecated route"
-    `GET /coreobjects/relationships/identity/{identityId}` still works but is deprecated. Use `GET /coreobjects/identities/{id}/relationships` instead.
+    [`GET /coreobjects/relationships/identity/{identityId}`](/identity-universe/api/iam-core/core-object/#get-all-core-relationships-by-identity-id) still works but is deprecated. Use [`GET /coreobjects/identities/{id}/relationships`](/identity-universe/api/iam-core/identities/#get-all-core-relationships-for-an-identity) instead.
 
 ### Paging
 
