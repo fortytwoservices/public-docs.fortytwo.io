@@ -27,10 +27,12 @@ icon: palette
 
 ## When a new app gets it
 
-The platform copies the branding into the app when its first draft is created in Studio, and again when it is published. The app stores it in its own repository:
+The platform copies the branding into the app once, when its first draft is created in Studio. The app stores it in its own repository:
 
 - `src/App/brand.json` contains the settings;
 - `src/App/wwwroot/brand/` contains the logo and the favicon.
+
+A publish adds one of these files only when the app does not contain it yet. It never overwrites an existing file, whether it was edited by hand or through Studio.
 
 A later change on the Branding page does not change apps that already exist.
 
