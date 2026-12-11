@@ -1,0 +1,54 @@
+---
+description: Your name, logo, colours and fonts. The platform copies them into every new app built in Studio.
+icon: palette
+---
+
+# Branding
+
+**Settings > Branding** holds your organisation's look. The **Designsystem** shows it, and every new app built in Studio starts with it.
+
+## What you set
+
+| Setting | Where a new app uses it |
+|-|-|
+| **Display name** | The header and the browser tab. |
+| **Short name** | The header on small screens. |
+| **Language** | The language of the page. |
+| **Copyright** | A line in the footer. |
+| **Logo** | The header. |
+| **Favicon** | The browser tab icon. |
+| **Primary colour** | The app's main colour, including the main action button. The button text is set to black or white, whichever is readable on that colour. |
+| **Accent colour** | The app's accent colour. |
+| **Corner radius** | The roundness of corners. |
+| **Body font** and **heading font** | The text. The app loads the font files. |
+| **Light and dark palette** | The colours in each theme. |
+| **Navigation** | A top bar, a sidebar or a coloured panel, and the colour of the navigation. |
+| **Density** | *Comfortable* or *compact* spacing. |
+
+## When a new app gets it
+
+The platform copies the branding into the app when its first draft is created in Studio, and again when it is published. The app stores it in its own repository:
+
+- `src/App/brand.json` contains the settings;
+- `src/App/wwwroot/brand/` contains the logo and the favicon.
+
+A later change on the Branding page does not change apps that already exist.
+
+:::note[Enforced design]
+When the design policy is enforced, every app reads the Branding page while it runs, and those values replace the ones in `brand.json`. A change on the Branding page then reaches every app at once.
+:::
+
+## Changing one app's branding
+
+`brand.json` is an ordinary file in the app's repository. A developer can edit it, or ask Studio to change it, for example *make the primary colour dark green*. When the design is enforced, the values from the Branding page replace the edited ones.
+
+## What a new app looks like
+
+A new app starts with:
+
+- a header with your logo and display name;
+- the navigation, with the current page marked; on a phone it opens as a drawer;
+- an **Ask** button;
+- a theme control with *Light*, *Dark* and *System*;
+- the account menu, with the name of the signed-in user;
+- a home page that lists the app's modules as cards, each with a description.

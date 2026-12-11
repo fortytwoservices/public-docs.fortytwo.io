@@ -22,6 +22,20 @@ Get the code and work in Claude Code, Codex, VS Code or Cursor.
 
 Choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
 
+A new app built in Studio starts with your organisation's [Branding](../control-panel/branding.md).
+
+### The preview
+
+The preview beside the chat shows the app as it runs. When the app is not running, the preview shows a page in the app's branding instead:
+
+| Page | When |
+|-|-|
+| *Starting your app* | The app is starting. |
+| *The app did not build* | The build failed. **Show details** lists the errors. |
+| *The app stopped with an error* | The app stopped during start-up. |
+
+**Fix it** puts a prompt with the errors in the chat box. Studio sends nothing until you choose **Send**, so you can edit the prompt first. Firefox does not show the **Fix it** button.
+
 ## In your own coding tool
 
 ::::steps
