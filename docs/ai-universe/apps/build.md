@@ -36,6 +36,8 @@ The preview beside the chat shows the app as it runs. When the app is not runnin
 
 **Fix it** puts a prompt with the errors in the chat box. Studio sends nothing until you choose **Send**, so you can edit the prompt first. Firefox does not show the **Fix it** button.
 
+If Studio could not set up your app, select **Try again** in the chat to run the setup again. Your draft and your changes are kept.
+
 ## In your own coding tool
 
 ::::steps
