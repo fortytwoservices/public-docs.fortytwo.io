@@ -1,46 +1,94 @@
 ---
-description: The platform's own settings. This deployment, the platform features, the technical pages IT needs, and your account.
+description: Administration holds the platform's own settings. People and AI, reports, branding and its styling package, add-ons such as Studio2, Novi, and the technical pages IT needs.
 icon: sliders-horizontal
+sidebarTitle: Administration
 ---
 
-# Settings
+# Administration
 
-The **Settings** tab holds the settings for the platform as a whole. Settings for one app are on that app's own [Settings](../apps/app-settings.md) tab.
+Administrators open **Administration** from the account menu. It holds the settings for the platform as a whole. Settings for one app are on that app's own [Settings](../apps/app-settings.md) tab.
 
-![Settings, Provisioning](/screenshots/ai-universe/settings-provisioning.webp)
+| Group | Page | What it is for |
+|-|-|-|
+| **You** | **My profile** | Your own details, and the GitHub account linked to you. |
+| **Workspace** | **Overview** | The platform at a glance. |
+| | **People and roles** | Who can sign in to the control panel, and who can create apps. See [People](people.md). |
+| | **AI and security** | Models, safety rules and pausing all AI. See [AI and models](ai.md). |
+| | **Build rules** | Rules for AI coding assistants in every app. See [Wisdom](../apps/wisdom.md). |
+| | **Agents** | Every agent in this deployment, grouped by the app it belongs to. See [Agents](#agents). |
+| **Reports** | **Cost**, **AI Act and compliance**, **Vulnerabilities** | See [Governance](../governance/security-and-data.md). |
+| **Platform IT** | **Environment and code**, **Network and access**, **App connections** | The deployment, who and where the control panel and apps can be reached from, and the connections apps use. |
+| | **Branding** | Your colours, fonts and logo. See [Branding](#branding). |
+| | **Activity log** | Every configuration change, when it was made and by whom. |
+| | **Version and health**, **Upgrade** | The running version, health checks and upgrades. See [Upgrades](../operations/upgrades.md). |
+| | **Add-ons** | Optional parts of the platform, such as Studio2. See [Add-ons](#add-ons). |
+| | **Setup** | The [setup wizard](../get-started/first-sign-in.md#the-setup-wizard). |
+| | **Support** | Health checks and approved repairs. See [Support](../operations/support.md). |
 
-## This deployment
+## Branding
 
-| Section | What you set |
-|-|-|
-| **Provisioning** | The **GitHub App** connection, the rate limit and database sizes for new apps, whether app creation is open, and who can use new apps by default. |
-| **Access** | Who and where the control panel and apps can be reached from. |
-| **Alerts & tags** | Where alerts go, and the Azure tags put on every resource the platform creates. |
-| **Reporting & compliance** | How long records are kept, such as the fingerprints of AI responses. See [Compliance](../governance/compliance.md). |
-| **Region & time** | The time zone and formats the control panel uses. |
+**Branding** sets the name, logo, browser icon, colours, corners and fonts of the control panel, and the look every new app starts from. See also [Branding an app](../apps/branding.md).
 
-## Platform
+The colours you save are the main colour, the highlight, a second and third colour and the grey. From them, the portal sets every colour of the design system, in light and in dark mode: text, cards, borders, inputs, focus rings, charts and the AI marks. Each text colour is checked against its background to reach WCAG AA or better. The status colours for success, warning and error stay as they are.
 
-| Section | What it is |
-|-|-|
-| **API assignments** | Every app with the permissions it is assigned on Microsoft Graph and other Entra APIs, and their consent state. Platform admins only. See [API assignments](api-assignments.md). |
-| **Agents** | Every agent across every app, and what each one is allowed to do. |
-| **Add-ons** | Optional parts of the platform you can install without waiting for a release, such as Studio. |
-| **Branding** | Your colours and logo, shown in the **Designsystem**. |
-| **Spend** | AI spend by app, by model and by department. |
-| **Feature flags** | Experimental and beta features that ship switched off, for you to turn on. |
-| **Release notes** | What changed in each version, in plain language. |
+**Live preview** shows the top bar, buttons and a card in your colours. While the page is open, the whole portal shows the new colours; leaving it restores the saved ones. Nothing is saved until you choose **Save**. **Reset to Fortytwo default** goes back to the Fortytwo brand.
 
-## Technical
+### The styling package
 
-Marked **IT**, for whoever runs the platform:
+![The Styling package card on the Branding page](/screenshots/ai-universe/admin-branding-styling-package.jpg)
 
-- **Support**: health checks and approved repairs. See [Support](../operations/support.md).
-- **Platform version**: the running version and upgrades. See [Upgrades](../operations/upgrades.md).
-- **Activity log**: every configuration change, when it was made and by whom.
+The styling package is the whole page as one JSON file: the name, copyright, logo, browser icon, colours, corners, fonts and app navigation. Use it to keep a copy of your brand, to move it to another deployment, or to edit it outside the portal.
 
-![The Activity log](/screenshots/ai-universe/settings-activity-log.webp)
+::::steps
+### Download it
 
-## Your account
+**Download styling package** saves `brand-package.json`.
 
-**Your profile**, including the GitHub account linked to you.
+### Edit it
+
+Change the values in the file. Colours are `#RRGGBB` values. The logo and the browser icon are embedded in the file.
+
+### Upload it
+
+**Upload styling package** reads the file and fills in the page with its values. Check them in the live preview, then choose **Save**. Nothing is saved until you do.
+::::
+
+The upload refuses a file larger than 1 MB, a file that is not JSON, a file that is not a styling package, and a file with a value that is not valid, and says which value it is.
+
+## Add-ons
+
+An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed.
+
+![The Add-ons page with AI Universe Studio2 installed](/screenshots/ai-universe/admin-add-ons-studio2.jpg)
+
+### Install Studio2
+
+**AI Universe Studio2** is the in-browser app builder, see [Build in Studio2](../apps/studio.md). It is installed once, for the whole platform.
+
+::::steps
+### Install it
+
+On **AI Universe Studio2**, choose **Install**. The page shows each step of the install as it runs. If you leave the page, the install keeps running; reload the page to see where it got to.
+
+### Open it
+
+When the card says **Installed**, Home shows the prompt box that builds apps in Studio2, and **Open AI Universe Studio2** opens it.
+::::
+
+When a newer version is available, the card shows it, with **Upgrade to** that version. **Remove** asks you to confirm, then deletes the add-on's resource group and everything in it. Reinstalling starts from nothing.
+
+## Novi
+
+**Novi** is the platform assistant for administrators. It opens from **Novi** in the top bar as a side panel, and answers questions about this deployment: its apps, health, spend, version, recent changes and settings. Novi only reads. It changes nothing.
+
+![Novi's settings](/screenshots/ai-universe/admin-novi-settings.jpg)
+
+Novi is off until an administrator switches it on, so it spends nothing on AI while it is off. To switch it on, go to **Environment and code**, open **Novi**, and turn on **Novi is on for Universe admins**. The page shows which model Novi uses.
+
+## Agents
+
+**Agents** lists every agent in the deployment: the platform's own, under **This platform's project**, and each app's, grouped by the app.
+
+:::note[The built-in platform agent is retired]
+Novi replaces the built-in Foundry agent `platform-agent`. After an upgrade, the platform deletes that agent from the Foundry project when its instructions are the ones the platform created it with. An agent whose instructions were edited is kept, and is listed under **This platform's project**. To delete it, choose it and then **Delete**. Deleting removes the agent and its managed identity from Foundry, and cannot be undone.
+:::

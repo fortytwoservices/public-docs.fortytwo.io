@@ -5,9 +5,9 @@ icon: circle-arrow-up
 
 # Upgrades
 
-New releases of AI Universe are installed from the control panel, under **Settings**, **Platform version**. Nobody needs to reinstall anything, and no one outside your tenant is involved.
+New releases of AI Universe are installed from the control panel, under **Administration** > **Upgrade**. Nobody needs to reinstall anything, and no one outside your tenant is involved.
 
-When a new version is out, the home page shows it under **Needs attention** with **Open Upgrade**.
+When a new version is out, the **Upgrade** page shows it.
 
 ![Settings, Platform version, with a new version available](/screenshots/ai-universe/settings-upgrade.webp)
 
@@ -52,6 +52,12 @@ Closing undoes nothing: whatever the upgrade already deployed stays deployed. Th
 ## Deployments from before general availability
 
 Upgrades start from the first generally available release. A deployment installed before it cannot be upgraded from the control panel: the upgrade refuses before it changes anything. Uninstall it and [install](../get-started/install.md) the current release fresh.
+
+## What an upgrade removes
+
+Migrations only add, but an upgrade can retire a part of the platform that something newer replaces. It then removes only what the platform created and nobody has changed:
+
+- **The built-in platform agent.** Novi, the admin assistant, replaces the Foundry agent `platform-agent`. After the upgrade, the platform deletes that agent when its instructions are the ones the platform created it with. An agent with edited instructions is kept, and an administrator can delete it from **Administration** > **Agents**. See [Novi](../control-panel/settings.md#novi).
 
 ## Apps and the platform libraries
 
