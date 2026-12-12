@@ -32,6 +32,7 @@ Choose your operating system, then **Download setup script** or copy the one-lin
 - checks for the tools it needs and offers to install any that are missing
 - signs you in to GitHub through your browser, so git can clone and push
 - asks for a folder and clones the app's repository into it
+- signs you in to Azure, then offers to set up Claude Code to use the platform's models for this app (see [Connect your coding assistant](coding-assistant.md#use-the-platforms-models-in-claude-code))
 
 It is safe to run twice.
 
