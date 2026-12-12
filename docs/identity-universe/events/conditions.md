@@ -43,7 +43,9 @@ A condition can use the values of the event itself, such as `ProductName`, `Reas
 
 For a person the event names, it can also use their display name, first name, last name, email address, user principal name and Entra object id. They are named after the event's value without `Id`: `RequesterEmail`, `CoreObjectEntraObjectId`.
 
-Nothing else about a person can be asked for. In particular, a condition cannot ask which organizational unit someone belongs to. Build a collection with that rule and let the workflow start when someone joins it.
+On collection membership, a condition can also ask about the objects connected to the member: their relationship, its org unit, its manager and the org unit's manager. `MemberOrgUnitDisplayName` **is one of** `Finance` runs the step only for members in that org unit. See [Values connected to the member](./index.md#values-connected-to-the-member) for every name.
+
+On other events, nothing else about a person can be asked for. In particular, a condition cannot ask which organizational unit someone belongs to. Build a collection with that rule and let the workflow start when someone joins it.
 
 ## Wait until a person has an account
 

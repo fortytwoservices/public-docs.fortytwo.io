@@ -91,6 +91,8 @@ To put a value from the event into the message, select it under **Insert from th
 
 When the event is about a person in the Universe ID, the list also has that person's display name, first name, last name, email and user principal name, for example `{{RequesterDisplayName}}` or `{{CoreObjectEmail}}`. This applies to the identity that changed, and to the person who asked to join, approved or rejected a request. The values are looked up when the workflow runs. If the person cannot be found, the message is not sent and the reason is recorded in the workflow run's outcome.
 
+On collection membership, the list also has the values of the objects connected to the member: their relationship, its org unit, its manager and the org unit's manager, for example `{{MemberManagerDisplayName}}` or `{{MemberOrgUnitDisplayName}}`. See [Values connected to the member](../index.md#values-connected-to-the-member) for every name, and for what happens when one is missing.
+
 Optionally select **Add a button**. The button opens an `https://` link, which can also be a value from the event, such as the link a person uses to keep a license.
 
 ### Check the preview and test it
@@ -115,7 +117,9 @@ The title can be up to 150 characters, the message up to 4,000 and the button te
 | When a request to join changes | The person who asked to join, the approver or the person who rejected the request, whichever every chosen event names |
 | When identity attributes change | The identity that changed |
 
-Some events name people by their **Universe ID** rather than their Entra account: access requests, identity changes and collections of identities. Fortytwo Universe looks up each person's Entra account when the workflow runs. Someone without one does not get the message, and is named in the run's outcome; everyone else still gets it.
+On both collection triggers, for collections of identities or relationships, the person can also be the member's manager (`MemberManagerId`) or the manager of the member's org unit (`MemberOrgUnitManagerId`), and for collections of relationships the person who holds the relationship (`MemberIdentityId`).
+
+Some events name people by their **Universe ID** rather than their Entra account: access requests, identity changes, collections of identities and the people connected to a member. Fortytwo Universe looks up each person's Entra account when the workflow runs. Someone without one does not get the message, and is named in the run's outcome; everyone else still gets it.
 
 ## What people see in Teams
 
