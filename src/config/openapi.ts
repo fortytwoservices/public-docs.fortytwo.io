@@ -17,6 +17,7 @@ export const apiReference = {
   specs: [
     { id: 'iam-core', name: 'IAM Core', icon: 'database', spec: '/iamcore/swagger/v1/swagger.json' },
     { id: 'collections', name: 'Collections', icon: 'layers', spec: '/collections-criteria/swagger/v1/swagger.json' },
+    { id: 'group-link', name: 'Group link', icon: 'users-collaboration', spec: '/group-link/swagger/v1/swagger.json' },
     { id: 'organization', name: 'Organization', icon: 'users', spec: '/organization/swagger/v1/swagger.json' },
     { id: 'change-email', name: 'Change email', icon: 'mail', spec: '/changeemail/swagger/v1/swagger.json' },
     { id: 'education', name: 'Education', icon: 'graduation-cap', spec: '/education/swagger/v1/swagger.json' },
