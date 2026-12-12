@@ -215,7 +215,8 @@
   margin-top: 0;
   padding-top: 40px;
   border-top: 1px solid hsl(var(--border));
-  scroll-margin-top: 120px;
+  /* Adds to html's scroll-padding-top; cancels the padding so the title lands like any other heading. */
+  scroll-margin-top: -40px;
 }
 
 .api-op + .api-op {
