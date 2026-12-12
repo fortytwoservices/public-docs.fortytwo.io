@@ -1,5 +1,5 @@
 ---
-description: Choose which AI models your agents may use, set the safety rules every question and reply passes through, and pause all AI with one switch.
+description: Choose which AI models your agents may use, set the safety rules questions and replies pass through, and pause all AI with one switch.
 icon: brain
 ---
 
@@ -21,7 +21,7 @@ To add a model, choose where inference is processed, or set the primary model, s
 
 ## Safety rules
 
-Every question and reply is checked for four kinds of harmful content: hate, violence, sexual content and self-harm. Choose how strict the check is:
+Every question and reply to a model other than Claude is checked for four kinds of harmful content: hate, violence, sexual content and self-harm. Claude questions and replies are not checked (see [Claude models](models.md#claude-models)). Choose how strict the check is:
 
 | Level | What it blocks |
 |-|-|
@@ -39,6 +39,9 @@ The page also counts the replies blocked in the last thirty days. Each one is a 
 
 - agents stop responding in every app
 - app tools stop running
+- the AI gateway rejects every new model call
+
+A reply an app is already receiving straight from the AI gateway when you pause AI runs to its end. Every call after that is rejected. If the platform cannot update the gateway's pause setting, an app calling the gateway directly can still get replies for up to one minute after you pause.
 
 Nothing is deleted and nothing is changed. You are asked to confirm first.
 
