@@ -68,6 +68,24 @@ az login
 
 Then [resume the install](troubleshoot-install.md#resume-the-install).
 
+## The PostgreSQL server size check fails
+
+Right after it registers the Azure resource providers, the installer reads which PostgreSQL server sizes the region offers to your subscription. It does this before it creates any resource.
+
+- Without `--postgres-sku`, the installer picks the first of `Standard_B2s`, `Standard_D2ds_v5`, `Standard_D2ds_v4` and `Standard_D2s_v3` that the region offers. You do not need to do anything.
+- With `--postgres-sku`, the installer uses the size you passed if the region offers it. It never replaces a size you passed.
+- When the deployment already has a PostgreSQL server, the installer keeps that server's size and skips the check.
+
+A failed check stops the run with `The Postgres SKU check failed before the install created any resource.` Fix the command, then run it again.
+
+| The check says | What to do |
+|-|-|
+| `--postgres-sku … is not listed in …. Re-run with --postgres-sku …, or without --postgres-sku to select one.` | The region does not offer the size you passed. Run again with the size the message suggests, or without `--postgres-sku`. |
+| `none of Standard_B2s, Standard_D2ds_v5, Standard_D2ds_v4, Standard_D2s_v3 is listed in …` | The region offers none of the sizes the installer picks from. Run again with `--postgres-sku` set to one of the sizes the message lists. |
+| `… lists no Postgres SKU.` | The region offers no PostgreSQL server size to this subscription. This requires a different region, such as Sweden Central. See [Start again](troubleshoot-install.md#start-again). |
+
+The check can also fail with one of the PostgreSQL messages in the table under [The preflight check fails](#the-preflight-check-fails). The same advice applies.
+
 ## The preflight check fails
 
 Before it deploys the platform, the installer checks that PostgreSQL and the AI model are available in the region and runs a dry run of the deployment. A failed check stops the run with `Preflight failed`.
