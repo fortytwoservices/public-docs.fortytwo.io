@@ -26,7 +26,7 @@ The **Settings** tab holds the settings for the platform as a whole. Settings fo
 | **API assignments** | Every app with the permissions it is assigned on Microsoft Graph and other Entra APIs, and their consent state. Platform admins only. See [API assignments](api-assignments.md). |
 | **Agents** | Every agent across every app, and what each one is allowed to do. |
 | **Add-ons** | Optional parts of the platform you can install without waiting for a release, such as Studio. |
-| **Branding** | Your colours and logo, shown in the **Designsystem**. |
+| **Branding** | Your name, logo, colours and fonts, shown in the **Designsystem** and copied into new apps. See [Branding](branding.md). |
 | **Spend** | AI spend by app, by model and by department. |
 | **Feature flags** | Experimental and beta features that ship switched off, for you to turn on. |
 | **Release notes** | What changed in each version, in plain language. |
