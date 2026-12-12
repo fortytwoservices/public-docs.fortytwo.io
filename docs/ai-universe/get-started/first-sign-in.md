@@ -1,5 +1,5 @@
 ---
-description: Sign in to the control panel for the first time and let the setup guide get the platform ready for its first app.
+description: Sign in to the control panel for the first time and let the setup wizard get the platform ready for its first app.
 icon: log-in
 ---
 
@@ -7,40 +7,31 @@ icon: log-in
 
 Open the control panel address from the installer and sign in with your work account. The person who ran the installer can always sign in. Everyone else needs to be let in first, see [People in the control panel](../control-panel/people.md).
 
-## The setup guide
+## The setup wizard
 
-The first time you sign in, the setup guide greets you: *Let's get your platform ready.* Choose **Let's start**.
+While GitHub is not connected, the setup wizard opens when an administrator first opens **Home** or **My apps** in a browser session. Its rail on the left lists the steps in three groups:
 
-![The setup guide's welcome screen](/screenshots/ai-universe/setup-guide-welcome-dialog.webp)
-
-The guide has three parts:
-
-| Part | What it covers |
+| Group | Steps |
 |-|-|
-| **1. Get connected** | Create the GitHub App, install it on your organisation, turn on GitHub sign-in and link your own GitHub account. See [Connect GitHub](connect-github.md). |
-| **2. Make it yours** (optional) | AI and data location, guardrails, branding and people. |
-| **3. Start building** | Create your first app, or invite the people who will. |
+| **Connect** (required) | **Create the GitHub App**, **Install it**, **Turn on GitHub sign-in** and **Link your own account (optional)**. See [Connect GitHub](connect-github.md). |
+| **Make it yours** (optional) | **AI and where data is processed**, **Safety rules**, **Branding** and **People**. |
+| **Start building** | **Make the first app**. |
 
-When the required steps are done, the guide shows *You're connected. The rest is up to you.* Go through the optional steps one by one, or choose **Looks good, I'm done**.
+**Next** stays off until the required steps are done. **Check again** reads their state again after you finish a step in GitHub.
 
-![The final step of the setup guide](/screenshots/ai-universe/setup-guide-ready-dialog.webp)
+When they are done, the wizard says *You are connected. The rest is up to you.* Choose **Go through them one by one** for the optional steps, or **Looks good, I'm done** to skip them and go to Home.
 
-If you chose **I'll do this later**, the home page keeps a **Finish platform setup** card until the required steps are done. You can also open the guide at any time from **Setup guide** in the account menu.
-
-![Home before setup is finished, with the Finish platform setup card](/screenshots/ai-universe/home-finish-platform-setup.webp)
+**Finish later** closes the wizard, and it does not open by itself again in that browser. Open it at any time from **Administration** > **Setup**, or from the **Connect GitHub** link on Home.
 
 ## The account menu
 
-Your initials in the top right corner open the account menu.
-
-![The account menu](/screenshots/ai-universe/account-menu.webp)
+Your avatar in the top right corner opens the account menu. It shows your name, email and role.
 
 | Item | What it does |
 |-|-|
-| **Your profile** | Your own details, and the GitHub account linked to you. |
-| **Technical details** | Shows the parts IT needs on every page: resource names, identities and logs. Off by default. |
-| **Appearance** | Light or dark. |
-| **Settings** | The platform's [settings](../control-panel/settings.md). |
-| **Setup guide** | Opens the setup guide again. |
-
-Under *Elsewhere in the portal* you also find **Documentation** and the **Designsystem**, which shows your platform's brand colours and components.
+| **My profile** | Your own details, and the GitHub account linked to you. |
+| **Administration** | The platform's settings and pages for IT. Administrators only. See [Home](../control-panel/home.md#administration-and-reports). |
+| **Reports** | Cost, AI Act and compliance, and vulnerabilities. Administrators only. |
+| **Appearance** | Switches between light and dark. |
+| **Help** | The support page. |
+| **Sign out** | Signs you out. |

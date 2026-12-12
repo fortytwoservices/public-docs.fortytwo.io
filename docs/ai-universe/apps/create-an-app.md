@@ -13,9 +13,7 @@ Administrators can always create apps. Anyone else needs to be allowed under **W
 
 ## Open the dialog
 
-Choose **Create an app** on the home page or on the **Apps** page.
-
-![The Apps page in list view](/screenshots/ai-universe/apps-list.webp)
+Choose **New app** in the top bar, or go to **Home**, then choose **Create an app**. When your platform has Studio, Home asks you to describe the app instead, and Studio builds it from your description.
 
 ## Fill it in
 
@@ -78,7 +76,7 @@ It is ready in about a minute. You don't have to wait: **Leave it running** clos
 
 ![The finished app](/screenshots/ai-universe/create-app-dialog-done.webp)
 
-The app is running at its own address. Open it from the Apps page with **Manage** to set it up further.
+The app is running at its own address. Open it from **My apps** to set it up further on its own page.
 
 | Next | Where |
 |-|-|
