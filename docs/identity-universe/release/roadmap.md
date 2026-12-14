@@ -23,3 +23,7 @@ No details yet. Looking for customer requirements before designing the solution.
 ## Log export to SIEM
 
 We are looking into the best ways of providing near real time integration with SIEMs. Today we provide all event data through API.
+
+## Model Context Protocol (MCP)
+
+We are planning to provide the API over the Model Context Protocol (MCP).
