@@ -38,7 +38,7 @@ When AI Universe Studio2 is installed, its card under **Add-ons** has a **Previe
 | Setting | What it sets |
 |-|-|
 | **People building at the same time** | How many live previews can run at once, from 5 to 40. Each person building an app has one. When every place is in use, Studio2 shows the next person a message to try again in a few minutes. |
-| **Previews ready in advance** | How many previews are started before anyone needs one, from 1 to 10, and never more than the first setting. A ready preview gives the next person a faster start. Each one runs all the time, also when nobody is building, and is billed for 2 vCPU and 4 GiB of memory. |
+| **Previews ready in advance** | How many previews are started before anyone needs one, from 1 to 10, and never more than the first setting. With a ready preview, the next person's preview starts faster. Each one runs all the time, also when nobody is building, and is billed for 2 vCPU and 4 GiB of memory. |
 
 A preview nobody uses for the idle time shown on the card is stopped, and its place is free again. Reinstalling or upgrading Studio2 sets both settings back to 10 people and 2 ready previews. Every change is listed in the **Activity log**.
 
