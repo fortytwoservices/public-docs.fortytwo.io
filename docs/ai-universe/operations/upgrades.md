@@ -29,7 +29,7 @@ An administrator approves the plan. Nothing happens before that.
 1. **Check**: reads the release and the plan again.
 2. **Import**: copies the release into your deployment's own registry.
 3. **Infrastructure**: applies any changes to the Azure resources, with the running apps kept on the current version.
-4. **Health**: the database, Key Vault, AI gateway and Foundry must all answer.
+4. **Health**: checks the database, Key Vault, the AI gateway and Foundry, and checks again for up to a minute until all of them respond. The database must respond, or the upgrade stops. If Key Vault, the AI gateway or Foundry has not responded by then, it is listed as not confirmed and the upgrade continues.
 5. **Migrate**: updates the database. Migrations only add, never remove.
 6. **Roll**: moves the control panel and the kernel to the new version.
 7. **Verify**, then **observe**: checks the new version, and again a while later.
