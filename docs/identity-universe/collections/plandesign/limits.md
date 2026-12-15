@@ -16,3 +16,7 @@ First you need to investigate why this happens. Have there been a large reorgani
 ![alt text](media/image-1.png)
 
 Adjust the limits back when things are synchronized to Entra ID.
+
+## But I have a lot of groups that have reached limits?
+
+No worries, you can use [this API endpoint](https://docs.fortytwo.io/identity-universe/api/group-link/group-links/#replace-a-group-link-s-removal-limits) to update group link limits for hundred of groups, if you want.
