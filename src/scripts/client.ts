@@ -221,6 +221,7 @@ const dialog = $<HTMLDialogElement>('#search-dialog')!;
 const input = $<HTMLInputElement>('#search-input')!;
 const results = $('#search-results')!;
 let product = '';
+let includeApi = false;
 let selected = 0;
 let pagefind: any = null;
 
@@ -254,13 +255,14 @@ addEventListener('keydown', (e) => {
 });
 dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
 
-for (const chip of $$<HTMLButtonElement>('#search-filters .chip')) {
-  chip.addEventListener('click', () => {
-    product = chip.dataset.product ?? '';
-    $$('#search-filters .chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    search();
-  });
-}
+const scope = $<HTMLSelectElement>('#search-scope')!;
+scope.addEventListener('change', () => {
+  const option = scope.selectedOptions[0];
+  product = option.value;
+  includeApi = option.hasAttribute('data-api');
+  search();
+  input.focus();
+});
 
 function select(i: number) {
   const links = $$<HTMLAnchorElement>('a', results);
@@ -298,7 +300,10 @@ async function search() {
     results.innerHTML = '<li class="search-empty">Search is built with the site. Run <code>npm run build</code> and <code>npm run preview</code> to try it.</li>';
     return;
   }
-  const res = await pf.search(query, product ? { filters: { product } } : {});
+  // API reference pages are left out unless the chosen scope includes them.
+  const filters: Record<string, string> = includeApi ? {} : { kind: 'docs' };
+  if (product) filters.product = product;
+  const res = await pf.search(query, { filters });
   const data = await Promise.all(res.results.slice(0, 12).map((r: any) => r.data()));
   if (input.value.trim() !== query) return;
   selected = 0;

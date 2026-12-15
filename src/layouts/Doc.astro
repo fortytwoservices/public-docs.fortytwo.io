@@ -123,6 +123,7 @@ const updated = page.updated?.toLocaleDateString('en-GB', { day: 'numeric', mont
           )
         }
         <span data-pagefind-filter="product" data-pagefind-meta="product" data-pagefind-ignore hidden>{page.product.name}</span>
+        <span data-pagefind-filter="kind:docs" hidden></span>
         <div class="prose" set:html={page.html} />
 
         <div class="page-actions" data-pagefind-ignore>

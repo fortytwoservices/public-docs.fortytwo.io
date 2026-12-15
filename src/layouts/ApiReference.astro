@@ -92,6 +92,7 @@ const current = Astro.url.pathname;
           <p class="eyebrow">{eyebrow}</p>
         </div>
         <span data-pagefind-filter="product" data-pagefind-meta="product" data-pagefind-ignore hidden>{product.name}</span>
+        <span data-pagefind-filter="kind:api" hidden></span>
         <slot />
       </article>
     </main>
