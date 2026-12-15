@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+
+- [Group link](../collections/plandesign/group-link-overview.md) now has a new feature for [limiting the number of group membership removals that is processed during a synchronization job](../collections/plandesign/limits.md).
+
 ## 2026-12-08
 
 - New [CoreIdentity](../iam-core/objecttypes/coreidentity.md) attributes available: ```entraAccountEnabled```
