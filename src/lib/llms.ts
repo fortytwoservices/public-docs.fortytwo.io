@@ -19,7 +19,7 @@ export function llmsIndex(content: Site): string {
   const lines = [
     `# ${site.title}`,
     '',
-    '> Documentation and user guides for Fortytwo products and managed services: AI Universe, Identity Universe, managed Entra ID services, Azure Marketplace offerings and reference architectures. Fortytwo: We Build Intelligent Companies.',
+    '> Documentation and user guides for Fortytwo products and managed services: AI Universe, Identity Universe, managed Entra ID services, Azure Marketplace offerings and reference architectures.',
     '',
     `The full text of every page is in ${site.url}/llms-full.txt.`,
   ];
