@@ -77,6 +77,17 @@ When the card says **Installed**, Home shows the prompt box that builds apps in 
 
 When a newer version is available, the card shows it, with **Upgrade to** that version. **Remove** asks you to confirm, then deletes the add-on's resource group and everything in it. Reinstalling starts from nothing.
 
+### Studio2 preview capacity
+
+When AI Universe Studio2 is installed, its card under **Add-ons** has a **Preview capacity** section with two sliders. When you select **Save**, Studio2 uses the new values within about two minutes, with no reinstall and without stopping previews that are open.
+
+| Setting | What it sets |
+|-|-|
+| **People building at the same time** | How many live previews can run at once, from 5 to 40. Each person building an app has one. When every place is in use, Studio2 shows the next person a message to try again in a few minutes. |
+| **Previews ready in advance** | How many previews are started before anyone needs one, from 1 to 10, and never more than the first setting. With a ready preview, the next person's preview starts faster. Each one runs all the time, also when nobody is building, and is billed for 2 vCPU and 4 GiB of memory. |
+
+A preview nobody uses for the idle time shown on the card is stopped, and its place is free again. Reinstalling or upgrading Studio2 sets both settings back to 10 people and 2 ready previews. Every change is listed in the **Activity log**.
+
 ## Novi
 
 **Novi** is the platform assistant for administrators. It opens from **Novi** in the top bar as a side panel, and answers questions about this deployment: its apps, health, spend, version, recent changes and settings. Novi only reads. It changes nothing.
