@@ -11,4 +11,6 @@ ELSE
 
 ## Example complexity configuration
 
+The following will allow the **Word & six digits** complexity for org units in the targeted collection, while other org units will have the default configuration. You can define multiple of these collection targets:
+
 ![alt text](media/image-11.png)

@@ -7,6 +7,12 @@ In order to avoid situations where large temporary or perment collection members
 | Percentage removal | Most percentage of the members one synchronization may remove | 20% |
 | Fixed number of removals | Most number of members one synchronization may remove | Disabled |
 
+## Can you notify me when a group link is blocked by limits?
+
+Yes, under **Workflows** you can define workflows that trigger when group links reach their removal limits:
+
+![alt text](media/image-2.png)
+
 ## What to do when a synchronization reaches limits? 
 
 ![alt text](media/image.png)

@@ -135,7 +135,7 @@ const jsonLd = [
 
     <footer class="site-footer">
       <div class="container footer-row">
-        <span>© {new Date().getFullYear()} Fortytwo. We Build Intelligent Companies.</span>
+        <span>© {new Date().getFullYear()} Fortytwo Technonolgies AS</span>
         <div class="footer-links">
           <a href="/security/">Security</a>
           <a href={`https://github.com/${site.repo}`}>GitHub</a>
@@ -150,9 +150,19 @@ const jsonLd = [
         <input id="search-input" type="search" placeholder="Search all Fortytwo docs" autocomplete="off" spellcheck="false" />
         <kbd>Esc</kbd>
       </div>
-      <div class="search-filters" id="search-filters">
-        <button class="chip" data-product="" aria-pressed="true">All products</button>
-        {products.map((p) => <button class="chip" data-product={p.name} aria-pressed="false">{p.name}</button>)}
+      <div class="search-filters">
+        <label for="search-scope">Search in</label>
+        <select id="search-scope">
+          <option value="" selected>All products</option>
+          {
+            products.map((p) => (
+              <Fragment>
+                <option value={p.name}>{p.name}</option>
+                {p.id === 'identity-universe' && <option value={p.name} data-api>{p.name} including API reference</option>}
+              </Fragment>
+            ))
+          }
+        </select>
       </div>
       <ul class="search-results" id="search-results" role="listbox"></ul>
     </dialog>
