@@ -216,32 +216,32 @@ An add-on is an optional part of the platform that you install from **Add-ons**,
 
 ![The Add-ons page with AI Universe Studio installed](/screenshots/ai-universe/admin-add-ons-studio2.jpg)
 
-### Install Studio2
+### Install Studio
 
-**AI Universe Studio2** is the in-browser app builder, see [Build in Studio2](../apps/studio.md). It is installed once, for the whole platform.
+**AI Universe Studio** is the in-browser app builder, see [Build in Studio](../apps/studio.md). It is installed once, for the whole platform. An older add-on with the same purpose is shown as **AI Universe Studio (previous)**. This section is about **AI Universe Studio**.
 
 ::::steps
 ### Install it
 
-On **AI Universe Studio2**, choose **Install**. The page shows each step of the install as it runs. If you leave the page, the install keeps running; reload the page to see where it got to.
+On **AI Universe Studio**, choose **Install**. The page shows each step of the install as it runs. If you leave the page, the install keeps running; reload the page to see where it got to.
 
 ### Open it
 
-When the card says **Installed**, Home shows the prompt box that builds apps in Studio2, and **Open AI Universe Studio2** opens it.
+When the card says **Installed**, Home shows the prompt box that builds apps in Studio, and **Open AI Universe Studio** opens it.
 ::::
 
 When a newer version is available, the card shows it, with **Upgrade to** that version. **Remove** asks you to confirm, then deletes the add-on's resource group and everything in it. Reinstalling starts from nothing.
 
-### Studio2 preview capacity
+### Studio preview capacity
 
-When AI Universe Studio2 is installed, its card under **Add-ons** has a **Preview capacity** section with two sliders. When you select **Save**, Studio2 uses the new values within about two minutes, with no reinstall and without stopping previews that are open.
+When AI Universe Studio is installed, its card under **Add-ons** has a **Preview capacity** section with two sliders. When you select **Save**, Studio uses the new values within about two minutes, with no reinstall and without stopping previews that are open.
 
 | Setting | What it sets |
 |-|-|
-| **People building at the same time** | How many live previews can run at once, from 5 to 40. Each person building an app has one. When every place is in use, Studio2 shows the next person a message to try again in a few minutes. |
+| **People building at the same time** | How many live previews can run at once, from 5 to 40. Each person building an app has one. When every place is in use, Studio shows the next person a message to try again in a few minutes. |
 | **Previews ready in advance** | How many previews are started before anyone needs one, from 1 to 10, and never more than the first setting. With a ready preview, the next person's preview starts faster. Each one runs all the time, also when nobody is building, and is billed for 2 vCPU and 4 GiB of memory. |
 
-A preview nobody uses for the idle time shown on the card is stopped, and its place is free again. Reinstalling or upgrading Studio2 sets both settings back to 10 people and 2 ready previews. Every change is listed in the **Activity log**.
+A preview nobody uses for the idle time shown on the card is stopped, and its place is free again. Reinstalling or upgrading Studio sets both settings back to 10 people and 2 ready previews. Every change is listed in the **Activity log**.
 
 ## Setup
 
