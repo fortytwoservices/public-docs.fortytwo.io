@@ -66,7 +66,7 @@ You can add several connections, for instance one for each sender name.
 Under **Send to**, add up to 10 phone numbers. Each one is either:
 
 - a number you type, or
-- a value from the event. For a person the event is about, you can choose their mobile number or their private mobile number, for example `{{CoreObjectPrivateMobile}}`.
+- a value from the event. For a person the event is about, you can choose their mobile number or their private mobile number, for example `{{CoreObjectPrivateMobile}}`. On collection membership, that includes the people connected to the member, such as their manager: `{{MemberManagerMobile}}` (see [Values connected to the member](../index.md#values-connected-to-the-member)).
 
 Each person gets an SMS of their own.
 
