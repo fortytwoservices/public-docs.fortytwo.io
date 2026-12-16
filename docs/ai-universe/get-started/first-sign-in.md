@@ -5,7 +5,7 @@ icon: log-in
 
 # First sign-in
 
-Open the control panel address from the installer and sign in with your work account. The person who ran the installer can always sign in. Everyone else needs to be let in first, see [People in the control panel](../control-panel/people.md).
+Open the control panel address from the installer and sign in with your work account. The person who ran the installer can always sign in. Everyone else needs to be let in first, see [People and roles](../control-panel/people.md).
 
 ## The setup wizard
 

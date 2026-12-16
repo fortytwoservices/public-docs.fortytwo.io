@@ -20,7 +20,7 @@ Get the code and work in Claude Code, Codex, VS Code or Cursor.
 
 ## In your browser with Studio
 
-When your platform has [Studio2](studio.md), the **Build** tab is not shown: choose **Change in Studio** at the top of the app's page instead.
+When your platform has [AI Universe Studio](studio.md), the **Build** tab is not shown: choose **Change in Studio** at the top of the app's page instead.
 
 On a platform with the earlier Studio add-on, choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
 
@@ -60,12 +60,12 @@ Choose your coding tool and copy the command that opens the app in it.
 
 ### Brief your coding assistant
 
-**Copy starter prompt** briefs your AI coding assistant on this app and on what the platform already handles, such as sign-in and the AI gateway. Your organisation's [Wisdom](wisdom.md) is loaded as well.
+**Copy starter prompt** briefs your AI coding assistant on this app and on what the platform already handles, such as sign-in and the AI gateway. Your organisation's [build rules](wisdom.md) are loaded as well.
 ::::
 
 ## Publishing changes
 
-A new app runs the platform's starter version. To ship your own code, **publish a release** in the app's repository on GitHub. GitHub Actions builds it and deploys it to your Azure subscription. The app's **Home** tab shows under *What is running* which release is live.
+A new app runs the platform's starter version. To ship your own code, **publish a release** in the app's repository on GitHub. GitHub Actions builds it and deploys it to your Azure subscription.
 
 ## Calling a model from your app's code
 

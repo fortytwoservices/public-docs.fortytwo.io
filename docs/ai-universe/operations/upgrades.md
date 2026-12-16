@@ -9,7 +9,7 @@ New releases of AI Universe are installed from the control panel, under **Admini
 
 When a new version is out, the **Upgrade** page shows it.
 
-![Settings, Platform version, with a new version available](/screenshots/ai-universe/settings-upgrade.webp)
+![Administration, Upgrade, with a new version available](/screenshots/ai-universe/settings-upgrade.webp)
 
 The page shows the version you are running, the newer versions available, **What changed** in each, and the **Deployment state**.
 
@@ -64,5 +64,5 @@ Migrations only add, but an upgrade can retire a part of the platform that somet
 Your apps use Fortytwo's libraries for sign-in, the AI gateway and their runtime. When a new version is out, Dependabot offers the update as a pull request in each app's repository, and the app's team merges it when it suits them.
 
 :::tip
-Read **What changed** before you approve. **Release notes** under Settings has the full history in plain language.
+Read **What changed** before you approve. **All release notes**, under **Administration** > **Version and health**, has the full history in plain language.
 :::

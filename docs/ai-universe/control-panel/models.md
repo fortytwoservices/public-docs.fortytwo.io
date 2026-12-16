@@ -1,5 +1,5 @@
 ---
-description: Add AI models to your platform, choose where inference is processed, set the primary model, and let an app use a new one. What each refusal from Azure means.
+description: Add AI models to your platform, declare your organisation for Claude, choose where inference is processed, set the primary model, and let an app use a new one. What each rejection from Azure means.
 icon: cpu
 ---
 
@@ -7,72 +7,94 @@ icon: cpu
 
 Your platform starts with one model, so AI works from the first sign-in. This page is about adding more, and choosing which apps may use them.
 
-Models are managed under **Administration** > **AI and security**: **Change** on the **Models** card opens **Technical settings** > **Models**.
+Models are managed under **Administration** > **AI and security**, in the section **Which models**. See [AI and security](ai.md).
+
+![Which models, with the deployed models and the organisation declaration](/screenshots/ai-universe/ai-models.webp)
 
 ## Add a model
+
+**Choose models available from Foundry** lists the models deployed on your Foundry account. **Deploy a model**, under the list, adds one.
 
 ::::steps
 ### Pick a model
 
-The list shows what your Azure subscription is offered in your region, under the inference scope in force, with the newest generally available version of each. A model Azure retires within a year is marked with the date.
+The list contains what Azure offers your subscription in your region, under the inference scope in force, with the newest generally available version of each. A line under the box states how many of Azure's entries are shown. A model Azure retires within a year is marked with the date.
 
-Next to each model is the quota you have left for it in your region. **quota unknown** means the quota could not be read. That is not the same as no quota, and the deploy may still succeed.
+Next to each model is the quota you have left for it in your region, such as *40 of 50 left*. **quota unknown** means the quota could not be read. That is not the same as no quota, and the deploy may still succeed.
 
 ### Set the capacity
 
-Capacity is in thousands of tokens per minute. Leave it empty to take Azure's default for that model, shown in the box.
+**Capacity (K tokens/min)** is in thousands of tokens per minute. Leave it empty to give the deployment the most capacity your subscription has left for that model in the region, shown in the box.
+
+When the model is meant for apps built in Studio and the capacity is below what Studio needs, the panel shows **Too small for Studio**. Set a higher capacity, or keep that model away from apps that use Studio.
 
 ### Deploy
 
-The model appears in the list when Azure confirms it.
+Choose **Deploy**. The model is listed when Azure confirms it.
 ::::
 
-## Declare your organisation
+## Organisation for Claude models
 
-Some model providers only allow a deployment once you have said who is deploying. Azure passes the declaration on to the provider. Enter it under **Your organisation**, on the same panel.
+Azure sends three values to Anthropic with every request to a Claude model, and rejects a Claude deployment without them. Other models do not use them. Enter them under **Organisation for Claude models**, below the model list:
 
-Only you can supply it, so the platform leaves it empty rather than guessing from your Azure region or resource names.
+- **Legal entity name**
+- **Industry**
+- **Country**
+
+Choose **Save**. The panel then shows *Declared as* with the three values. Until they are saved, it shows *Nothing is declared yet. A Claude model cannot be deployed until it is.*
+
+The platform leaves these values empty rather than deriving them from your Azure region or resource names.
 
 ## Where inference is processed
 
-**Where inference is processed**, on the same panel, chooses between:
+**Where inference is processed**, under **Where inference runs** on the same page, has three choices:
 
-- Azure processing a question in any region it serves the model from
-- processing kept inside the data zone your Foundry account's region belongs to, such as the EU Data Boundary for a European region
+| Choice | What it means |
+|-|-|
+| **Global** | Azure may process a prompt in any region it serves the model from. Most models, largest quota. |
+| **EU data zone** | Processing stays inside the data zone your Foundry account's region belongs to, the EU Data Boundary for a European region. Fewer models, own quota. |
+| **This region only** | Processing stays in the Foundry account's own region. Fewest models, own quota. |
 
-Data at rest is stored the same way under both.
+Data at rest is stored the same way under all three.
 
-The choice covers the whole platform: one Foundry account serves every app, so every app moves together. Choosing a scope moves the deployed models onto it straight away and records the choice, so the next upgrade keeps it.
+The choice covers the whole platform: one Foundry account serves every app, so every app moves together. Choosing a scope opens a confirmation, *Process inference in* the chosen scope. It lists how many models the region offers under that scope and states that each deployed model is rewritten in place. **Move to** confirms. Each moved model gets all the capacity your subscription has left for it under the new scope. The choice is recorded, so the next upgrade keeps it.
 
-Fewer models are offered inside a data zone, and it has its own quota. Before you confirm, the panel names any deployed model that cannot move and any that has no quota left. If the model list could not be read at all, the panel says availability could not be checked. That does not mean the scope is unavailable.
+Before you confirm, the panel shows:
+
+| Message | Meaning |
+|-|-|
+| **Some deployed models cannot move** | The region offers no variant of these models under the chosen scope. Remove or replace them first. The choice is recorded only when every model moves. |
+| **No quota left in this scope** | The scope has its own quota, and it has none left for these models in your region. Ask for more quota first. |
+| **Not offered in this region** | The region offers no model under that scope. |
+| **Availability could not be checked** | Azure did not return the region's model list. That does not mean the scope is unavailable; Azure checks each model when the change is applied. |
 
 ## The primary model, and removing one
 
-The **primary** model is the one used by an app or agent that does not name a model of its own. Changing it takes effect without a redeploy.
+The **primary** model is the one used by an app or agent that does not name a model of its own. **Make primary** next to a model sets it, without a redeploy. When the primary model is set in the deployment settings, the list says it is inherited, and **Make primary** overrides it.
 
-Removing a model does not delete it from Azure's catalogue, so it can be deployed again from the same list. Any app or agent still asking for it starts failing, so move them first.
+**Remove** opens a confirmation. Removing a deployment does not delete the model from Azure's catalogue, so it can be deployed again from the same list. Any app or agent still asking for it starts failing, so move them first.
 
-## When Azure refuses a deploy
+## When Azure rejects a deploy
 
-The panel keeps four answers apart:
+The panel shows one of four messages:
 
 | Message | What it means | What to do |
 |-|-|-|
 | **Not enough capacity in this region** | No room for that model in your region. | Deploy with less capacity, remove a model you no longer use, or raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry**. |
 | **The platform is not allowed to deploy models** | The platform may read your Foundry account but not change it. | Ask Fortytwo to grant the role. It cannot be fixed from this page. |
-| **This model needs your organisation declared** | The provider wants the declaration above. | Fill in **Your organisation**, then deploy again. |
-| **Azure rejected this deployment** | Any other refusal, shown in Azure's own words. | Read Azure's message. The platform does not guess which of the others it might be. |
+| **This model needs your organisation declared** | A Claude model, and the declaration is missing. | Fill in [Organisation for Claude models](#organisation-for-claude-models), then deploy again. |
+| **Azure rejected this deployment** | Any other rejection, shown in Azure's own words. | Read Azure's message. The panel does not classify it further. |
 
 ## Let an app use a new model
 
-Open the app, choose **Settings** and then **Model** (see [App settings](../apps/app-settings.md)).
+Open the app, choose the **AI assistant** tab, then **Model and agents**, and **Change** next to **Model** (see [Agents](../apps/agents.md)).
 
 - Choose the app's default model, or **Use the platform default** to follow the primary.
-- Under **Other models this app may use**, add any further models the app may ask for. An app that asks for a model outside its list is refused.
+- Under **Other models this app may use**, tick any further models the app may ask for. A call for a model outside its list is rejected.
 
 An agent that names no model of its own uses its app's default.
 
-There are no model aliases: the deployment name is the name an app or agent asks for.
+There are no model aliases: the deployment name is the name an app or agent requests.
 
 ## Claude models
 
@@ -80,8 +102,8 @@ A Claude model deployed from the list is used by apps and agents like any other 
 
 The [safety rules](ai.md#safety-rules) do not apply to Claude. Microsoft Foundry applies no content filter to Claude models, and the AI gateway adds none, so a Claude question or reply is not checked for harmful content. Deploy a Claude model only for apps whose content you accept without that check.
 
-A Claude call may describe only the app's own tools. The gateway refuses a call that asks Claude to run one of its built-in server tools or to connect to an MCP server, so every tool an agent runs is one the platform governs (see [Agents](../apps/agents.md)).
+A Claude call may describe only the app's own tools. The gateway rejects a call that requests one of Claude's built-in server tools or a connection to an MCP server, so every tool an agent runs is one the platform governs (see [Agents](../apps/agents.md)).
 
 :::note[Another provider]
-To use a provider outside Microsoft Foundry's catalogue, add it as a **connection** in the Foundry project. The **Foundry project** card on the AI tab counts the connections, models, agents and tools the project holds.
+To use a provider outside Microsoft Foundry's catalogue, add it as a **connection** in the Foundry project. The **Foundry project** card on [AI and security](ai.md#where-inference-runs) counts the connections, models, agents and tools the project contains.
 :::

@@ -1,11 +1,11 @@
 ---
-description: Connect Claude Code, Codex, VS Code or Cursor to the platform, so your coding assistant gets the app's Wisdom and can check its own releases. Signed in with Azure, with no key in the repository.
+description: Connect Claude Code, Codex, VS Code or Cursor to the platform, so your coding assistant receives the app's build rules and can check its own releases. Signed in with Azure, with no key in the repository.
 icon: plug
 ---
 
 # Connect your coding assistant
 
-When you work on an app in your own coding tool, your assistant connects to the platform over MCP. On connect, it receives the app's [Wisdom](wisdom.md): Fortytwo's rules, your organisation's, then the app's own. Nothing of that lives in the repository, so it stays current without anyone editing code.
+When you work on an app in your own coding tool, your assistant connects to the platform over MCP. On connect, it receives the app's [build rules](wisdom.md): Fortytwo's rules, your organisation's, then the app's own. Nothing of that lives in the repository, so it stays current without anyone editing code.
 
 Every app's repository is already set up for this. There is nothing to configure and no key to paste.
 
@@ -22,7 +22,7 @@ The connection uses your own Azure sign-in. The [Azure CLI](https://learn.micros
 
 ### Have a role on the app
 
-You need a role on the app's [People](people.md) tab. Your role decides which Wisdom you receive.
+You need a role on the app's [Access](people.md) tab. Your role selects which build rules you receive.
 
 ### Open the repository in your tool
 
@@ -39,7 +39,7 @@ pnpm mcp:check
 
 Claude Code can call the platform's Claude deployments instead of a provider account of your own. Each call goes through the platform's API gateway: it is checked against the AI pause, the models the app may call, the app's call rate and its token limit, and the gateway's log records the app and your Entra object ID for every call. There is no key to issue, store or rotate.
 
-You can use it when you are the app's owner, or have **Runs it** or **Can help build it** on its [People](people.md) tab. A role removed on the People tab stops your calls within five minutes.
+You can use it when you are the app's owner, or have **Runs it** or **Can help build it** on its [Access](people.md) tab. A role removed on the Access tab stops your calls within five minutes.
 
 ::::steps
 ### Run the setup script
@@ -74,7 +74,7 @@ Claude Code then signs in with the Azure CLI every five minutes and sends each c
 :::details[Calls are rejected]
 - **401**: the Azure sign-in has expired or is for another tenant. Run `az login --tenant <tenant ID>`.
 - **403, no role on this platform**: you were given a role recently. Run `az logout`, then `az login`, to get a token that contains it.
-- **403, not the owner, a galaxy-admin or a galaxy-developer**: ask someone who **Runs it** to add you on the [People](people.md) tab.
+- **403, not the owner, a galaxy-admin or a galaxy-developer**: ask someone who **Runs it** to add you on the [Access](people.md) tab.
 - **403, the model is not one the app may call**: choose another deployment, or ask an administrator to allow it on the app's settings page.
 - **Claude Code still uses your own account**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX` and `CLAUDE_CODE_USE_FOUNDRY` take precedence over these settings, in your shell, in `~/.claude/settings.json` or in the repository's `.claude/settings.json`. The setup script lists each one it finds. Remove them.
 :::
@@ -106,7 +106,7 @@ There is no code generator and no scaffolding command. If a tool offers to run o
 The process writes the reason to its error output, so a refusal such as *you hold no role on this app* shows up as an error, not as tools that quietly fail to appear. Almost always it is one of two things:
 
 - you are not signed in: run `az login`
-- you have no role on the app: ask someone who **Runs it** to add you on the [People](people.md) tab
+- you have no role on the app: ask someone who **Runs it** to add you on the [Access](people.md) tab
 
 :::details[VS Code asks for a client ID]
 If you are not signed in, VS Code sees the refusal, assumes the server wants OAuth, and asks whether to *proceed by manually providing a client registration (client ID)*. Answer **no**: no client ID will help. Run `az login`, check your role, then restart the server from **MCP: List Servers** in the Command Palette.

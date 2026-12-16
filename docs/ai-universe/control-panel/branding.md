@@ -5,25 +5,22 @@ icon: palette
 
 # Branding
 
-**Settings > Branding** holds your organisation's look. The **Designsystem** shows it, and every new app built in Studio starts with it.
+**Administration** > **Branding** contains your organisation's look. **Open the design system reference** on that page shows it, and every new app built in Studio starts with it. For the page itself, see [Administration, Branding](settings.md#branding).
 
 ## What you set
 
 | Setting | Where a new app uses it |
 |-|-|
-| **Display name** | The header and the browser tab. |
-| **Short name** | The header on small screens. |
-| **Language** | The language of the page. |
+| **Name** | The header and the browser tab. |
+| **Short name** | The browser tab title. |
 | **Copyright** | A line in the footer. |
 | **Logo** | The header. |
-| **Favicon** | The browser tab icon. |
-| **Primary colour** | The app's main colour, including the main action button. The button text is set to black or white, whichever is readable on that colour. |
-| **Accent colour** | The app's accent colour. |
+| **Browser icon** | The browser tab icon. |
+| **Main colour** | The app's main colour, including the main action button. The button text is set to black or white, whichever is readable on that colour. |
+| **Highlight**, **Second colour**, **Third colour** and **Grey** | The other colours of the app, in light and in dark mode. |
 | **Corner radius** | The roundness of corners. |
-| **Body font** and **heading font** | The text. The app loads the font files. |
-| **Light and dark palette** | The colours in each theme. |
-| **Navigation** | A top bar, a sidebar or a coloured panel, and the colour of the navigation. |
-| **Density** | *Comfortable* or *compact* spacing. |
+| **Body font** and **Heading font** | The text. The app loads the font files. |
+| **Navigation and spacing of new apps** | **Top bar**, **Side menu** or **Coloured panel**, and **Roomy** or **Tight** spacing. |
 
 ## When a new app gets it
 

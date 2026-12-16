@@ -7,7 +7,7 @@ icon: house
 
 The control panel is organised around the apps you build. After sign-in it opens on **Home**. If you are not allowed to create apps, it opens on **My apps** instead.
 
-![Home, with the prompt box and the quick-start suggestions](/screenshots/ai-universe/portal-home-build-prompt.jpg)
+![Home, with the prompt box and the quick-start suggestions](/screenshots/ai-universe/portal-home-build-prompt.webp)
 
 ## The top bar
 
@@ -17,46 +17,46 @@ The control panel is organised around the apps you build. After sign-in it opens
 | **Home** | Where you start a new app. Shown to people who can create apps. |
 | **My apps** | Every app and draft you have access to. |
 | **Templates** | Starting points for a new app. |
-| **New app** | Starts a new app. Shown to people who can create apps. |
-| Search | Opens **My apps**, where you search the apps. |
+| **New app** | Opens the prompt box alone, to start a new app. Shown to people who can create apps. |
+| Search | Opens **Quick find**: *Search settings and apps*. Administrators find every Administration page there. |
 | Notifications | What needs your attention, under **To do** and **Updates**. |
 | **Novi** | The platform assistant. Shown to administrators. See [Novi](settings.md#novi). |
 | Your avatar | Opens the account menu, see [First sign-in](../get-started/first-sign-in.md#the-account-menu). |
 
 ## What Home shows
 
-The page asks *What do you want to build?* When your platform has [Studio2](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio2, which builds the app while you watch.
+The page asks *What do you want to build?* When your platform has [Studio](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio, which builds the app while you watch.
 
 The prompt box has two buttons on its left:
 
 | Button | What it does |
 |-|-|
 | **Attach files or screenshots** | Adds files to the description, for example a screenshot of a design to copy or a spreadsheet the app replaces. |
-| **Create the app yourself** | Opens the [Create an app](../apps/create-an-app.md) form instead of Studio2. Shown to people who can create apps. |
+| **Create the app yourself** | Opens the [Create an app](../apps/create-an-app.md) form instead of Studio. Shown to people who can create apps. |
 
 Under the box, quick-start suggestions such as **Router swap requests**, **Shift swaps** and **Checklist for new staff** fill the box with a full brief: who uses the app, what each person does, what it stores, who may see what, and which screens it has. Edit the text before you choose **Build the app**.
 
-When your platform has no Studio2, Home says *This deployment has no platform Studio: an app is created from a form, then built from its Build tab.* Choose **Create an app** to open the form, and build the app from its [Build](../apps/build.md) tab afterwards.
+When your platform has no Studio, Home says *This deployment has no platform Studio: an app is created from a form, then built from its Build tab.* Choose **Create an app** to open the form, and build the app from its [Build](../apps/build.md) tab afterwards.
 
 ### Below the prompt
 
-![Or start from a type, with the four kinds of app](/screenshots/ai-universe/portal-home-start-from-a-type.jpg)
+![Or start from a type, with the four kinds of app](/screenshots/ai-universe/portal-home-start-from-a-type.webp)
 
 | Section | What you see |
 |-|-|
-| **Or start from a type** | Four kinds of app: **Dashboard**, **Form and approval**, **Internal tool** and **AI assistant**. Each opens its template page, where **Use this template** sends a full brief for that kind of app to a new Studio2 draft. **All templates** opens the full list. |
-| **Ready-made apps** | Complete starting points, such as the **Team operations universe**: requests, approvals, checklists and a dashboard for one team, in one app. |
+| **Or start from a type** | Four kinds of app: **Dashboard**, **Form and approval**, **Internal tool** and **AI assistant**. Each opens its template page, where **Use this template** sends a full brief for that kind of app to a new Studio draft. **All templates** opens the full list. |
+| **Templates** | Complete starting points from Fortytwo, each with its maturity. Each opens its template page. **All templates** opens the full list. |
 | **Recently changed** | The three apps changed most recently. **See all** opens **My apps**. |
 
 While GitHub is not connected, Home shows *Publishing an app requires the GitHub App.* Administrators get a **Connect GitHub** link to the [setup wizard](../get-started/first-sign-in.md#the-setup-wizard). Everyone else is told that an administrator connects it, and that drafts are saved until then.
 
 ## My apps
 
-**My apps** lists your apps and your Studio2 drafts as cards, with your drafts first. Narrow the list with **All**, **Mine**, **Shared with me** and **Pinned**, filter by status and department, or search by name.
+**My apps** lists your apps and your Studio drafts as cards, with your drafts first. Narrow the list with **All**, **Mine**, **Shared with me** and **Pinned**, filter by status and department, or search by name.
 
-![My apps, with apps and drafts](/screenshots/ai-universe/portal-my-apps.jpg)
+![My apps, with apps and drafts](/screenshots/ai-universe/portal-my-apps.webp)
 
-- A draft card is marked **Draft**. Choose it to continue in Studio2.
+- A draft card is marked **Draft**. Choose it to continue in Studio.
 - An app card shows when it was last changed or deployed, and how many people have access. Choose it to open the app's page.
 - An app shows up here as soon as a colleague shares it with you, or with a group you are in.
 
@@ -64,22 +64,30 @@ While GitHub is not connected, Home shows *Publishing an app requires the GitHub
 
 Your own drafts have a **...** menu with **Delete draft**.
 
-![The menu of a draft, with Delete draft](/screenshots/ai-universe/portal-my-apps-draft-menu.jpg)
+![The menu of a draft, with Delete draft](/screenshots/ai-universe/portal-my-apps-draft-menu.webp)
 
 **Delete draft** asks you to confirm first: *The draft and its Studio session are deleted. The app was never deployed, so nothing else is changed.* Choose **Delete draft** to delete it, or **Cancel** to keep it. A draft that has already been set up as an app cannot be deleted from here.
 
+## Templates
+
+**Templates** in the top bar lists every starting point: *Pick a starting point. Each change after that is a sentence to the builder.* Under **Types** are the four kinds of app, and under them the templates from Fortytwo.
+
+![Templates](/screenshots/ai-universe/templates.webp)
+
+A template's page shows **What is it?**, **What you get**, a preview of the start page, and facts such as **Runs in**, **Sign-in**, **Starts as** and **Maturity**. **Use this template** starts a new draft in Studio with the template's description as the first message. The draft is listed under **My apps** until it is published.
+
 ## One page per app
 
-Choose an app to open its page. **Open app** opens the app itself. When your platform has Studio2, **Change in Studio** opens the draft the app was published from. The tabs are:
+Choose an app to open its page. **Open app** opens the app itself. When your platform has Studio, **Change in Studio** opens the draft the app was published from. The tabs are:
 
 | Tab | What it is for |
 |-|-|
 | **Overview** | Its status, questions to the AI and cost over the last 30 days, and recent changes. |
 | **AI assistant** | What the app's agent knows and may do, and a place to try it. See [Agents](../apps/agents.md). |
-| **Build rules** | The rules for AI coding assistants, for this app and inherited from your organisation. See [Wisdom](../apps/wisdom.md). |
-| **Access** | Who has access, and **Give someone access**. See [People](../apps/people.md). |
+| **Build rules** | The rules for AI coding assistants, for this app and inherited from your organisation. See [Build rules](../apps/wisdom.md). |
+| **Access** | Who has access, and **Give someone access**. See [Access to an app](../apps/people.md). |
 | **Settings** | About the app, who can reach it, details for developers, and removing it. See [App settings](../apps/app-settings.md). |
-| **Build** | How to change the app, in the browser or in your own coding tool. See [Build](../apps/build.md). Shown when your platform has no Studio2. |
+| **Build** | How to change the app, in the browser or in your own coding tool. See [Build](../apps/build.md). Shown when your platform has no Studio. |
 
 You see the tabs when you can manage the app. Otherwise the page says *You cannot manage this app. Ask its owner for access.*
 
@@ -94,7 +102,7 @@ Administrators open **Administration** from the account menu. Its side menu has 
 | **Reports** | **Cost**, **AI Act and compliance**, **Vulnerabilities** |
 | **Platform IT** | **Environment and code**, **Network and access**, **App connections**, **Branding**, **Activity log**, **Version and health**, **Upgrade**, **Add-ons**, **Setup**, **Support** |
 
-**Reports** in the account menu opens **Cost** directly. See [Governance](../governance/security-and-data.md) and [Administration](settings.md).
+**Find a setting** at the top of the side menu opens the same search as the top bar. **Reports** in the account menu opens **Cost** directly. See [Administration](settings.md), [Security and data](../governance/security-and-data.md) and [Cost](../governance/cost.md).
 
 :::tip[Dark mode]
 Everything works in dark mode too. Switch with **Appearance** in the account menu.

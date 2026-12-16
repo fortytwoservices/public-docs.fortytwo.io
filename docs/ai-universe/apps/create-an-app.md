@@ -7,16 +7,16 @@ icon: circle-plus
 
 An app is one AI solution for one purpose, such as an HR assistant or a contract reviewer. Each app gets its own repository, its own address, its own people and its own agent, and is kept apart from every other app.
 
-This page describes the form. When your platform has [Studio2](studio.md), the quickest way is to describe the app on **Home** and let Studio2 build it; Studio2 creates the app for you when you choose **Start using**.
+This page describes the form. When your platform has [AI Universe Studio](studio.md), the quickest way is to describe the app on **Home** and let Studio build it; Studio creates the app for you when you choose **Start using**.
 
 :::note[Who can create apps]
-Administrators can always create apps. Anyone else needs to be allowed under **Who can create apps** on the control panel's [People](../control-panel/people.md) page.
+Administrators can always create apps. Someone with the **Builder** role can create apps while **Builders can create apps** is on. See [People and roles](../control-panel/people.md#who-can-create-apps).
 :::
 
 ## Open the form
 
 - On **Home**, choose **Create the app yourself** in the prompt box.
-- When your platform has no Studio2, choose **Create an app** on **Home**.
+- When your platform has no Studio, choose **Create an app** on **Home**.
 
 The form has two steps: **Name it** and **Details**. **Next** and **Back** move between them, and **Cancel** or the close button closes the form without creating anything.
 
@@ -33,7 +33,7 @@ Everything in it can be changed later.
 ::::steps
 ### Name it
 
-![The Name it step](/screenshots/ai-universe/create-app-wizard-name-it.jpg)
+![The Name it step](/screenshots/ai-universe/create-app-wizard-name-it.webp)
 
 **Name** becomes the app's address. The form shows it as you type, for example `https://invoice-questions.ai.example.com`. The address cannot be changed later, so choose the name with care. A name can be at most 120 characters. If the address is taken, the form says so under the name.
 
@@ -41,7 +41,7 @@ Everything in it can be changed later.
 
 ### Details
 
-![The Details step](/screenshots/ai-universe/create-app-wizard-details.jpg)
+![The Details step](/screenshots/ai-universe/create-app-wizard-details.webp)
 
 The questions under **What it handles** fill in the app's entry in your [AI system register](../governance/compliance.md). Each is required, but **Not assessed yet** is an allowed answer you can change later.
 
@@ -78,9 +78,9 @@ The app is running at its own address. **Get started** opens its **Build** tab. 
 | Next | Where |
 |-|-|
 | Decide what its agent may do and try it | [Agents](agents.md) |
-| Give colleagues access | [People](people.md) |
-| Change what the app does | [Studio2](studio.md) or [Build](build.md) |
+| Give colleagues access | [Access to an app](people.md) |
+| Change what the app does | [AI Universe Studio](studio.md) or [Build](build.md) |
 
 ## When setup does not finish
 
-If a step fails, the app shows *Its setup did not finish* and offers to finish it. Finishing picks up where it stopped and only builds what is missing. Nothing that already works is touched.
+If a step fails, the app is marked **Stopped during setup** in **My apps**, and its page shows *This app's setup didn't finish* with **Repair**, or *This app isn't running yet* with **Finish setup**. Both pick up where setup stopped and build only what is missing; your code and repository stay as they are. Administrators can also start the retries for every stopped app from **Administration** > [Overview](../control-panel/settings.md#overview).

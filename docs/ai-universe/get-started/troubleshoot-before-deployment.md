@@ -44,7 +44,7 @@ In handoff mode:
 - You install as subscription Owner. You must own the platform app registration, which the installer creates or adopts as `ai-universe-platform-<platform name>`.
 - Every Entra grant the run cannot make is recorded as owed rather than stopping the install.
 - At the end, the installer writes and prints `entra-admin-handoff.sh`. An Entra administrator runs it to finish.
-- The control panel, Support and Wisdom work straight away. The home page shows **Entra admin action owed** with the same script under **Script for the Entra admin**. Creating apps stays off until the grants exist, and turns on by itself within about ten minutes after that. **Check again now** checks at once.
+- The control panel, Support and Build rules work straight away. The home page shows **Entra admin action owed** with the same script under **Script for the Entra admin**. Creating apps stays off until the grants exist, and turns on by itself within about ten minutes after that. **Check again now** checks at once.
 
 If your login cannot create app registrations at all, the run stops and prints the commands an Entra administrator (Application Administrator, Cloud Application Administrator or Global Administrator) runs to create the app and make you its owner. Then run your install command again with `--entra-app-id <application (client) id>` added to the end, using the ID it printed.
 

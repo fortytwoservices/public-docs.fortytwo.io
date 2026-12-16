@@ -14,7 +14,7 @@ An app's server code calls a model through the AI gateway with the inference cli
 | OpenAI | `responses` | The OpenAI Responses format |
 | Any other chat model | `chatCompletions` | The OpenAI Chat Completions format |
 
-`model` is the name of a model deployment the app may use, as it is listed on the control panel's [Models](../control-panel/models.md) page. Add `stream: true` to the body to receive the reply as it is written.
+`model` is the name of a model deployment the app may use, as it is listed under **Administration** > **AI and security** > **Which models** (see [Models](../control-panel/models.md)). Add `stream: true` to the body to receive the reply as it is written.
 
 ## Call a Claude model
 

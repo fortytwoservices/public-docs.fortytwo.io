@@ -65,7 +65,7 @@ It does nothing unless the certificate expires within 30 days or is not trusted.
 
 **Cause.** The installer only installs. An upgrade migrates the database before it rolls out the new version, and runs from inside your tenant. A re-run of the installer does neither.
 
-**What to do.** Upgrade from the control panel, under **Settings**, **Platform version**. See [Upgrades](../operations/upgrades.md).
+**What to do.** Upgrade from the control panel, under **Administration** > **Upgrade**. See [Upgrades](../operations/upgrades.md).
 
 If the control panel cannot do it, for example because it will not sign you in, the stop message prints a command with `--repair-to <version> -g <resource group>` that moves the platform through its own upgrade job instead. Use it only when the **Platform version** page cannot, and talk to Fortytwo support first.
 

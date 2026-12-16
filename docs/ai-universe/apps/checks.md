@@ -57,4 +57,4 @@ Every function must keep its cyclomatic complexity under 15. At 15 or above, the
 
 ## When an assistant repeats a mistake
 
-If an AI assistant makes the same mistake twice, the rule is not written down strongly enough. Add it to your organisation's or the app's [Wisdom](wisdom.md), so every assistant reads it on its next connect.
+If an AI assistant makes the same mistake twice, the rule is not written down strongly enough. Add it to your organisation's or the app's [build rules](wisdom.md), so every assistant reads it on its next connect.

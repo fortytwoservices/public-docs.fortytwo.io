@@ -13,7 +13,7 @@ AI Universe is installed once per organisation, in a subscription you own. It is
 |-|-|
 | **Control panel** | Where admins and app owners create apps, choose models, manage people and follow cost. Sign-in is with your own Entra ID. |
 | **Apps** | The AI apps your teams use. Each app has its own code repository, its own cloud resources, its own people and its own agent. In the platform's technical pages an app is also called a *galaxy*. |
-| **Kernel** | The engine behind the control panel. It creates apps, runs upgrades and talks to Entra ID and Azure on the platform's behalf. |
+| **Kernel** | The engine behind the control panel. It creates apps, runs upgrades and calls Entra ID and Azure for the platform. |
 | **AI gateway** | Every call to a model goes through it. It holds the only credential for the models, applies the safety rules to every model except Claude and records usage for cost reporting. |
 | **Microsoft Foundry** | Hosts the models and agents, in your subscription. |
 

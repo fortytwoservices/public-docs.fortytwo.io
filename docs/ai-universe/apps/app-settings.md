@@ -12,20 +12,22 @@ Open an app and choose the **Settings** tab.
 | **About the app** | Name, description and address, and for administrators the department and the **AI Act** answers given when the app was created. |
 | **Who can reach it** | **Same as the platform**, **Only listed networks** or **Anyone on the internet**. Administrators only. |
 | **For developers** | The app's repository, and the commands to work on it in your own tool. See [For developers](#for-developers). |
-| **Advanced** | Code, API permissions, secrets, app size, database, developer IP addresses, infrastructure, logs, owner, rate limit and API assignments. |
+| **Advanced** | Code, API permissions, secrets, app size, database, developer IP addresses, infrastructure and logs, and for administrators the owner, rate limit and API assignments. |
 | **Remove the app** | Take the app out of service. |
 
-Under **Advanced**:
+Under **Advanced**, each row has **Change** or **Open**:
 
 | Item | What you set or see |
 |-|-|
+| **Code** | The app's repository. |
 | **Secrets** | Secrets the app needs, such as an API key for another system. They are stored in Azure Key Vault, never in the code. See [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault). |
-| **App size**, **Database** | How much computing power the app gets, and its database. |
-| **Rate limit** | How many AI requests the app may make, to protect your budget. |
+| **App size**, **Database** | How much computing power the app gets, and whether it has a database (**On** or **Off**). |
+| **Developer IP addresses** | The addresses or ranges allowed to reach the app's database from outside, with a label each, and the database logins the app reports. |
+| **Rate limit** | How many requests the app may send through the AI gateway in a window, from 1 to 100000 requests per 1 to 3600 seconds. Administrators only. The token limits for every app are under [AI and security](../control-panel/ai.md#token-limits). |
 | **Logs** | The app's own logs, for troubleshooting. |
-| **Owner** | The app's owner, named in cost and vulnerability reports. |
+| **Owner** | The app's owner, named in cost and vulnerability reports. Administrators only. |
 | **API permissions** | The API this app exposes to other apps. See [An app's API](app-api.md). |
-| **API assignments** | The permissions this app has on Microsoft Graph and other Entra APIs, and their consent state. Platform admins only. See [API assignments](../control-panel/api-assignments.md). |
+| **API assignments** | The permissions this app has on Microsoft Graph and other Entra APIs, and their consent state. Administrators only. See [API assignments](../control-panel/api-assignments.md). |
 | **Infrastructure** | The Azure resources behind the app. For IT. |
 
 ## For developers
@@ -59,8 +61,8 @@ Prices are approximate list prices for the app's container alone. A database is 
 
 ## Cost
 
-The app's AI cost over the last 30 days is on its **Overview** tab. Administrators see the cost of every app under **Reports** > **Cost**.
+The app's AI cost over the last 30 days is on its **Overview** tab, with the cost by model over the last 24 hours. Administrators see the cost of every app under **Administration** > **Cost**, see [Cost](../governance/cost.md).
 
 ## Remove an app
 
-**Revoke app**, under **Remove the app**, revokes the app. Its identity stops reaching the platform at once, and everything it owns in Azure is permanently deleted after 90 days. Until then it can be restored.
+**Revoke app**, under **Remove the app**, revokes the app. Its identity stops reaching the platform at once, and everything it owns in Azure is permanently deleted after the number of days set under **Deprovisioning** (see [Reporting and retention](../control-panel/settings.md#reporting-and-retention)). Until then it can be restored.
