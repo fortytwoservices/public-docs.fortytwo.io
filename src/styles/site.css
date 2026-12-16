@@ -743,34 +743,47 @@ kbd {
 
 .search-filters {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 10px;
   padding: 10px 16px;
-  overflow-x: auto;
   border-bottom: 1px solid hsl(var(--border));
-  scrollbar-width: none;
-}
-
-.chip {
-  padding: 4px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius-pill);
-  background: transparent;
   font-size: 12px;
   font-weight: 500;
-  white-space: nowrap;
   color: hsl(var(--muted-foreground));
 }
 
-.chip[aria-pressed='true'] {
-  background: hsl(var(--brand-deep));
-  border-color: hsl(var(--brand-deep));
-  color: hsl(var(--brand-deep-foreground));
+.search-filters label {
+  white-space: nowrap;
 }
 
-.dark .chip[aria-pressed='true'] {
-  background: hsl(var(--primary));
-  border-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
+.search-filters select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 30px 4px 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-pill);
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) right 15px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) right 10px center / 5px 5px no-repeat,
+    transparent;
+  font: inherit;
+  text-overflow: ellipsis;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+}
+
+.search-filters select:hover {
+  border-color: hsl(var(--ring) / 0.5);
+}
+
+.search-filters option {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.dark .search-filters select {
+  color-scheme: dark;
 }
 
 .search-results {
