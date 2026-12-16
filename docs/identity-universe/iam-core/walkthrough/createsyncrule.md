@@ -23,7 +23,7 @@ Click **+Add Mapping** and add the rules as defined in the table below. Details 
 | **REF** Parent | parent |
 | **CONST** OrgUnit | type |
 
-When you select parent, you will get the warning *Incompatible types*. Click the **ƒ Add** button. This will show the expression builder. The expression builder has already suggested that we need a **follow reference** function. In our case, the parent reference is the external ID attribute, so we do not need to enter anything in the **referenced attribute**. Enter **orgUnit** in **Object type**. An empty value in this field would not resolve the reference, so make a habit of always adding the object type.
+When you select parent, you will get the warning *Incompatible types*. Click the **ƒ Add** button. This will show the expression builder. The expression builder has already suggested that we need a **follow reference** function. In our case, the parent reference is the external ID attribute, so we do not need to enter anything in the **referenced attribute**. Select **orgUnit** in **Object type**.
 
 While we are here, we will show how to test the function to see if it works. At the top, in the box **Test against**, select **Information Technology** and see the result. The guid is the same as the parent (**Corporate**).
 
@@ -68,6 +68,8 @@ For **displayName**, create an attribute flow where you use the **Join / Concate
 Save the Sync Rule, enable the sync rule and provisioning. Run a full sync. Use Identity Explorer to verify all users have been provisioned as expected.
 
 ### Sync rule for Employment
+
+When you create the sync rule for the employement object, make sure to make it employment -> Relationship. (Not the default Identity.)
 
 For the employment object, we need to create the following rules. For reference attributes, remember to provide the object type (person for identity and manager, orgUnit for orgUnit).
 
