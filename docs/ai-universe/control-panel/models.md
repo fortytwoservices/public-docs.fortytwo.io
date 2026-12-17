@@ -46,6 +46,8 @@ The choice covers the whole platform: one Foundry account serves every app, so e
 
 Fewer models are offered inside a data zone, and it has its own quota. Before you confirm, the panel names any deployed model that cannot move and any that has no quota left. If the model list could not be read at all, the panel says availability could not be checked. That does not mean the scope is unavailable.
 
+Each model that moves is deployed with all the quota the new scope has left for it. Models that use the same quota split it evenly. The message after the move lists each moved model with its new capacity. When the quota could not be read, a model keeps the capacity it had.
+
 ## The primary model, and removing one
 
 The **primary** model is the one used by an app or agent that does not name a model of its own. Changing it takes effect without a redeploy.

@@ -60,7 +60,7 @@ The install takes 20 to 45 minutes. If it stops, or Cloud Shell disconnects, see
 
 ## What gets created
 
-The installer creates everything inside the subscription you give it: networking, the control panel, the kernel, the AI gateway, a PostgreSQL database, a Key Vault, a container registry and Microsoft Foundry for the models. Nothing is reachable from the internet except through the Application Gateway and its web application firewall.
+The installer creates everything inside the subscription you give it: networking, the control panel, the kernel, the AI gateway, a PostgreSQL database, a Key Vault, a container registry and Microsoft Foundry for the models. Foundry starts with one model, `gpt-6-luna` on Global Standard, deployed with all the Global Standard tokens-per-minute quota the subscription has left for that model in the region. When the installer cannot read that quota, it prints a warning and deploys the model with 100K tokens per minute. Nothing is reachable from the internet except through the Application Gateway and its web application firewall.
 
 ## When it finishes
 
