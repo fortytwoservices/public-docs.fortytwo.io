@@ -48,6 +48,19 @@ For a logo, put the file in `client/public/branding/` and point `logoPath` at it
 
 Keep to changing the values. The shape of `branding.config.ts` belongs to the platform.
 
+## The look
+
+The control panel and every app are built on [Designsystemet](https://www.designsystemet.no), the open design system from the Norwegian Digitalisation Agency, with the Fortytwo theme. The control panel is organised around your apps: **Home**, **My apps**, **Templates** and one page per app.
+
+An app picks up the new look when its team updates the shared component package to version 3. After that update:
+
+- buttons, fields, cards and the other components use the Designsystemet styles, so custom CSS written for the old classes no longer applies;
+- icons come from the Lucide set;
+- body text is 15 px and page titles are 40 px;
+- cards have rounder corners, the header user menu shows only the avatar, the page background is grey, and the filter tiles on a list fill the whole tile.
+
+Your brand colours, dark mode and logo carry over unchanged.
+
 ## Language
 
 Fortytwo's code, and the code an app is built on, is in English. Text people see in your app can be in any language: write it directly in your own module code, and set `<html lang>` in `client/index.html` to match. Keep identifiers and code in English.
