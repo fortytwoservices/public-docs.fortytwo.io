@@ -18,6 +18,7 @@ The **Settings** tab holds the settings for the platform as a whole. Settings fo
 | **Alerts & tags** | Where alerts go, and the Azure tags put on every resource the platform creates. |
 | **Reporting & compliance** | How long records are kept, such as the fingerprints of AI responses. See [Compliance](../governance/compliance.md). |
 | **Region & time** | The time zone and formats the control panel uses. |
+| **Novi** | Whether Novi, the assistant for platform admins, is on. Novi reads this deployment's apps, health, spend, version, recent changes and settings, and changes nothing. It is on until you switch it off, and it spends nothing on AI while it is off. |
 
 ## Platform
 
