@@ -41,9 +41,11 @@ Only one install, upgrade or removal of Studio runs at a time. While one runs, a
 
 ## Upgrade Studio
 
-**Version** contains the installed version. Change it to the version you want, and choose **Upgrade**. The upgrade imports the images of that version, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
+**Version** contains the installed version. Change it to the version you want, and choose **Upgrade**. The upgrade imports the images of that version, checks that Studio's managed identity can still sign in as its app registration, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
 
 When a step fails, Studio keeps the version it ran before. Upgrade again, to the same or another version.
+
+An upgrade starts only when Studio is installed or the last upgrade failed. After an install, repair or removal that did not finish, it is rejected with: `The last install, repair or removal of Studio did not finish, so the managed identity and app registration the record lists may be earlier ones. Repair it instead. Nothing was changed.` Repair Studio, then upgrade.
 
 ## Repair Studio
 
