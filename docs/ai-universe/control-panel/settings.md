@@ -26,6 +26,7 @@ The **Settings** tab holds the settings for the platform as a whole. Settings fo
 | **API assignments** | Every app with the permissions it is assigned on Microsoft Graph and other Entra APIs, and their consent state. Platform admins only. See [API assignments](api-assignments.md). |
 | **Agents** | Every agent across every app, and what each one is allowed to do. |
 | **Add-ons** | Optional parts of the platform you can install without waiting for a release, such as Studio. |
+| **Studio** | Install AI Universe Studio and follow each install step. Platform admins only. See [Studio](studio.md). |
 | **Branding** | Your colours and logo, shown in the **Designsystem**. |
 | **Spend** | AI spend by app, by model and by department. |
 | **Feature flags** | Experimental and beta features that ship switched off, for you to turn on. |
