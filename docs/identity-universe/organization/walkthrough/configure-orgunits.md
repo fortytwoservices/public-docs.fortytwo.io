@@ -34,7 +34,9 @@ Click **Create collection**.
 
 We now need a collection that will find all IAM Core relationship objects for consultants.
 
-Create a new collection with name **Consultants - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals Consultant`.
+Create a new collection with name **Consultants - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals External Consultant`.
+
+Also create a collection with name **Employees - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals employee`. This will be used later.
 
 ### Configure Relation types
 
@@ -59,6 +61,8 @@ Click **Create**.
 ## Create connector
 
 In **Identity Hub**, click **+ Add Connector**, and select **Organization**. After import has completed, you should have **Sourceorgunit** and **identityplaceholder** as object types. The first is for the OrgUnits you created as placeholders and authoritative, and the second is for the users you added as managers for these.
+
+If you do not see anything in the connector after a few minutes, click the dropdown next to **Reload** and select **Clear cache and reload**.
 
 Create a sync rule for **Sourceorgunit**. Create it as **Soureorgunit** -> **OrgUnit**.
 

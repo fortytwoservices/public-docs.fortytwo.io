@@ -1,0 +1,7 @@
+icon: footprints
+title: Walkthrough
+
+arrange:
+  - index.md
+  - configure-patterns.md
+  - verify.md
