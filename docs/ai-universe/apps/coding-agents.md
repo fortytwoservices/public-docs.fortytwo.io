@@ -23,6 +23,46 @@ A call is accepted when its token meets all three conditions:
 When the platform cannot read its list of coding agent clients, the call returns 503 with
 `coding-agent-clients-unknown`. This is not a rejection: retry.
 
+## Sign in from a developer machine
+
+Every deployment has one app registration for coding agents on developer machines, named
+`ai-universe-coding-agents-<portal name>`. It is a public client: it signs in people of the
+deployment's own tenant only, with the redirect URI `http://localhost`, and it contains no secret.
+It is pre-authorized for the platform API's scope `access_as_user`, so a person who signs in through
+it is not asked to consent.
+
+The installer creates it on a new installation, and an upgrade creates it on an installation that
+does not have it yet. The platform's own identity creates and owns it, with the Microsoft Graph
+permission the platform already has: no new permission and no admin consent are required. When
+Microsoft Entra rejects a step, the upgrade continues and the **Upgrade** page lists the admin action
+with the exact command to run; the next upgrade creates what is still missing. Uninstalling the
+platform deletes the app registration and its service principal.
+
+A coding agent reads the three values it signs in with from `GET /hosted-apps/v1/sign-in`, which
+requires no token:
+
+```json
+{
+  "tenantId": "<tenant id>",
+  "clientId": "<client id of the app registration for developer machines>",
+  "scope": "api://<platform API client id>/access_as_user"
+}
+```
+
+| Status | Body | When |
+|-|-|-|
+| 200 | the three values above | the app registration exists |
+| 404 | `{"error":"coding-agent-sign-in-not-registered"}` | the app registration does not exist yet, for example before the first upgrade that creates it |
+| 503 | `{"error":"coding-agent-sign-in-unknown"}` | Microsoft Entra did not return the app registration. Retry. |
+
+The route accepts 60 calls a minute from one client address.
+
+:::note[Reach the API from an allowed network]
+A developer machine reaches the hosted apps API only from a network the deployment's Application
+Gateway allows. From any other network every call, the sign-in route included, is rejected with 403
+before it reaches the platform. Ask the platform admin which networks are allowed.
+:::
+
 ## A person's access to a hosted app
 
 The API returns a person's access to a hosted app as one of three values:
@@ -43,6 +83,7 @@ incomplete.
 
 | Method and path | What it does |
 |-|-|
+| `GET /hosted-apps/v1/sign-in` | Returns the values a coding agent on a developer machine signs in with. It requires no token. |
 | `GET /hosted-apps/v1` | Lists the hosted apps the person may develop, with the person's access to each. |
 | `GET /hosted-apps/v1/{hostedAppId}` | Reads one hosted app: its name, description, address, template, repository name and last provisioning run. |
 | `GET /hosted-apps/v1/templates` | Lists the templates a hosted app can be created from. |
