@@ -24,6 +24,12 @@ Usage is collected by the AI gateway, so it covers every app without the apps ha
 The chart starts filling in the day after the platform is installed, when the first day has been rolled up. Usage on a model without a price is left out of the totals, and the page says so.
 :::
 
+## How usage is priced
+
+Cost is priced in US dollars, from Azure's public list price of each model deployed in your Microsoft Foundry. The platform reads the list prices from Azure every six hours, so nobody types a price. A model with no Azure list price is priced from the platform's built-in table, or not at all. Negotiated discounts are not included, so your Azure invoice can be lower.
+
+If Azure's price list cannot be read, the page uses the prices from the last successful read.
+
 ## Keeping cost down
 
 - Use **Quick** or **Balanced** on agents that do not need deep reasoning. See [Agents](../apps/agents.md#brief-it).
