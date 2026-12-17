@@ -69,11 +69,15 @@ its provisioning can be started again.
 
 A coding agent reads the [Wisdom](wisdom.md) for one hosted app from the guidance API at
 `https://<api host>/guidance/v1`, with the same token and the same conditions as the hosted apps
-API. Every route requires `hostedAppId` in the query string, and returns Wisdom only when the
-person's access to that hosted app is `owner`, `admin` or `developer`. A missing `hostedAppId`
-returns 400 with `hosted-app-id-required`, a hosted app that does not exist returns 404 with
-`hosted-app-not-found`, and a hosted app the person has no development access on returns 403 with
-`hosted-app-access-denied`.
+API. With `hostedAppId` in the query string, a route returns Wisdom only when the person's access
+to that hosted app is `owner`, `admin` or `developer`: a hosted app that does not exist returns 404
+with `hosted-app-not-found`, and a hosted app the person has no development access on returns 403
+with `hosted-app-access-denied`.
+
+Without `hostedAppId`, for a first draft before the hosted app exists, the routes return the
+Fortytwo layer and the organisation rules that apply to every app, with `"hostedAppId": null`. A
+suggestion without `hostedAppId` is accepted only with `tier` `organization`; with `tier`
+`hosted-app` it returns 400 with `hosted-app-id-required`.
 
 | Method and path | What it does |
 |-|-|
@@ -113,7 +117,8 @@ without it and say so, not as if your organisation had none.
 
 A coding agent reads your brand for one hosted app from the brand API at
 `https://<api host>/brand/v1`, with the same token, the same `hostedAppId` and the same access rules
-as the guidance API. The values are the ones an administrator sets under **Settings** > **Branding**
+as the guidance API. Without `hostedAppId` the routes return your organisation's brand with the name
+`New app`. The values are the ones an administrator sets under **Settings** > **Branding**
 (see [Branding an app](branding.md)).
 
 | Method and path | What it does |
