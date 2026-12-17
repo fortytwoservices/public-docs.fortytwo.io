@@ -62,6 +62,25 @@ Choose **Remove**. The removal runs these steps in order and stops at the first 
 
 The page lists Studio until every step succeeded. When a step fails, Studio stays listed with the reason; remove it again to finish. The Studio images remain in your registry, so a later install reuses them.
 
+## Preview capacity
+
+Each person who builds an app in Studio has one preview, which runs in a session of Studio's preview pool. The **Preview capacity** section of the Studio page sets two numbers:
+
+| Setting | Range | What it sets |
+|-|-|-|
+| People building at the same time | 5 to 40 | The most previews that run at once. |
+| Ready previews | 1 to 10, and at most the first number | Previews started ahead of use, so a person's preview opens without waiting for a new session. |
+
+The section reads both numbers from the running pool, not from Studio's template. Choose **Save** to write them: Azure applies them to the running pool within about two minutes, with no reinstall. Each preview runs 2 vCPU and 4 GiB, and the Container Apps environment Studio runs in has a default quota of 100 vCPU, so 40 previews use 80 vCPU.
+
+A save is rejected while Studio is not installed, or while an install, upgrade or removal of it runs. A save sent while Azure still applies an earlier one is rejected with `SessionPoolOperationInProgress`; save again once it finishes. Every save is written to the audit log as `studio.preview-capacity`, with the numbers before and after.
+
+An upgrade or repair deploys Studio's template again, which sets both numbers back to the template's values. Set them again after an upgrade or repair.
+
+## The Studio link on Home
+
+Once Studio is installed, the control panel's **Home** page shows a link to Studio to every signed-in user with a platform role. The link is not shown before the first install completes, or while Studio is being removed. During an upgrade it opens the version that still runs.
+
 ## App addresses Studio uses
 
 Once your deployment runs a version with Studio, a new app cannot use the address `studio`, or an address that starts with `studio-preview`. Creating such an app shows: `"studio" is reserved for the web address of AI Universe Studio and cannot be used as a galaxy address.`
