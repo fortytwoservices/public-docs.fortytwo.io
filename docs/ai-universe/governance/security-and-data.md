@@ -27,7 +27,7 @@ Fortytwo has no access to your deployment. The only connections to Fortytwo are 
 - **One gateway.** Every model call from every app goes through the AI gateway. Apps hold no model keys, so they cannot bypass it.
 - **Safety rules** on every question and reply. See [AI and models](../control-panel/ai.md#safety-rules).
 - **Allowed tools only.** An agent can only use the tools switched on for it. See [Agents](../apps/agents.md).
-- **Studio calls are attributed to the person.** AI Universe Studio calls models with its own managed identity, always for one app and one signed-in person. The gateway accepts such a call only when that person owns the app, has the admin or developer role on it, or is a Universe admin. The call counts against that app's rate limit on a counter of its own, apart from the app's own calls, and the gateway log records the person who made it.
+- **Studio calls are attributed to the person.** AI Universe Studio calls models with its own managed identity, always for one signed-in person. For work on an app, the gateway accepts the call only when that person owns the app, has the admin or developer role on it, or is a Universe admin, and the call counts against that app's rate limit on a counter of its own, apart from the app's own calls. A draft that has no app yet uses the deployment's primary model and a limit per person. The gateway log records the person who made each call.
 - **One switch to stop it all.** See [Pause all AI](../control-panel/ai.md#pause-all-ai).
 - **A record.** Usage is recorded for cost, and a fingerprint of every AI response is kept for compliance. See [Compliance](compliance.md).
 
