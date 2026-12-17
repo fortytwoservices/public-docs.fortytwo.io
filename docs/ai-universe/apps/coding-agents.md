@@ -70,9 +70,9 @@ its provisioning can be started again.
 A coding agent reads the [Wisdom](wisdom.md) for one hosted app from the guidance API at
 `https://<api host>/guidance/v1`, with the same token and the same conditions as the hosted apps
 API. With `hostedAppId` in the query string, a route returns Wisdom only when the person's access
-to that hosted app is `owner`, `admin` or `developer`: a hosted app that does not exist returns 404
-with `hosted-app-not-found`, and a hosted app the person has no development access on returns 403
-with `hosted-app-access-denied`.
+to that hosted app is `owner`, `admin` or `developer`. A hosted app that does not exist, or one the
+person has no development access on, returns 404 with `hosted-app-not-found`, the same reply as the
+hosted apps API.
 
 Without `hostedAppId`, for a first draft before the hosted app exists, the routes return the
 Fortytwo layer and the organisation rules that apply to every app, with `"hostedAppId": null`. A
