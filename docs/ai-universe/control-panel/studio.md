@@ -1,5 +1,5 @@
 ---
-description: Install AI Universe Studio into your deployment, follow each install step, and see what the install creates in Azure and Entra.
+description: Install, upgrade, repair and remove AI Universe Studio in your deployment, follow each step, and see what Studio creates in Azure and Entra.
 icon: wand-sparkles
 sidebarTitle: Studio
 ---
@@ -39,10 +39,33 @@ When the platform restarts during an install, the page shows the step and the in
 
 Only one install, upgrade or removal of Studio runs at a time. While one runs, a second is rejected with: `another install, upgrade or removal of Studio is running. Nothing was changed.`
 
+## Upgrade Studio
+
+Choose **Upgrade**, and pick the version. The upgrade imports the images of that version, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
+
+When a step fails, Studio keeps the version it ran before. Upgrade again, to the same or another version.
+
+## Repair Studio
+
+Choose **Repair** when something Studio uses was changed or deleted outside the control panel, for example its federated credential or its access to your registry. The repair runs every install step again at the installed version, and writes back only what differs.
+
+## Remove Studio
+
+Choose **Remove**. The removal runs these steps in order and stops at the first that fails:
+
+| Step | What it does |
+|-|-|
+| Remove the Application Gateway route to Studio | Writes an empty Studio address to the platform's deploy job and starts it. |
+| Remove Studio's pre-authorization and delete its app registration | Removes Studio's pre-authorization on the platform API, deletes the app registration `studio-<portal>`, and deletes it permanently from Entra's deleted items. |
+| Remove Studio's image pull access on your registry | Deletes the access the install gave Studio's managed identity on your registry. |
+| Delete the Studio resource group | Deletes `rg-<portal>-studio`, with Studio's managed identity and everything deployed in it. |
+
+The page lists Studio until every step succeeded. When a step fails, Studio stays listed with the reason; remove it again to finish. The Studio images remain in your registry, so a later install reuses them.
+
 ## App addresses Studio uses
 
 Once your deployment runs a version with Studio, a new app cannot use the address `studio`, or an address that starts with `studio-preview`. Creating such an app shows: `"studio" is reserved for the web address of AI Universe Studio and cannot be used as a galaxy address.`
 
 ## Permissions
 
-The install needs no Azure role or Entra permission beyond what the platform's identity already has to create apps.
+Installing, upgrading, repairing and removing Studio need no Azure role or Entra permission beyond what the platform's identity already has to create and delete apps.
