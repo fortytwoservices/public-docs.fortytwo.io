@@ -49,6 +49,41 @@ An open upgrade holds the deploy job, so while it is open, later upgrades and ch
 Closing undoes nothing: whatever the upgrade already deployed stays deployed. The platform refuses to close it while a deploy or a database update is still running, or while it cannot tell whether one is.
 :::
 
+## Prepare v2026.11.3 for the release with Studio
+
+The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. Fortytwo sends you a script, `prepare-studio-upgrade.sh`, that makes them before you upgrade. Run it once on a deployment that runs v2026.11.3 or later.
+
+Run it in Azure Cloud Shell (Bash), signed in as **Owner** of the subscription. Global Administrator is not enough.
+
+```bash
+bash prepare-studio-upgrade.sh --check
+bash prepare-studio-upgrade.sh
+```
+
+`--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`.
+
+The script:
+
+- runs the permission changes that this release adds, and records each one on the resource group, so the upgrade does not stop for them;
+- raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model-capacity` sets a lower value;
+- raises the AI gateway limit to the value a new installation of this release receives. `--token-limit` sets another value. Neither value is lowered;
+- stores the address `api.<your app domain>`, which Studio calls. It stores it only when the name resolves to your deployment and the certificate is publicly trusted. When your app domain is an Azure DNS zone in the subscription, it adds the missing records. Otherwise it prints the records to add at your DNS provider. When your own proxy is in front of the deployment, add `--behind-proxy`.
+
+The script stops before it changes anything when the deployment runs a version below v2026.11.3, when it does not receive releases from Fortytwo's registry, or when your account is not Owner. When it stops during a change, run it again: changes that are done are skipped.
+
+When the script ends, it prints the next steps in the control panel:
+
+1. Under **Settings**, **Platform version**, start the upgrade.
+2. Under **AI**, set **Token rate limit** to the value the script printed, and select **Save changes**.
+3. If the previous Studio add-on is installed, remove it under **Settings**, **Add-ons**.
+4. Under **Settings**, **Studio**, type the version of Studio and choose **Install**.
+
+:::warning
+The previous Studio's unpublished work is not moved to the new Studio. When you remove the previous Studio, all unpublished work in it is deleted. Ask every user to publish or copy their work first. When the previous Studio is installed, the script requires you to type `PUBLISH` to confirm this.
+:::
+
+Run the script with `--check` again after the upgrade to confirm the result.
+
 ## Deployments from before general availability
 
 Upgrades start from the first generally available release. A deployment installed before it cannot be upgraded from the control panel: the upgrade refuses before it changes anything. Uninstall it and [install](../get-started/install.md) the current release fresh.
