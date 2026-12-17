@@ -12,11 +12,11 @@ AI Universe Studio changes an app in the browser from a description in plain wor
 
 **Settings > Studio** in the control panel, in the **Platform** group. Platform admins only.
 
-The page shows whether Studio is installed, the version that runs, its address, and the steps of the last install.
+The page shows whether Studio is installed, the version that runs, its address and resource group, and the steps of the last install, upgrade or repair. While one runs, the page reads the state again every few seconds and offers no action until it ends.
 
 ## Install Studio
 
-Choose **Install**, and pick the version. The install starts at once and runs in the background; the page shows each step as it runs:
+Type the version of Studio in **Version**, and choose **Install**. The install starts at once and runs in the background; the page shows each step as it runs:
 
 | Step | What it does |
 |-|-|
@@ -29,7 +29,7 @@ Choose **Install**, and pick the version. The install starts at once and runs in
 | Add Studio's address to its app registration | Adds Studio's address as a sign-in redirect address. |
 | Route the Application Gateway to Studio | Writes Studio's address to the platform's deploy job and starts it. |
 
-Each step shows **running**, **ok**, **skipped** or **failed**. A failed step shows the reason Azure or Entra returned, and the install stops there.
+Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there.
 
 ## When a step fails
 
@@ -41,7 +41,7 @@ Only one install, upgrade or removal of Studio runs at a time. While one runs, a
 
 ## Upgrade Studio
 
-Choose **Upgrade**, and pick the version. The upgrade imports the images of that version, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
+**Version** contains the installed version. Change it to the version you want, and choose **Upgrade**. The upgrade imports the images of that version, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
 
 When a step fails, Studio keeps the version it ran before. Upgrade again, to the same or another version.
 
@@ -51,7 +51,7 @@ Choose **Repair** when something Studio uses was changed or deleted outside the 
 
 ## Remove Studio
 
-Choose **Remove**. The removal runs these steps in order and stops at the first that fails:
+Choose **Remove**, and confirm. The removal runs these steps in order and stops at the first that fails:
 
 | Step | What it does |
 |-|-|
@@ -61,6 +61,22 @@ Choose **Remove**. The removal runs these steps in order and stops at the first 
 | Delete the Studio resource group | Deletes `rg-<portal>-studio`, with Studio's managed identity and everything deployed in it. |
 
 The page lists Studio until every step succeeded. When a step fails, Studio stays listed with the reason; remove it again to finish. The Studio images remain in your registry, so a later install reuses them.
+
+## Open Studio
+
+Once Studio is installed, **Open Studio** next to its address opens it in a new tab. When the control panel cannot read Studio's address, the page shows the reason and **Retry** instead of the link.
+
+## Sign-in for developer machines
+
+A coding agent on a developer's machine signs in to your deployment with three values, which the page lists under **Sign-in for developer machines**, each with a copy button:
+
+| Value | What it is |
+|-|-|
+| **Tenant id** | Your Entra tenant. |
+| **Client id** | The app registration your deployment has for developer machines. |
+| **Scope** | The scope the coding agent requests for the platform API. |
+
+A deployment installed or upgraded before this app registration existed shows that it has none yet; the next platform upgrade creates it.
 
 ## App addresses Studio uses
 
