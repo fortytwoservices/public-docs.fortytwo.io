@@ -1,5 +1,5 @@
 ---
-description: Coding agents such as AI Universe Studio list, read and create hosted apps through the hosted apps API, with the signed-in person's own Entra token and the person's own roles.
+description: Coding agents such as AI Universe Studio list, read and create hosted apps, and read the organisation's Wisdom and brand, with the signed-in person's own Entra token and the person's own roles.
 icon: terminal
 ---
 
@@ -64,3 +64,64 @@ A created hosted app returns 202 with its `hostedAppId` and the `jobId` of its p
 hosted app was created and its provisioning did not start, the reply contains
 `provisioning-not-started`, the reason in `detail` and the `hostedAppId`: the hosted app exists, and
 its provisioning can be started again.
+
+## Wisdom
+
+A coding agent reads the [Wisdom](wisdom.md) for one hosted app from the guidance API at
+`https://<api host>/guidance/v1`, with the same token and the same conditions as the hosted apps
+API. Every route requires `hostedAppId` in the query string, and returns Wisdom only when the
+person's access to that hosted app is `owner`, `admin` or `developer`. A missing `hostedAppId`
+returns 400 with `hosted-app-id-required`, a hosted app that does not exist returns 404 with
+`hosted-app-not-found`, and a hosted app the person has no development access on returns 403 with
+`hosted-app-access-denied`.
+
+| Method and path | What it does |
+|-|-|
+| `GET /guidance/v1?hostedAppId=<id>` | Returns the merged Wisdom document for the hosted app, the same document an assistant connected to the app receives: the Fortytwo layer, your organisation's rules and skills, and the app's own additions. `skills` lists each skill with its name, when it applies and its text. |
+| `GET /guidance/v1/knowledge?hostedAppId=<id>&query=<text>` | Searches knowledge in all three layers, as `knowledge_search` does. `query` is required and at most 200 characters. Add `full=true` to return each match's whole text. |
+| `POST /guidance/v1/knowledge/suggestions?hostedAppId=<id>` | Suggests a knowledge item. It is saved as a draft under the signed-in person's name, and is not part of the Wisdom document until it is published on the **Wisdom** tab. |
+
+A suggestion body:
+
+```json
+{
+  "knowledge": {
+    "title": "Invoice dates",
+    "body": "Invoices print dates as dd.MM.yyyy.",
+    "summary": "The date format on invoices"
+  },
+  "topics": ["formatting"],
+  "tier": "hosted-app"
+}
+```
+
+- `tier` is `organization` for your organisation's knowledge, or `hosted-app` for this app's
+  additions.
+- `knowledge.body` is at most 4,000 characters, and the whole body at most 16 KB.
+- A suggestion with the title of an existing item returns 200 with `status` `exists`, and nothing is
+  saved. A new suggestion returns 201 with its `id` and `status` `pending`.
+- Your organisation can lock a topic, so an app cannot add to it: a `hosted-app` suggestion on a
+  locked topic returns 409 with `topic-locked`.
+- Each person can have at most 50 suggestions waiting for review and send at most 10 an hour.
+  Above either limit the call returns 429 with `suggestion-limit-reached` or
+  `suggestion-rate-limited`.
+
+When Wisdom cannot be read, the call returns 503 with `guidance-unknown`. The agent should then work
+without it and say so, not as if your organisation had none.
+
+## Brand
+
+A coding agent reads your brand for one hosted app from the brand API at
+`https://<api host>/brand/v1`, with the same token, the same `hostedAppId` and the same access rules
+as the guidance API. The values are the ones an administrator sets under **Settings** > **Branding**
+(see [Branding an app](branding.md)).
+
+| Method and path | What it does |
+|-|-|
+| `GET /brand/v1?hostedAppId=<id>` | Returns the brand values: the hosted app's name, your short name, language and copyright, the primary and accent colors, radius, fonts, the shell layout, the design tokens, and the addresses of the logo and favicon. A value that is not set is `null`. |
+| `GET /brand/v1/logo?hostedAppId=<id>` | Returns the logo, with its content type. |
+| `GET /brand/v1/favicon?hostedAppId=<id>` | Returns the browser icon, with its content type. |
+
+An image that is not uploaded returns 404 with `brand-image-not-found`. When the brand cannot be
+read, the call returns 503 with `brand-unknown` or `brand-image-unknown`; the agent should keep the
+template's defaults.
