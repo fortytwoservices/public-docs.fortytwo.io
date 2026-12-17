@@ -65,7 +65,7 @@ bash prepare-studio-upgrade.sh
 The script:
 
 - runs the permission changes that this release adds, and records each one on the resource group, so the upgrade does not stop for them;
-- raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model-capacity` sets a lower value;
+- raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model` selects another model deployment, and `--model-capacity` sets a lower value;
 - raises the AI gateway limit to the value a new installation of this release receives. `--token-limit` sets another value. Neither value is lowered;
 - stores the address `api.<your app domain>`, which Studio calls. It stores it only when the name resolves to your deployment and the certificate is publicly trusted. When your app domain is an Azure DNS zone in the subscription, it adds the missing records. Otherwise it prints the records to add at your DNS provider. When your own proxy is in front of the deployment, add `--behind-proxy`.
 
