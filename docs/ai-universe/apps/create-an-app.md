@@ -31,6 +31,10 @@ Pick what the app starts as. Search the starters, or narrow them with the catego
 | **Web app** | A signed-in web app that people use in their browser. It comes with the shared look, an AI helper wired to the platform and a small sample task list that shows how a feature is built, ready to replace with your own. |
 | **Empty app** | No pages, only the platform connection with its coding guidance and shared knowledge, tests and a small landing page. Pick it when your team builds its own front end elsewhere or needs a service that runs in the background. |
 
+:::note[.NET web portal (beta)]
+The platform's template list also contains **.NET web portal**, in beta: the same kind of signed-in web app, built on ASP.NET Core with pages rendered on the server. It comes with the shared look, an Ask page wired to the platform's AI, a sample task list, tests, and the workflows that check and deploy it. Coding tools such as Claude Code, VS Code, Cursor and Codex in the app's repository connect to the platform's coding guidance. This starter is not offered in this dialog yet.
+:::
+
 The starter cannot change after the app is created, but everything in the app can. Until you choose **Create it**, **Change** at the top of the dialog takes you back to pick another one.
 
 :::note[Apps that are a set of actions for other AI tools]
