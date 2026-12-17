@@ -214,7 +214,7 @@ Narrow the list with **Outcome** (**Everything**, **Allowed** or **Stopped**), *
 
 An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed.
 
-![The Add-ons page with AI Universe Studio installed](/screenshots/ai-universe/admin-add-ons-studio2.jpg)
+![The Add-ons page with AI Universe Studio installed](/screenshots/ai-universe/admin-add-ons-studio2.webp)
 
 ### Install Studio
 
