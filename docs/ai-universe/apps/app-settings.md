@@ -22,7 +22,7 @@ Under **Advanced**, each row has **Change** or **Open**:
 | **Code** | The app's repository. |
 | **Secrets** | Secrets the app needs, such as an API key for another system. They are stored in Azure Key Vault, never in the code. See [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault). |
 | **App size**, **Database** | How much computing power the app gets, and whether it has a database (**On** or **Off**). |
-| **Developer IP addresses** | The addresses or ranges allowed to reach the app's database from outside, with a label each, and the database logins the app reports. |
+| **Developer IP addresses** | The addresses or ranges allowed to reach the app's database from outside, with a label each, and the database logins the app reports. Each person or group with **Runs it** or **Can help build it** on the app gets a Microsoft Entra login on the database within about 5 minutes, in a Web app and in a .NET web portal app alike. Until the app first reports, the list shows *No login report yet.* |
 | **Rate limit** | How many requests the app may send through the AI gateway in a window, from 1 to 100000 requests per 1 to 3600 seconds. Administrators only. The token limits for every app are under [AI and security](../control-panel/ai.md#token-limits). |
 | **Logs** | The app's own logs, for troubleshooting. |
 | **Owner** | The app's owner, named in cost and vulnerability reports. Administrators only. |
