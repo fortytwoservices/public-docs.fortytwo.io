@@ -109,6 +109,39 @@ Creating a hosted app from a coding agent follows the same rules as **Create an 
   are checked as in the portal. A rejected check returns `guest-access-rejected`,
   `oversight-person-rejected` or `hosted-app-creation-rejected`, with the portal's text in `detail`.
 
+A request body, with the required fields and a name:
+
+```json
+{
+  "displayName": "Invoice questions",
+  "systemPrompt": "Answers questions about our invoices.",
+  "templateId": "dotnet-web-portal",
+  "dataClassification": "internal",
+  "personalData": "none",
+  "intendedUsers": "internal",
+  "aiActRisk": "minimal"
+}
+```
+
+| Field | Required | Value |
+|-|-|-|
+| `systemPrompt` | yes | What the app should do, at least 1 character. |
+| `dataClassification` | yes | `public`, `internal`, `confidential`, `restricted` or `unassessed` |
+| `personalData` | yes | `none`, `personal`, `special_category` or `unassessed` |
+| `intendedUsers` | yes | `internal`, `external`, `public` or `unassessed` |
+| `aiActRisk` | yes | `minimal`, `limited`, `high` or `unassessed` |
+| `displayName` | no | At most 120 characters. It names the web address and the repository. |
+| `description` | no | Text. |
+| `templateId` | no | A template id from `GET /hosted-apps/v1/templates`. Without it, the default template. |
+| `model` | no | A model the hosted app may call. |
+| `department` | no | At most 120 characters. |
+| `oversightNote` | no | Who checks the app and how often, at most 2,000 characters. |
+| `oversightBy` | no | The directory object id of the person named for human oversight. |
+
+The hosted app is recorded under the tenant of the person's token. A body that breaks a rule returns
+400 with `invalid request`: `problems` lists each field that was rejected, and `required` lists every
+required field with its type and, for a field with fixed values, the values allowed.
+
 A created hosted app returns 202 with its `hostedAppId` and the `jobId` of its provisioning. When the
 hosted app was created and its provisioning did not start, the reply contains
 `provisioning-not-started`, the reason in `detail` and the `hostedAppId`: the hosted app exists, and

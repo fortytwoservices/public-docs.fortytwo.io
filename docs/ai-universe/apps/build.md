@@ -70,7 +70,7 @@ A coding agent on your machine, such as Claude Code or Codex, can create an app 
 What you need:
 
 - the platform role to create apps: an administrator, or a builder while **Builders can create apps** is on (see [Administration](../control-panel/settings.md#environment-and-code))
-- the [.NET SDK](https://dotnet.microsoft.com/download) and git
+- the [.NET SDK](https://dotnet.microsoft.com/download) of the version the app's `global.json` names, and git. No other .NET SDK or runtime is needed: the app runs its tests on the runtime of that SDK
 - a network the platform's gateway accepts. From any other network every call is rejected with 403. Ask your platform administrator which networks are allowed.
 
 ::::steps
@@ -86,7 +86,7 @@ Ask your agent to sign you in with the device code flow, using the three values.
 
 ### Create the app
 
-Ask the agent to list the templates (`GET /hosted-apps/v1/templates`) and to create the app from `dotnet-web-portal` (`POST /hosted-apps/v1`). The request contains the same answers as the portal's **Create an app** dialog: the name, what the app should do, and the four register questions. The platform checks it the same way as the dialog, and returns the app's id and the id of its setup run.
+Ask the agent to list the templates (`GET /hosted-apps/v1/templates`) and to create the app from `dotnet-web-portal` (`POST /hosted-apps/v1`). The request contains the same answers as the portal's **Create an app** form: the name, what the app should do, and the four register questions. The platform records your organisation from your sign-in. See [Create a hosted app](coding-agents.md#create-a-hosted-app) for the request body. The platform checks it the same way as the form, and returns the app's id and the id of its setup run.
 
 ### Follow the setup
 
