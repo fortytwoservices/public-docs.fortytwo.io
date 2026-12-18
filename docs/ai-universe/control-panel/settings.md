@@ -113,7 +113,7 @@ Novi replaces the built-in Foundry agent `platform-agent`. After an upgrade, the
 
 | Card | What it sets or lists |
 |-|-|
-| **Reporting prices** | The Azure list price per 1,000 input and output tokens of each deployed model, in USD, read from Azure's Retail Prices API. The [Cost](../governance/cost.md) report and the token limit cost line use them. The list is read-only; a model Azure lists no price for shows **No Azure list price**. |
+| **Reporting prices** | The Azure list price per 1,000 input and output tokens of each deployed model, in USD, read from Azure's Retail Prices API. The [Cost](../governance/cost.md) report and the token limit cost line use them. The list is read-only; a model Azure lists no price for shows **No Azure list price**, and a model whose deployments have different list prices shows **Azure lists different prices**. |
 | **Departments** | The cost centers an app can belong to, for grouping spend. |
 | **Deprovisioning** | How many days a removed app can be restored before it is deleted for good. |
 | **Compliance records** | How many months a fingerprint of every AI response is kept. |
