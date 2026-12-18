@@ -107,7 +107,7 @@ The first card shows **Gateway connected** with the gateway's address, or **Gate
 | Switch | What it does |
 |-|-|
 | **Block attempts to trick the AI** | Blocks messages written to make the agent ignore its instructions. On is the normal setting. |
-| **Check the AI's replies, not just what people ask** | The filter always reads the question. With this on, it also reads the reply before anyone sees it. |
+| **Check the AI's replies, not just what people ask** | The filter always reads the question. With this on, it also reads the reply. A reply that is shown as it is written is checked while it is written: when the filter stops it, the text shown so far is removed. |
 
 A change is saved at once and applies to every app from the next question. **Usage cap** shows the token quota in force, which you change under [Token limits](#token-limits).
 

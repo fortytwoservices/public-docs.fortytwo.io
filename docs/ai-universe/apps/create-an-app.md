@@ -83,7 +83,7 @@ The app is running at its own address. **Get started** opens its **Build** tab. 
 |-|-|
 | Decide what its agent may do and try it | [Agents](agents.md) |
 | Give colleagues access | [Access to an app](people.md) |
-| Change what the app does | [AI Universe Studio](studio.md) or [Build](build.md) |
+| Change what the app does | [Build](build.md) |
 
 ## When setup does not finish
 

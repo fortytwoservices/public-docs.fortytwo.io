@@ -35,8 +35,10 @@ An install also shows a warning when the first model gets less than 2000K.
 az cognitiveservices account deployment create \
   --resource-group <resource group> --name <Foundry account> \
   --deployment-name <model> --model-name <model> --model-version <version> \
-  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 2000
+  --model-format <format> --sku-name <SKU> --sku-capacity 2000
 ```
+
+Use the model format and SKU the deployment already has, so that only the capacity changes. `az cognitiveservices account deployment show` with the same resource group, account and deployment name returns both.
 
 ## Add a model
 
