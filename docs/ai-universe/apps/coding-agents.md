@@ -88,6 +88,7 @@ incomplete.
 | `GET /hosted-apps/v1` | Lists the hosted apps the person may develop, with the person's access to each. |
 | `GET /hosted-apps/v1/{hostedAppId}` | Reads one hosted app: its name, description, address, template, repository name and last provisioning run. |
 | `GET /hosted-apps/v1/templates` | Lists the templates a hosted app can be created from. |
+| `GET /hosted-apps/v1/{hostedAppId}/template-version` | Returns the template the hosted app was created from, its version, and the latest published version of that template. See [Template version](#template-version). |
 | `POST /hosted-apps/v1` | Creates a hosted app owned by the person and starts its provisioning. |
 | `GET /hosted-apps/v1/{hostedAppId}/provisioning` | Streams the steps of the hosted app's provisioning as server-sent events. |
 | `POST /hosted-apps/v1/{hostedAppId}/provisioning/retry` | Starts the provisioning of the hosted app again. |
@@ -146,6 +147,29 @@ A created hosted app returns 202 with its `hostedAppId` and the `jobId` of its p
 hosted app was created and its provisioning did not start, the reply contains
 `provisioning-not-started`, the reason in `detail` and the `hostedAppId`: the hosted app exists, and
 its provisioning can be started again.
+
+## Template version
+
+`GET /hosted-apps/v1/{hostedAppId}/template-version` returns which version of its template a hosted
+app was created from, and the latest version of that template published on NuGet, so a coding agent
+can show that a newer template exists. It follows the same access rules as reading the hosted app.
+
+```json
+{
+  "templateId": "dotnet-web-portal",
+  "templateVersion": "<version the app was created from>",
+  "currentVersion": "<latest published version>"
+}
+```
+
+| Field | Value |
+|-|-|
+| `templateId` | The template the hosted app was created from. |
+| `templateVersion` | The template version the hosted app was created from. A hosted app created before this release contains `1.0.0`. |
+| `currentVersion` | The latest published version of the template's NuGet package, or `null` when it could not be read, and always for a template that is not a .NET template. |
+
+The route returns 200 whether or not `currentVersion` was read. AI Universe Studio uses it to show a
+[notice on a published app's draft](studio.md#a-newer-template).
 
 ## Build rules
 

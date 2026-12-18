@@ -202,6 +202,10 @@ If publishing stops, the chat and the dialog say at which step, for example *The
 
 On an app's page in the control panel, **Change in Studio** opens the draft the app was published from. You need to be the app's owner, or have a developer or admin role on it. Make the change, then choose **Start using** again to publish it. The current version stays live until the new one replaces it.
 
+### A newer template
+
+When a newer version of the template the app was created from is published, the chat of the app's draft shows: *Your app is built on an older version of its template. To move it to the newest version, ask the person who looks after apps on your team.* The notice is shown only for an app that is published.
+
 ## Open the code
 
 Once the app is named, the **Code** menu in the top bar and the **Files** tab have:
