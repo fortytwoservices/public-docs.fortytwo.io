@@ -5,24 +5,22 @@ icon: hammer
 
 # Build
 
-Open an app and choose the **Build** tab: *Two ways to change this app, both working on the same code.*
+Open an app and choose the **Build** tab. It has two cards, both working on the same code.
 
 ![The Build tab of an app](/screenshots/ai-universe/app-build-tab.webp)
 
 :::::cards{cols=2}
 ::::card{title="In your browser" icon="globe"}
-Tell **Studio** what to change, in plain words, and watch it appear beside you. Publish when it is ready. Nothing to install.
+*Studio changes this app from a prompt. Nothing to install.* **Open in Studio** opens the app in Studio.
 ::::
 ::::card{title="In your own coding tool" icon="terminal"}
-Get the code and work in Claude Code, Codex, VS Code or Cursor.
+*Clone the code and change it in Claude Code, Codex, VS Code or Cursor.*
 ::::
 :::::
 
 ## In your browser with Studio
 
-When [AI Universe Studio](studio.md) is installed, choose **Open in Studio** at the top of the app's page. The **Build** tab says *Studio builds and changes this app from a prompt. Open the app in Studio to continue.* and links to the app in Studio.
-
-On a platform with the earlier Studio add-on, choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
+**Open in Studio**, on the **Build** tab or at the top of the app's page, opens the app in [AI Universe Studio](studio.md). When Studio is not installed, the card says *Studio is not set up on this platform. A platform administrator sets it up.* Studio does not open an app that is retired or whose status is unknown.
 
 A new app built in Studio starts with your organisation's [Branding](../control-panel/branding.md).
 
@@ -41,6 +39,30 @@ The preview beside the chat shows the app as it runs. When the app is not runnin
 If Studio could not set up your app, select **Try again** in the chat to run the setup again. Your draft and your changes are kept.
 
 ## In your own coding tool
+
+What the card shows depends on the app's template.
+
+### A .NET web portal app
+
+The card has three steps:
+
+::::steps
+### Add the AI Universe skill to your coding agent, once
+
+The card shows the [AI Universe skill](#install-the-ai-universe-skill) with **Copy skill**, **Download SKILL.md** and how to install it in each coding agent.
+
+### Clone this app with the skill
+
+Copy the prompt for your coding agent, *Use the ai-universe skill to clone the app <app id> and open it.*, and send it in your coding agent.
+
+### Open the cloned folder
+
+Start a new session of your coding tool in the cloned folder. The app's `AGENTS.md` and its `aiu-mcp` server supply the rules, see [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app). The .NET SDK version is in `global.json`. **Copy starter prompt** copies a brief on this app for your coding assistant.
+::::
+
+While external coding agents are off, the card shows only *External coding agents are turned off on this deployment. An admin turns them on in the admin portal, under Coding agents.* When the app has no repository yet, the card says so.
+
+### A Web app or Empty app
 
 ::::steps
 ### Run the setup script
@@ -63,6 +85,8 @@ Choose your coding tool and copy the command that opens the app in it.
 **Copy starter prompt** briefs your AI coding assistant on this app and on what the platform already handles, such as sign-in and the AI gateway. Your organisation's [build rules](wisdom.md) are loaded as well.
 ::::
 
+**What the script does** explains each step of the script. **Open the repository** opens the app's repository on GitHub.
+
 ## From Claude Code or Codex, without the portal
 
 A coding agent on your machine, such as Claude Code or Codex, can create an app from the **.NET web portal** template, clone it, build it and publish it. It calls the platform's hosted apps API at `https://<api host>/hosted-apps/v1` as you, with your own sign-in, so it can do only what you can do in the portal. Every route, status and error is listed in [Hosted apps for coding agents](coding-agents.md).
@@ -79,7 +103,7 @@ What you need:
 
 The **AI Universe skill** gives your coding agent this platform's sign-in values and the requests of the steps below, so you can ask it in plain words, for example *create an AI Universe app for expense claims*. Install it once.
 
-Get it under **Administration** > [Coding agents](../control-panel/studio.md#the-ai-universe-skill), **External coding agents**, with **Copy skill** or **Download SKILL.md**. Then install it:
+Get it from the **Build** tab of a .NET web portal app, from **Prefer your own coding tool? Copy the AI Universe skill** on [Home](../control-panel/home.md#what-home-shows), or, as an administrator, under **Administration** > [Coding agents](../control-panel/studio.md#the-ai-universe-skill). Choose **Copy skill** or **Download SKILL.md**, then install it:
 
 | Coding agent | Install |
 |-|-|

@@ -36,6 +36,8 @@ The prompt box has two buttons on its left:
 
 Under the box, quick-start suggestions such as **Router swap requests**, **Shift swaps** and **Checklist for new staff** fill the box with a full brief: who uses the app, what each person does, what it stores, who may see what, and which screens it has. Edit the text before you choose **Build the app**.
 
+Under the prompt, people who can create apps see **Prefer your own coding tool? Copy the AI Universe skill** while external coding agents are on. It opens the AI Universe skill in a dialog, to install in Claude Code, Codex, Cursor or another coding agent. See [Install the AI Universe skill](../apps/build.md#install-the-ai-universe-skill).
+
 When Studio is not installed, Home says *This deployment has no platform Studio: an app is created from a form, then built from its Build tab.* Choose **Create an app** to open the form, and build the app from its [Build](../apps/build.md) tab afterwards.
 
 ### Below the prompt

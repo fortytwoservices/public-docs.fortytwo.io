@@ -235,7 +235,7 @@ Narrow the list with **Outcome** (**Everything**, **Allowed** or **Stopped**), *
 
 An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed.
 
-The card **AI Universe Studio** on this page is the previous Studio, which is set up per app from the app's **Build** tab. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
+The card **AI Universe Studio** on this page is the previous Studio, which was set up per app; the **Build** tab no longer offers it. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
 
 ## Setup
 
