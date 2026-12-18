@@ -34,7 +34,7 @@ The note at the bottom states that the figures are read from the platform's own 
 
 ## Prices
 
-The amounts are in US dollars, priced from Azure's public list price of each model deployed in your Microsoft Foundry, read from Azure's Retail Prices API every six hours. Nobody types a price. The prices in use are listed, read-only, under **Environment and code** > **Reporting and retention** > **Reporting prices** (see [Administration](../control-panel/settings.md#reporting-and-retention)). Negotiated discounts are not included, so your Azure invoice can be lower than the amounts shown.
+The amounts are in US dollars, priced from Azure's public list price of each model deployed in your Microsoft Foundry, read from Azure's Retail Prices API. Nobody types a price. The prices in use are listed, read-only, under **Administration** > **Environment and code** > **Advanced** > **Reporting and retention** > **Reporting prices** (see [Administration](../control-panel/settings.md#reporting-and-retention)). Negotiated discounts are not included, so your Azure invoice can be lower than the amounts shown.
 
 A model with no Azure list price is priced from the platform's built-in table. When neither has a price, its usage is left out of the amounts, and the page shows *Some usage has no price yet, so the amounts are lower than the real cost.* When Azure's price list cannot be read, the prices from the last successful read are used.
 

@@ -71,8 +71,8 @@ The AI gateway serves two OpenAI model APIs at the same address:
 | API | Path | State |
 |-|-|-|
 | **Responses** | `POST /responses` | The API to use for OpenAI models. |
-| **Chat Completions** | `POST /chat/completions` | Deprecated. It still works, and every reply from the model contains a `Deprecation` header and a `Link` header to this page. |
+| **Chat Completions** | `POST /chat/completions` | Deprecated. It still works, and every reply contains a `Deprecation` header. |
 
-A Responses call passes the same checks as every other model call. Each call contains its whole conversation and its function tools, and nothing is stored in Microsoft Foundry between calls. The gateway rejects a call that refers to a previous response, a conversation, a stored prompt, a background run, a stored item or an uploaded file, a call with an input item other than a message, a function call, a function call output or a reasoning item, and a call with a tool that is not a function tool, so every tool runs in the app's own code. To keep a reasoning model's reasoning between turns, request `reasoning.encrypted_content` and send the reasoning items back in the next call.
+A Responses call passes the same checks as every other model call. Each call contains its whole conversation and its function tools, and nothing is stored in Microsoft Foundry between calls. The gateway rejects a call that refers to something stored (a previous response, a conversation, a stored prompt, a background run or an uploaded file), a call with an input item other than a message, a function call, a function call output or a reasoning item, and a call with a tool that is not a function tool, so every tool runs in the app's own code. To keep a reasoning model's reasoning between turns, request `reasoning.encrypted_content` and send the reasoning items back in the next call.
 
 An app calls the Responses API through its inference client (see [Call a model](apps/call-a-model.md)). Move OpenAI calls from `/chat/completions` to `/responses`.

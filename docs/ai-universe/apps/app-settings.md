@@ -5,14 +5,14 @@ icon: settings
 
 # App settings
 
-Open an app and choose the **Settings** tab.
+Open an app and choose the **Settings** tab. The tab is shown to administrators and to people with **Runs it** on the app. A person with only **Can help build it** sees the app's **Build** tab.
 
 | Section | What you set or see |
 |-|-|
 | **About the app** | Name, description and address, and for administrators the department and the **AI Act** answers given when the app was created. |
 | **Who can reach it** | **Same as the platform**, **Only listed networks** or **Anyone on the internet**. Administrators only. |
 | **For developers** | The app's repository, and the commands to work on it in your own tool. See [For developers](#for-developers). |
-| **Advanced** | Code, API permissions, app size, database, developer IP addresses, infrastructure and logs, and for administrators the owner, rate limit and API assignments. |
+| **Advanced** | Code, app size, database, developer IP addresses, infrastructure and logs, and for administrators the API permissions, owner, rate limit and API assignments. |
 | **Remove the app** | Take the app out of service. |
 
 Secrets the app needs, such as an API key for another system, are on the app's own **Secrets** tab, see [Secrets](#secrets).
@@ -27,7 +27,7 @@ Under **Advanced**, each row has **Change** or **Open**:
 | **Rate limit** | How many requests the app may send through the AI gateway in a window, from 1 to 100000 requests per 1 to 3600 seconds. Administrators only. The token limits for every app are under [AI and security](../control-panel/ai.md#token-limits). |
 | **Logs** | The app's own logs, for troubleshooting. |
 | **Owner** | The app's owner, named in cost and vulnerability reports. Administrators only. |
-| **API permissions** | The API this app exposes to other apps. See [An app's API](app-api.md). |
+| **API permissions** | The API this app exposes to other apps. Administrators only. See [An app's API](app-api.md). |
 | **API assignments** | The permissions this app has on Microsoft Graph and other Entra APIs, and their consent state. Administrators only. See [API assignments](../control-panel/api-assignments.md). |
 | **Infrastructure** | The Azure resources behind the app. For IT. |
 
@@ -70,6 +70,6 @@ The app's AI cost over the last 30 days is on its **Overview** tab, with the cos
 
 ## Secrets
 
-The **Secrets** tab, titled **App secrets**, lists the app's secrets by name: *An app secret is a value such as an API key, written to the app's own Key Vault. The app reads it by name at runtime; the portal never shows the value again.* Under **Add a secret**, enter a name and a value, or choose a file, and save. Each secret can be deleted. To use a secret in the app, see [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault).
+The **Secrets** tab, titled **App secrets**, lists the app's secrets by name: An app secret is a value such as an API key, written to the app's own Key Vault. The app reads it by name at runtime; the portal never shows the value again. Under **Add a secret**, enter a name and a value, or choose a file, and save. Each secret can be deleted. To use a secret in the app, see [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault).
 
-The tab is shown to administrators and to people with **Runs it** on the app. Before the app's Key Vault is created, the tab shows *This app has no reachable secret store yet. Its own Key Vault is provisioned on deploy; once it is, integration secrets can be entered here.*
+The tab is shown to administrators and to people with **Runs it** on the app. Before the app's Key Vault is created, the tab shows *This app has no reachable secret store yet.* The Key Vault is created when the app is deployed, and secrets can be entered after that.

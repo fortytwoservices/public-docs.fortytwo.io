@@ -17,7 +17,7 @@ The enterprise app can be Microsoft Graph, another app on the platform, your own
 Both places are shown to platform admins only.
 
 - **Administration** > **App connections**. The page draws *Who can use whom* and lists each connection with its **Permissions** and **Admin consent**. **Manage** on a connection, or **New connection**, opens **API permissions**, the page that lists every permission assigned to the apps in the deployment.
-- The app's **Settings** tab. Open the app, choose **Settings**, then **Change** next to **API assignments**. The section lists the assignments of that app.
+- The app's **Settings** tab. Open the app, choose **Settings**, open **Advanced**, then choose **Change** next to **API assignments**. The section lists the assignments of that app.
 
 ### Every app
 

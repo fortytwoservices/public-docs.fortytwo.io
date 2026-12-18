@@ -28,7 +28,7 @@ The table lists every app in one row, apps with open tasks first:
 
 | Column | What it shows |
 |-|-|
-| **App** | The app, and its status: **Needs action**, **Waiting on a vendor fix**, **No known vulnerabilities** or **Could not be checked**. |
+| **App** | The app, and its status: **Action required**, **Waiting on a vendor fix**, **No known vulnerabilities** or **Could not be checked**. |
 | **Owner** | Who is responsible for the app. |
 | **What to do** | The tasks for the app. |
 | **Severity** | The highest severity among its findings. |

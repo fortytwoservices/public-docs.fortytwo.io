@@ -90,7 +90,7 @@ If the API takes a key and cannot check Entra tokens, place a gateway in front o
 2. Search for the API's enterprise app by name, choose **Show permissions**, select the roles or scopes the app needs and choose **Assign**.
 3. A tenant admin chooses **Grant consent in Entra** and grants admin consent. See Microsoft's [Grant tenant-wide admin consent to an application](https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent).
 
-The section shows **Granted** once Entra has the consent. [API assignments](../control-panel/api-assignments.md) describes each step and each consent state.
+The assignment shows **Granted** once Entra has the consent. [API assignments](../control-panel/api-assignments.md) describes each step and each consent state.
 
 ### Call the API from the app
 
@@ -121,7 +121,7 @@ The API's enterprise app in the Entra admin center controls which apps get a tok
 | stop every token for the API at once | set **Enabled for users to sign-in?** to **No**. See [Disable user sign-in for application](https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal). |
 | block the calling app by location or risk | a Conditional Access policy for workload identities, which requires Workload Identities Premium. See [Conditional Access for workload identities](https://learn.microsoft.com/entra/identity/conditional-access/workload-identity). |
 | see each token issued to the app | the service principal sign-in logs. |
-| take a permission away from one app | **Remove** in the app's **API assignments** section. |
+| take a permission away from one app | **Remove** in the app's **API assignments** row under **Settings** > **Advanced**. |
 
 ## Option 3: another app's API
 
@@ -173,7 +173,7 @@ const res = await fetch(
 ```
 
 - `<called app name>` is the first part of the called app's address: `masterdata` for `masterdata.apps.example.com`.
-- `<called app client id>` is the client id in the called app's **API** section, in its identifier URI.
+- `<called app client id>` is the client id in the called app's **API permissions** row under **Settings** > **Advanced**, in its identifier URI.
 - The gateway rejects a token from another tenant or for another app with `401`, and a caller outside the called app's network rules with `403`. It then forwards the request to the called app, which checks the role or scope.
 ::::
 

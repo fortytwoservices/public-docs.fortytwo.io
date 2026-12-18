@@ -13,7 +13,7 @@ Open the app from **My apps** and choose the **AI assistant** tab.
 
 ## Switch it on or off
 
-**AI assistant on** switches the AI in this app. Turning it off opens a confirmation: *The app runs without AI until it is turned back on.* While the assistant is being set up, the tab says so.
+The **AI assistant on** switch sits on the *Reply to questions* row under **What it can do**. It switches the AI in this app. Turning it off opens a confirmation: *The app runs without AI until it is turned back on.* While the assistant is being set up, the tab says so.
 
 ## Teach it about you
 
@@ -27,19 +27,19 @@ Open the app from **My apps** and choose the **AI assistant** tab.
 |-|-|
 | **Reply to questions** | What the assistant is for. |
 | **Tools and data** | Web search, reading files, and the data of this app. **Open** shows each tool, see [Decide what it may do](#decide-what-it-may-do). |
-| **Use data from another app** | **Request a connection** requests access to another app's API. A connection requires approval by an administrator, see [App connections](../control-panel/settings.md#app-connections). |
+| **Use data from another app** | **Request a connection** opens the App connections page, where an administrator approves it. Only administrators see this row. See [App connections](../control-panel/settings.md#app-connections). |
 
-**Security** states that the assistant follows your organisation's AI safety rules. **See the rules** opens [AI and security](../control-panel/ai.md#safety-rules).
+**Security** states that the assistant follows your organisation's AI safety rules. **See the rules** (shown to administrators) opens [AI and security](../control-panel/ai.md#safety-rules).
 
 ## Try it
 
 **Try it** lets you ask the assistant something the way your colleagues would, before you invite anyone. Questions about the app's own data work best.
 
-The **Ask** button at the top of every app page opens the same conversation. The reply is shown as the agent writes it, word by word, and gets its AI mark when it is complete.
+The **Ask** button at the top of an app built from the platform's templates opens the same conversation. The reply is shown as the agent writes it, word by word, and gets its AI mark when it is complete.
 
 - If the safety rules stop a reply partway, the text shown so far is removed and the app states that the request did not complete.
 - If AI is paused for the whole platform while the agent is writing, the text shown so far stays, with a line stating that the reply is incomplete.
-- Apps created before streaming was added show the whole reply at once, when it is complete. Their own code selects when to switch.
+- Apps created before streaming was added show the whole reply at once, when it is complete.
 
 ### How long a question may run
 
@@ -78,7 +78,7 @@ Both apply from the next question. Replies already given stay as they were.
 
 ### More than one agent
 
-An app can have several agents with different jobs. Choose **Add an agent**, give it a name (letters, numbers and dashes), choose a model from the ones your platform offers, and describe its job.
+An app can have several agents with different jobs. Choose **Add an agent**, give it a name (lower case letters, numbers and dashes), choose a model from the ones your platform offers, and describe its job.
 
 :::info[Where models come from]
 Agents can only use the models an administrator has deployed under [AI and security](../control-panel/ai.md#which-models).

@@ -29,7 +29,7 @@ An administrator approves the plan. Nothing happens before that.
 1. **Check**: reads the release and the plan again.
 2. **Import**: copies the release into your deployment's own registry.
 3. **Infrastructure**: applies any changes to the Azure resources, with the running apps kept on the current version.
-4. **Health**: checks the database, Key Vault, the AI gateway and Foundry, and checks again for up to a minute until all of them respond. The database must respond, or the upgrade stops. If Key Vault, the AI gateway or Foundry has not responded by then, it is listed as not confirmed and the upgrade continues.
+4. **Health**: checks the database, Key Vault, the AI gateway and Foundry. The database must respond, or the upgrade stops. A service that does not respond is listed as not confirmed and the upgrade continues.
 5. **Migrate**: updates the database. Migrations only add, never remove.
 6. **Roll**: moves the control panel and the kernel to the new version.
 7. **Verify**, then **observe**: checks the new version, and again a while later.
@@ -64,7 +64,7 @@ bash prepare-studio-upgrade.sh
 
 The script:
 
-- runs the permission changes that this release adds, and records each one on the resource group, so the upgrade does not stop for them;
+- runs the permission changes that this release adds, so the upgrade does not stop for them;
 - raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model` selects another model deployment, and `--model-capacity` sets a lower value;
 - raises the AI gateway limit to the value a new installation of this release receives. `--token-limit` sets another value. Neither value is lowered;
 - stores the address `api.<your app domain>`, which Studio calls. It stores it only when the name resolves to your deployment and the certificate is publicly trusted. When your app domain is an Azure DNS zone in the subscription, it adds the missing records. Otherwise it prints the records to add at your DNS provider. When your own proxy is in front of the deployment, add `--behind-proxy`.

@@ -74,7 +74,7 @@ The gateway applies the same rules to every model call of the app:
 
 | The gateway returns | When |
 |-|-|
-| 403 | the model is not the app's **Model** or one of the models it is allowed to use (see [App settings](app-settings.md)) |
+| 403 | the model is not the app's **Model** (set on its **AI assistant** tab, under **Model and agents**) or one of the models it is allowed to use |
 | 429 | the app has used up its **Rate limit** |
 | 503 | an administrator has paused AI on the platform |
 | 400 | the body contains no model, asks for more than one completion, or refers to stored state as described above |

@@ -19,9 +19,8 @@ A call is accepted when its token meets both conditions:
 | A person's token | A delegated Microsoft Entra token for the platform's API, issued to a signed-in person. A token an application gets as itself is rejected with `delegated-token-required`. |
 | The scope `access_as_user` | The token's `scp` claim contains `access_as_user`. Without it the call is rejected with `access-as-user-scope-required`. |
 
-The platform does not check which application the token was issued to. What a call may read or
-change is decided by the person's roles: on the platform, to create an app, and on each hosted app,
-see [A person's access to a hosted app](#a-persons-access-to-a-hosted-app).
+What a call may read or change is decided by the person's roles: on the platform, to create an app,
+and on each hosted app, see [A person's access to a hosted app](#a-persons-access-to-a-hosted-app).
 
 ## External coding agents
 
@@ -82,7 +81,7 @@ A coding agent reads them from `GET /hosted-apps/v1/sign-in`, which requires no 
 | 200 | the three values above | external coding agents are on, and the app registration exists |
 | 403 | `{"error":"external-coding-agents-turned-off","detail":"..."}` | external coding agents are off, see [External coding agents](#external-coding-agents) |
 | 404 | `{"error":"coding-agent-sign-in-not-registered"}` | the app registration does not exist yet, for example before the first upgrade that creates it |
-| 503 | `{"error":"coding-agent-sign-in-unknown"}` | Microsoft Entra did not return the app registration. Retry. |
+| 503 | `{"error":"coding-agent-sign-in-unknown"}` | Microsoft Entra did not return the app registration, or the platform could not read the setting. Retry. |
 
 The route accepts 60 calls a minute from one client address.
 
@@ -126,7 +125,7 @@ incomplete.
 | `POST /hosted-apps/v1/{hostedAppId}/repository-access` | Returns a GitHub token for the hosted app's repository, valid for one hour, with the access `read`, `write` or `publish`. `publish` requires `owner` or `admin`. |
 | `GET /hosted-apps/v1/models` | Lists the deployed chat models and the default model. Add `hostedAppId` to the query string for a hosted app that exists; without it, the route lists every deployed chat model, for a draft or a preview, to a person with the platform role **Administrator** or **Builder**. |
 | `GET /hosted-apps/v1/{hostedAppId}/compliance-statement` | Returns the hosted app's compliance statement: the AI Act risk, data classification, personal data, who uses it, the human oversight note and the person named for oversight. For `owner`, `admin` and `developer`. |
-| `PUT /hosted-apps/v1/{hostedAppId}/compliance-statement` | Replaces the hosted app's compliance statement, with the same fields as creating a hosted app. `owner` or `admin` only. |
+| `PUT /hosted-apps/v1/{hostedAppId}/compliance-statement` | Replaces the hosted app's compliance statement. The body has the four register fields, `oversightNote` and `oversightBy`, as in creating a hosted app. `owner` or `admin` only. |
 
 [Build from Claude Code or Codex](build.md#from-claude-code-or-codex-without-the-portal) shows these routes in the order a coding agent uses them.
 
@@ -166,7 +165,7 @@ A request body, with the required fields and a name:
 | `displayName` | no | At most 120 characters. It names the web address and the repository. |
 | `description` | no | Text. |
 | `templateId` | no | A template id from `GET /hosted-apps/v1/templates`. Without it, the default template. |
-| `model` | no | A model the hosted app may call. |
+| `model` | no | A chat model deployed on the platform. |
 | `department` | no | At most 120 characters. |
 | `oversightNote` | no | Who checks the app and how often, at most 2,000 characters. |
 | `oversightBy` | no | The directory object id of the person named for human oversight. |
@@ -177,8 +176,8 @@ required field with its type and, for a field with fixed values, the values allo
 
 A created hosted app returns 202 with its `hostedAppId` and the `jobId` of its provisioning. When the
 hosted app was created and its provisioning did not start, the reply contains
-`provisioning-not-started`, the reason in `detail` and the `hostedAppId`: the hosted app exists, and
-its provisioning can be started again.
+`error` `provisioning-not-started`, a `reason`, a `detail` and the `hostedAppId`: the hosted app exists,
+and its provisioning can be started again.
 
 ## Template version
 
@@ -222,7 +221,7 @@ suggestion without `hostedAppId` is accepted only with `tier` `organization`; wi
 | Method and path | What it does |
 |-|-|
 | `GET /guidance/v1?hostedAppId=<id>` | Returns the merged build rules document for the hosted app, the same document an assistant connected to the app receives: the Fortytwo layer, your organisation's rules and skills, and the app's own additions. `skills` lists each skill with its name, when it applies and its text. |
-| `GET /guidance/v1/knowledge?hostedAppId=<id>&query=<text>` | Searches knowledge in all three layers, as `knowledge_search` does. `query` is required and at most 200 characters. Add `full=true` to return each match's whole text. |
+| `GET /guidance/v1/knowledge?hostedAppId=<id>&query=<text>` | Searches knowledge in all three layers. `query` is required and at most 200 characters. Add `full=true` to return each match's whole text. |
 | `POST /guidance/v1/knowledge/suggestions?hostedAppId=<id>` | Suggests a knowledge item. It is saved as a draft under the signed-in person's name, and is not part of the build rules document until it is published on the **Build rules** tab. |
 
 A suggestion body:

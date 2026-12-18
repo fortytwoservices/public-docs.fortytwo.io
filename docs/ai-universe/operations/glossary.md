@@ -17,10 +17,10 @@ icon: languages
 | **Assignment** | The permissions a platform admin has assigned to one app on one enterprise app: delegated scopes, application roles, or both. |
 | **AI gateway** | The single route every AI call takes, where safety rules apply and usage is recorded. |
 | **Safety rules** | The checks every question and reply passes through, also called guardrails. |
-| **Pause all AI** | The switch that stops every agent and tool in every app, without deleting anything. Also called the kill switch. |
+| **Pause all AI** | The switch that stops every agent and tool in every app, without deleting anything. |
 | **Token limits** | The tokens each app may use per minute and per period, enforced by the AI gateway. |
 | **Builder** | The control panel role that may create apps. |
-| **AI Universe Studio** | The in-browser app builder add-on, also called Studio: it builds an app from a description in a live preview, then sets it up and publishes it. The older builder is listed as *AI Universe Studio (previous)*. |
+| **AI Universe Studio** | The in-browser app builder add-on, also called Studio: it builds an app from a description in a live preview, then sets it up and publishes it. |
 | **Draft** | An app in Studio that is not published yet. Only the person who started it sees it. |
 | **Brief** | The list of requirements and rules for an app that Studio reads before every change. |
 | **Novi** | The platform assistant for administrators. It replies to questions about the deployment, reads only and changes nothing. |

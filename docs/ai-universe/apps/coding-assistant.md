@@ -72,7 +72,7 @@ The script writes these settings to `.claude/settings.local.json` in the reposit
 
 The setup script contains the tenant ID, the gateway URL and the app ID. The platform client ID is the `BACKEND_APP_CLIENT_ID` value in the app's `.env`. The deployment name is a Claude deployment the app may call, from its settings page.
 
-Claude Code then signs in with the Azure CLI every five minutes and sends each call for this app only. To work on another app, run that app's setup script in its own repository.
+Claude Code then signs in with the Azure CLI and sends each call for this app only. To work on another app, run that app's setup script in its own repository.
 
 :::details[Calls are rejected]
 - **401**: the Azure sign-in has expired or is for another tenant. Run `az login --tenant <tenant ID>`.
