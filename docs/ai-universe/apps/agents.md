@@ -1,48 +1,85 @@
 ---
-description: Every app has an agent, the AI your people talk to. Brief it in plain words, decide what it may do, and try it before anyone else does.
+description: Every app has an AI assistant, the AI your people talk to. Switch it on or off, teach it about your organisation, decide what it may do, and try it before anyone else does.
 icon: bot
 ---
 
 # Agents
 
-The agent is the AI your people talk to in an app. It answers questions using the app's own tools and data, through the platform's AI gateway and its safety rules.
+The AI assistant is the AI your people talk to in an app. It replies to questions using the app's own tools and data, through the platform's AI gateway and its safety rules. Behind it are one or more agents in Microsoft Foundry.
 
-Open an app from **Apps**, choose **Manage**, then the **Agents** tab: *The AI in this app*.
+Open the app from **My apps** and choose the **AI assistant** tab.
 
-![The Agents tab of an app](/screenshots/ai-universe/app-agent-tab.webp)
+![The AI assistant tab of an app](/screenshots/ai-universe/app-agent-tab.webp)
 
-## Decide what it may do
+## Switch it on or off
 
-*Reply to questions* is always on. That is what the agent is for. Everything else the app can do, such as reading a list or creating a record, is listed in three groups:
+**AI assistant on** switches the AI in this app. Turning it off opens a confirmation: *The app runs without AI until it is turned back on.* While the assistant is being set up, the tab says so.
 
-| Group | Means |
+## Teach it about you
+
+*What it should know about your organization. Write plain sentences.* Write them in **Instructions for the AI assistant** and save. Until the instructions describe your organisation, the assistant replies in general terms.
+
+## What it can do
+
+*Turn on the abilities the app uses.*
+
+| Ability | What it means |
 |-|-|
-| **On now** | The agent can do these today. |
-| **You can turn these on** | Ready to use. Switch one on and the agent can use it from the next question. |
-| **Needs one more detail first** | Needs something from you before it can be turned on, such as a key or a setting. |
+| **Reply to questions** | What the assistant is for. |
+| **Tools and data** | Web search, reading files, and the data of this app. **Open** shows each tool, see [Decide what it may do](#decide-what-it-may-do). |
+| **Use data from another app** | **Request a connection** requests access to another app's API. A connection requires approval by an administrator, see [App connections](../control-panel/settings.md#app-connections). |
 
-Turning something off takes effect immediately and deletes nothing. You can turn it back on whenever you like.
-
-## Brief it
-
-Under **How it behaves**, describe its job the way you would brief a new colleague on their first day:
-
-> You help the sales team research companies before a meeting. Be brief, and say when you are unsure.
-
-You can also set **How hard it works**: *Quick*, *Balanced* or *Thorough*. Thinking longer gives better answers to hard questions, takes longer and costs more. See [Cost](../governance/cost.md).
-
-Changes apply from the next question. Replies already given stay as they were.
+**Security** states that the assistant follows your organisation's AI safety rules. **See the rules** opens [AI and security](../control-panel/ai.md#safety-rules).
 
 ## Try it
 
-The **Try it** panel lets you ask the agent something the way your team would, before you invite anyone. Questions about the app's own data work best.
+**Try it** lets you ask the assistant something the way your colleagues would, before you invite anyone. Questions about the app's own data work best.
 
-The **Ask** button at the top of every app page opens the same conversation.
+The **Ask** button at the top of every app page opens the same conversation. The reply is shown as the agent writes it, word by word, and gets its AI mark when it is complete.
 
-## More than one agent
+- If the safety rules stop a reply partway, the text shown so far is removed and the app states that the request did not complete.
+- If AI is paused for the whole platform while the agent is writing, the text shown so far stays, with a line stating that the reply is incomplete.
+- Apps created before streaming was added show the whole reply at once, when it is complete. Their own code selects when to switch.
+
+### How long a question may run
+
+A question asked in an app may run for up to 220 seconds. In **Try it** the limit is 120 seconds. When a question reaches the limit, the app states that it did not respond in time. Asking again starts a new run; it does not continue the old one.
+
+## Model and agents
+
+**Model and agents** opens two more rows:
+
+- **Model**: the app's default model, or **Platform default**. **Change** sets it, and the other models the app may use. See [Models](../control-panel/models.md#let-an-app-use-a-new-model).
+- **Agents**: every agent in the app. The one every app ships with is marked **Default**. **Open** opens an agent. Its menu has **Open in Microsoft Foundry**.
+
+### Decide what it may do
+
+An opened agent lists *Reply to questions*, which is always on, and every other tool the app can give it, such as reading a list or creating a record, in three groups:
+
+| Group | Means |
+|-|-|
+| **On now** | The agent can use these today. |
+| **You can turn these on** | Ready to use. Switch one on and the agent can use it from the next question. |
+| **Needs one more detail first** | Needs something from you before it can be turned on, such as a key or a setting. |
+
+Turning something off takes effect immediately and deletes nothing. You can turn it back on at any time.
+
+### Brief it
+
+**How it behaves** contains two settings:
+
+- **How it talks**: *Its job, in your own words*. Brief it the way you would brief a new colleague:
+
+  > You help the sales team research companies before a meeting. Be brief, and say when you are unsure.
+
+- **How hard it works**: **Quick**, **Balanced** or **Thorough**. Thinking longer gives better replies to hard questions, takes longer and costs more. See [Cost](../governance/cost.md).
+
+Both apply from the next question. Replies already given stay as they were.
+
+### More than one agent
 
 An app can have several agents with different jobs. Choose **Add an agent**, give it a name (letters, numbers and dashes), choose a model from the ones your platform offers, and describe its job.
 
 :::info[Where models come from]
-Agents can only use the models an administrator has made available on the control panel's [AI](../control-panel/ai.md) page.
+Agents can only use the models an administrator has deployed under [AI and security](../control-panel/ai.md#which-models).
 :::

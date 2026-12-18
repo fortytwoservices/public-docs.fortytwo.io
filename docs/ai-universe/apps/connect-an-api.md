@@ -29,7 +29,7 @@ The app sends a key or password that the other system issued. The key is stored 
 ::::steps
 ### Store the key
 
-1. Open the app, choose the **Settings** tab, then **Keys & passwords**.
+1. Open the app, choose the **Settings** tab, open **Advanced**, and choose **Change** next to **Secrets**.
 2. Enter a name, for example `crm-api-key`. A name has 1 to 63 characters: lowercase letters, digits and `-`, starting and ending with a letter or digit.
 3. Enter the value, or choose a file for a certificate or private key, and save.
 
@@ -41,7 +41,7 @@ The value is written to the app's Key Vault and is never shown again. Save the s
 import { getSecret } from '@fortytwoservices/ai-universe-galaxy-runtime';
 
 const key = await getSecret('crm-api-key');
-if (key === null) throw new Error('crm-api-key is not set in Keys & passwords');
+if (key === null) throw new Error('crm-api-key is not set in Secrets');
 
 const res = await fetch('https://api.example.com/v1/customers', {
   headers: { authorization: `Bearer ${key}` },
@@ -83,7 +83,7 @@ If the API takes a key and cannot check Entra tokens, place a gateway in front o
 
 ### Assign the permissions to the app
 
-1. Open the app's **Settings** tab, then **API assignments**, and choose **Add an assignment**.
+1. Open the app's **Settings** tab, open **Advanced**, choose **Change** next to **API assignments**, and choose **Add an assignment**.
 2. Search for the API's enterprise app by name, choose **Show permissions**, select the roles or scopes the app needs and choose **Assign**.
 3. A tenant admin chooses **Grant consent in Entra** and grants admin consent. See Microsoft's [Grant tenant-wide admin consent to an application](https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent).
 
@@ -127,7 +127,7 @@ One app exposes an API, and another app on the same platform calls it. For examp
 ::::steps
 ### The called app exposes a role or scope
 
-In the called app, open **Settings** and then **API**, and add a role or scope, for example the app role `Organisations.Read`. See [An app's API](app-api.md).
+In the called app, open **Settings**, then **Advanced** > **API permissions**, and add a role or scope, for example the app role `Organisations.Read`. See [An app's API](app-api.md).
 
 ### The called app serves the route
 
@@ -153,7 +153,7 @@ Add `masterDataApi` to `MODULE_APIS` in `server/modules/registry.ts`.
 
 ### Assign the role to the calling app
 
-In the calling app, open **Settings** and then **API assignments**, and assign the role. The called app is listed with a **Galaxy** badge. When the role shows **Not granted**, a tenant admin grants consent with **Grant consent in Entra**.
+In the calling app, open **Settings**, then **Advanced** > **API assignments**, and assign the role. The connection is then drawn under **Administration** > [App connections](../control-panel/settings.md#app-connections). The called app is listed with a **Galaxy** badge. When the role shows **Not granted**, a tenant admin grants consent with **Grant consent in Entra**.
 
 ### Call through the platform gateway
 

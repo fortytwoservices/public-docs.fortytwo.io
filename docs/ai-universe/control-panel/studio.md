@@ -1,0 +1,129 @@
+---
+description: Install, upgrade, repair and remove AI Universe Studio in your deployment, follow each step, and see what Studio creates in Azure and Entra.
+icon: wand-sparkles
+sidebarTitle: Studio
+---
+
+# Studio
+
+AI Universe Studio changes an app in the browser from a description in plain words. It is an optional part of the platform: a platform admin installs it from the control panel, without waiting for a release or running a deployment.
+
+## Where to find it
+
+**Administration** > **Studio** in the control panel, in the **Updates and add-ons** group. Administrators only.
+
+The card **AI Universe Studio** shows the state of Studio, the version that runs, its **Address** and **Resource group**, and the steps of the last install, upgrade or repair. The state is one of **Not installed**, **Installing**, **Installed**, **Upgrading**, **Removing** or **Failed**. After a failed operation, the card shows *The last operation failed.* with the error. While an operation runs, the page reads the state again every 5 seconds and offers no action until it ends.
+
+:::note
+The **AI Universe Studio** card under **Administration** > **Add-ons** is the previous Studio, set up per app. This page is about the new AI Universe Studio, which serves the whole platform.
+:::
+
+## Install Studio
+
+Choose a version in **Version**, and choose **Install**. The install starts at once and runs in the background; the page shows each step as it runs:
+
+| Step | What it does |
+|-|-|
+| Check that no hosted app uses a host label Studio serves | Studio is served at `studio.<your app domain>`. The install stops here when an app already uses the address `studio` or one that starts with `studio-preview`. |
+| Import the Studio images into your registry | Copies the Studio images and template of that version into your deployment's container registry. A version already there is not copied again. |
+| Create the Studio resource group | Creates `rg-<portal>-studio`, with your deployment's Azure tags and the tag `fortytwo-studio`. |
+| Create Studio's managed identity and give it image pull access | Creates `id-<portal>-studio`, allowed to pull the Studio images from your registry and nothing else. |
+| Register Studio's app and pre-authorize it on the platform API | Creates the app registration `studio-<portal>` in your Entra tenant, lets Studio's managed identity sign in as it without a stored secret, and pre-authorizes it on the platform API. |
+| Give Studio's managed identity the galaxy.call role on the platform API | Lets Studio call models through the platform's AI gateway, always for one signed-in person. See [Security and data](../governance/security-and-data.md). |
+| Deploy Studio | Deploys Studio into its resource group. |
+| Add Studio's address to its app registration | Adds Studio's address as a sign-in redirect address. |
+| Route the Application Gateway to Studio | Writes Studio's address to the platform's deploy job and starts it. |
+
+Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there.
+
+### The version list
+
+**Version** lists the released versions of Studio, newest first, with *(installed)* after the version that runs. A version is listed when every Studio image of that version is in Fortytwo's registry. **Another tag (a dev build)** opens a **Tag** field, for a version Fortytwo gives you that is not in the list.
+
+The list can show one of these notices instead:
+
+| Notice | What to do |
+|-|-|
+| *This deployment is not entitled to Studio.* | Fortytwo's registry rejected this deployment's read of the Studio images, so no version can be installed. Contact Fortytwo. |
+| *The Studio versions could not be listed.* | The registry did not return the list. This does not mean that no version exists: type the tag to install or upgrade. |
+| *The registry contains no released version of Studio.* | Only a dev build can be installed, by its tag. |
+
+## When a step fails
+
+What the earlier steps created remains. Fix the cause the step shows, then choose **Install** again: every step runs again and reuses what is already there.
+
+When the platform restarts during an install, the page shows the step and the install as stopped. Install again to finish it.
+
+Only one install, upgrade or removal of Studio runs at a time. While one runs, a second is rejected with: `another install, upgrade or removal of Studio is running. Nothing was changed.`
+
+## Upgrade Studio
+
+When a newer released version exists, the page shows *Version <version> is available*, and that version is selected in **Version**. Otherwise it shows *No newer version is available.* A dev build is not compared with the released versions.
+
+Choose the version you want, and choose **Upgrade**. The upgrade imports the images of that version, checks that Studio's managed identity can still sign in as its app registration, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the deploy job. It creates no new identity, app registration or access.
+
+When a step fails, Studio keeps the version it ran before. Upgrade again, to the same or another version.
+
+An upgrade starts only when Studio is installed or the last upgrade failed. After an install, repair or removal that did not finish, it is rejected with: `The last install, repair or removal of Studio did not finish, so the managed identity and app registration the record lists may be earlier ones. Repair it instead. Nothing was changed.` Repair Studio, then upgrade.
+
+## Repair Studio
+
+Choose **Repair** when something Studio uses was changed or deleted outside the control panel, for example its federated credential or its access to your registry. The repair runs every install step again at the installed version, and writes back only what differs.
+
+## Remove Studio
+
+Choose **Remove**. **Remove Studio?** lists what is removed and deleted; confirm it. The removal runs these steps in order and stops at the first that fails:
+
+| Step | What it does |
+|-|-|
+| Remove the Application Gateway route to Studio | Writes an empty Studio address to the platform's deploy job and starts it. |
+| Remove Studio's pre-authorization and delete its app registration | Removes Studio's pre-authorization on the platform API, deletes the app registration `studio-<portal>`, and deletes it permanently from Entra's deleted items. |
+| Remove Studio's image pull access on your registry | Deletes the access the install gave Studio's managed identity on your registry. |
+| Delete Studio's sandbox pull token on your registry | Deletes the registry token Studio's previews pull images with. |
+| Remove Studio's galaxy.call role on the platform API | Removes the role the install gave Studio's managed identity. |
+| Delete the Studio resource group | Deletes `rg-<portal>-studio`, with Studio's managed identity and everything deployed in it. |
+
+The page lists Studio until every step succeeded. When a step fails, Studio stays listed with the reason; remove it again to finish. The Studio images remain in your registry, so a later install reuses them.
+
+## Open Studio
+
+Once Studio is installed, **Open Studio** next to its address opens it in a new tab.
+
+## Sign-in for developer machines
+
+A coding agent on a developer's machine signs in to your deployment with three values, which the page lists under **Sign-in for developer machines**, each with a copy button. See [Build from Claude Code or Codex](../apps/build.md#from-claude-code-or-codex-without-the-portal).
+
+| Value | What it is |
+|-|-|
+| **Tenant id** | Your Entra tenant. |
+| **Client id** | The app registration your deployment has for developer machines. |
+| **Scope** | The scope the coding agent requests for the platform API. |
+
+When the deployment has no app registration for developer machines yet, the page says so; a platform upgrade creates it. See [Sign in from a developer machine](../apps/coding-agents.md#sign-in-from-a-developer-machine).
+
+## Preview capacity
+
+Each person who builds an app in Studio has one preview, which runs in a session of Studio's preview pool. The **Preview capacity** section of the Studio page sets two numbers:
+
+| Setting | Range | What it sets |
+|-|-|-|
+| **People building at the same time** | 5 to 40 | The most previews that run at once. When every place is in use, Studio asks the next person to try again in a few minutes. |
+| **Ready previews** | 1 to 10, and at most the first number | Previews started ahead of use, so a person's preview opens without waiting for a new session. Each one runs all the time, also when nobody builds. |
+
+The section reads both numbers from the running pool, not from Studio's template. Choose **Save** to write them: the page shows *Saved. Azure applies the new values within about two minutes.* There is no reinstall, and open previews keep running. A preview nobody uses for the idle time the section shows is stopped, and its place is free again. Each preview runs 2 vCPU and 4 GiB of memory, and the Container Apps environment Studio runs in has a default quota of 100 vCPU, so 40 previews use 80 vCPU.
+
+A save is rejected while Studio is not installed, or while an install, upgrade or removal of it runs. A save sent while Azure still applies an earlier one is rejected with `SessionPoolOperationInProgress`; save again once it finishes. Every save is written to the [activity log](settings.md#activity-log), with the numbers before and after. When the section shows that Studio has no preview pool, repair Studio to create it.
+
+An upgrade or repair deploys Studio's template again, which sets both numbers back to the template's values. Set them again after an upgrade or repair.
+
+## The Studio link on Overview
+
+Once Studio has an address, **Administration** > **Overview** shows the card **AI Universe Studio** with **Open Studio**. During an upgrade it opens the version that still runs.
+
+## App addresses Studio uses
+
+Once your deployment runs a version with Studio, a new app cannot use the address `studio`, or an address that starts with `studio-preview`. Creating such an app shows: `"studio" is reserved for the web address of AI Universe Studio and cannot be used as a galaxy address.`
+
+## Permissions
+
+Installing, upgrading, repairing and removing Studio need no Azure role or Entra permission beyond what the platform's identity already has to create and delete apps.

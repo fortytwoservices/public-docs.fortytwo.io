@@ -9,7 +9,7 @@ Your brand is set once, for the whole platform, and every new app starts from it
 
 ## Set once for every app
 
-An administrator sets the brand under **Settings** > **Branding**, which opens the **Your brand** section of the Designsystem: name, logo, browser icon, colours for light and dark, and the layout every app is built with. Each change shows straight away on the components below it.
+An administrator sets the brand under **Administration** > **Branding**: name, logo, browser icon, colours for light and dark, and the layout every app is built with. The colours set every colour of the portal's design system, in light and in dark mode, and the **Live preview** shows each change straight away. The whole brand can be downloaded and uploaded as a styling package, see [Branding](../control-panel/settings.md#branding).
 
 If a colour would make text, focus rings or markers hard to read, the page lists which pairs fail, refuses to save, and offers the nearest shade that passes WCAG 2.2 AA.
 
@@ -47,6 +47,19 @@ Write colours as three HSL values, `214 84% 45%`, not as `hsl(...)`. The text co
 For a logo, put the file in `client/public/branding/` and point `logoPath` at it, for example `/branding/logo.svg`. Make sure the file is there: a missing logo shows as a broken image, not as the built-in mark.
 
 Keep to changing the values. The shape of `branding.config.ts` belongs to the platform.
+
+## The look
+
+The control panel and every app are built on [Designsystemet](https://www.designsystemet.no), the open design system from the Norwegian Digitalisation Agency, with the Fortytwo theme. The control panel is organised around your apps: **Home**, **My apps**, **Templates** and one page per app.
+
+An app picks up the new look when its team updates the shared component package to version 3. After that update:
+
+- buttons, fields, cards and the other components use the Designsystemet styles, so custom CSS written for the old classes no longer applies;
+- icons come from the Lucide set;
+- body text is 15 px and page titles are 40 px;
+- cards have rounder corners, the header user menu shows only the avatar, the page background is grey, and the filter tiles on a list fill the whole tile.
+
+Your brand colours, dark mode and logo carry over unchanged.
 
 ## Language
 
