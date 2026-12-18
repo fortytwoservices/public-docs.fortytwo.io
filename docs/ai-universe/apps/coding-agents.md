@@ -28,8 +28,9 @@ When the platform cannot read its list of coding agent clients, the call returns
 Coding agents on developer machines, such as Claude Code, Codex and Cursor, all sign in through the
 one app registration for developer machines. One setting turns them on or off together: external
 coding agents. It is off on a new installation and on a deployment that upgrades to this release, so
-an administrator turns it on before developers can use a coding agent on their own machine. Studio
-is not affected by it.
+an administrator turns it on under **Administration** > **Coding agents** before developers can use a
+coding agent on their own machine (see [External coding agents](../control-panel/studio.md#external-coding-agents)).
+Studio is not affected by it.
 
 While external coding agents are off:
 
@@ -63,7 +64,7 @@ with the exact command to run; the next upgrade creates what is still missing. U
 platform deletes the app registration and its service principal.
 
 An administrator finds the three values a coding agent signs in with under **Administration** >
-**Studio**, **Sign-in for developer machines** (see [Studio](../control-panel/studio.md#sign-in-for-developer-machines)).
+**Coding agents**, **External coding agents**, while the switch is on (see [Coding agents](../control-panel/studio.md#external-coding-agents)).
 A coding agent reads them from `GET /hosted-apps/v1/sign-in`, which requires no token:
 
 ```json

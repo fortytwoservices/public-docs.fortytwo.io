@@ -101,7 +101,7 @@ Administrators open **Administration** from the account menu. Its side menu has 
 | **Workspace** | **Overview**, **People and roles**, **AI and security**, **Build rules**, **Agents** |
 | **Reports** | **Cost**, **AI Act and compliance**, **Vulnerabilities** |
 | **Configuration** | **Environment and code**, **Network and access**, **App connections**, **Branding** |
-| **Updates and add-ons** | **Version and health**, **Upgrade**, **Add-ons**, **Studio** |
+| **Updates and add-ons** | **Version and health**, **Upgrade**, **Add-ons**, **Coding agents** |
 | **Operations** | **Setup**, **Activity log**, **Support** |
 
 **Find a setting** at the top of the side menu opens the same search as the top bar. **Reports** in the account menu opens **Cost** directly. See [Administration](settings.md), [Security and data](../governance/security-and-data.md) and [Cost](../governance/cost.md).

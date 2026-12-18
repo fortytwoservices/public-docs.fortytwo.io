@@ -1,16 +1,17 @@
 ---
-description: Install, upgrade, repair and remove AI Universe Studio in your deployment, follow each step, and see what Studio creates in Azure and Entra.
+description: Install, upgrade, repair and remove AI Universe Studio, and turn coding agents on developer machines, such as Claude Code and Codex, on or off.
 icon: wand-sparkles
-sidebarTitle: Studio
+sidebarTitle: Coding agents
 ---
 
-# Studio
+# Coding agents
 
-AI Universe Studio changes an app in the browser from a description in plain words. It is an optional part of the platform: a platform admin installs it from the control panel, without waiting for a release or running a deployment.
+**Administration** > **Coding agents** in the control panel, in the **Updates and add-ons** group, is for administrators. It has two sections:
 
-## Where to find it
+- **Studio**: *Studio builds apps with a coding agent in the browser, signed in through its own app registration.* AI Universe Studio is an optional part of the platform that you install from this page, without waiting for a release or running a deployment.
+- **External coding agents**: *Lets developers use Claude Code, Codex, Cursor and other coding agents on their own machines with the apps they have a role on. Studio is not affected.* See [External coding agents](#external-coding-agents).
 
-**Administration** > **Studio** in the control panel, in the **Updates and add-ons** group. Administrators only.
+## Where to find Studio
 
 The card **AI Universe Studio** shows the state of Studio, the version that runs, its **Address** and **Resource group**, and the steps of the last install, upgrade or repair. The state is one of **Not installed**, **Installing**, **Installed**, **Upgrading**, **Removing** or **Failed**. After a failed operation, the card shows *The last operation failed.* with the error. While an operation runs, the page reads the state again every 5 seconds and offers no action until it ends.
 
@@ -89,18 +90,6 @@ The page lists Studio until every step succeeded. When a step fails, Studio stay
 
 Once Studio is installed, **Open Studio** next to its address opens it in a new tab.
 
-## Sign-in for developer machines
-
-A coding agent on a developer's machine signs in to your deployment with three values, which the page lists under **Sign-in for developer machines**, each with a copy button. See [Build from Claude Code or Codex](../apps/build.md#from-claude-code-or-codex-without-the-portal).
-
-| Value | What it is |
-|-|-|
-| **Tenant id** | Your Entra tenant. |
-| **Client id** | The app registration your deployment has for developer machines. |
-| **Scope** | The scope the coding agent requests for the platform API. |
-
-When the deployment has no app registration for developer machines yet, the page says so; a platform upgrade creates it. See [Sign in from a developer machine](../apps/coding-agents.md#sign-in-from-a-developer-machine).
-
 ## Preview capacity
 
 Each person who builds an app in Studio has one preview, which runs in a session of Studio's preview pool. The **Preview capacity** section of the Studio page sets two numbers:
@@ -119,6 +108,29 @@ An upgrade or repair deploys Studio's template again, which sets both numbers ba
 ## The Studio link on Overview
 
 Once Studio has an address, **Administration** > **Overview** shows the card **AI Universe Studio** with **Open Studio**. During an upgrade it opens the version that still runs.
+
+## External coding agents
+
+Every coding agent on a developer's machine, such as Claude Code, Claude Desktop, Codex or Cursor, signs in through the one app registration your deployment has for developer machines. One switch turns them all on or off: **External coding agents are on**. Studio is not affected by it.
+
+The switch is off on a new installation and after the upgrade to this release. Where developers use a coding agent on their own machine, turn it on.
+
+| State | What the section shows |
+|-|-|
+| Off | *Off: the platform rejects calls from coding agents on developer machines and returns no sign-in values to them.* A coding agent that asks for the sign-in values receives *External coding agents are turned off on this deployment. An admin turns them on in the admin portal, under Coding agents.* |
+| On | *A coding agent on a developer's machine signs in with these values.*, with **Tenant id**, **Client id** and **Scope**, each with a copy button. See [Build from Claude Code or Codex](../apps/build.md#from-claude-code-or-codex-without-the-portal). |
+
+A change applies from the next request and is written to the [activity log](settings.md#activity-log). Turning the switch off does not delete the app registration. With the switch on, a person still reaches only the apps they have a role on.
+
+While the switch is on, the section shows one of these texts in place of the values when the sign-in cannot be shown:
+
+| Text | What to do |
+|-|-|
+| *No sign-in for external coding agents is registered. The next upgrade from the portal registers it, or lists the admin action it requires.* | Upgrade the platform, or run the admin action the **Upgrade** page lists. See [Sign in from a developer machine](../apps/coding-agents.md#sign-in-from-a-developer-machine). |
+| *This deployment has no sign-in for external coding agents: the kernel has no tenant id, platform API client id or Entra configuration for it.* | Contact Fortytwo. |
+| *The sign-in for external coding agents could not be read from Entra; retry.* | Reload the page. |
+
+On a platform version without the setting, the section shows *This kernel version does not serve the external coding agents setting, so this page cannot read or change it. Upgrade the platform to manage it here.* There, coding agents on developer machines keep working until the upgrade.
 
 ## App addresses Studio uses
 

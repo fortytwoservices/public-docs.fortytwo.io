@@ -26,7 +26,7 @@ The side menu has six groups. **Find a setting** at the top of it opens the sear
 | **Updates and add-ons** | **Version and health** | The running version, health checks and release notes. See [Version and health](#version-and-health). |
 | | **Upgrade** | Installs a newer platform version. See [Upgrades](../operations/upgrades.md). |
 | | **Add-ons** | Optional parts of the platform. See [Add-ons](#add-ons). |
-| | **Studio** | Installs, upgrades, repairs and removes AI Universe Studio. See [Studio](studio.md). |
+| | **Coding agents** | Installs, upgrades, repairs and removes AI Universe Studio, and turns coding agents on developer machines on or off. See [Coding agents](studio.md). |
 | **Operations** | **Setup** | The setup steps. See [Setup](#setup). |
 | | **Activity log** | Every configuration change, when it was made and by whom. See [Activity log](#activity-log). |
 | | **Support** | Health checks, approved repairs and logs for Fortytwo. See [Support](../operations/support.md). |
@@ -235,7 +235,7 @@ Narrow the list with **Outcome** (**Everything**, **Allowed** or **Stopped**), *
 
 An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed.
 
-The card **AI Universe Studio** on this page is the previous Studio, which is set up per app from the app's **Build** tab. The new AI Universe Studio, which serves the whole platform, has its own page: see [Studio](studio.md).
+The card **AI Universe Studio** on this page is the previous Studio, which is set up per app from the app's **Build** tab. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
 
 ## Setup
 
