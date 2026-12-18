@@ -15,7 +15,7 @@ A personal GitHub account cannot hold an app's code. Connect the platform to a G
 
 ## Connect it
 
-The [setup wizard](first-sign-in.md#the-setup-wizard) lists four steps under **Connect**. Open it from **Administration** > **Setup**, or from **Connect GitHub** on Home. Each step has a button that opens the page where it is done in a new browser tab. When a step is done, return to the wizard and choose **Check again**.
+The [setup wizard](first-sign-in.md#the-setup-wizard) lists three steps under **Connect**. Open it from **Administration** > **Setup**, or from **Connect GitHub** on Home. Each step has a button that opens the page where it is done in a new browser tab. When a step is done, return to the wizard and choose **Check again**.
 
 ![The Connect step of the setup wizard](/screenshots/ai-universe/setup-wizard-connect.webp)
 
@@ -34,12 +34,13 @@ On the **GitHub App** card, install the App on your organisation, then choose **
 
 Paste the App's **Client ID** and **Client secret** on the same card and choose **Save**. **Where do I find these?** shows where they are on GitHub. The secret is stored in the platform's Key Vault and never shown again. Without it, a role on an app gives nobody access to the app's repository.
 
-### Link your own account
+::::
 
-This step is optional. **Link** opens **My profile**. Under **GitHub account**, choose **Connect GitHub** and sign in to GitHub. This gives you access to the repositories of the apps you build.
+## Your own GitHub account
+
+Studio, and coding agents with the [AI Universe skill](../apps/build.md#install-the-ai-universe-skill), reach an app's repository through the platform's GitHub App, so they need no personal GitHub account. Only the setup script of a Web app or Empty app clones with your own GitHub account. To link it, open **My profile**, and under **GitHub account** choose **Connect GitHub** and sign in to GitHub.
 
 ![Link your own GitHub account](/screenshots/ai-universe/profile-github.webp)
-::::
 
 ## Check or change the connection
 

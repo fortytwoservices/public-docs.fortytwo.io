@@ -13,7 +13,7 @@ While GitHub is not connected, the setup wizard opens when an administrator firs
 
 | Group | Steps |
 |-|-|
-| **Connect** (required) | **Create the GitHub App**, **Install it**, **Turn on GitHub sign-in** and **Link your own account (optional)**. See [Connect GitHub](connect-github.md). |
+| **Connect** (required) | **Create the GitHub App**, **Install it** and **Turn on GitHub sign-in**. See [Connect GitHub](connect-github.md). |
 | **Make it yours** (optional) | **AI and where data is processed**, **Safety rules**, **Branding** and **People**. |
 | **Start building** | **Make the first app**. |
 

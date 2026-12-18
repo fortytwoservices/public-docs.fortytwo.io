@@ -44,25 +44,21 @@ What the card shows depends on the app's template.
 
 ### A .NET web portal app
 
-The card has three steps:
+The card has three numbered steps:
 
-::::steps
-### Add the AI Universe skill to your coding agent, once
+| Step | What it shows |
+|-|-|
+| **Add the AI Universe skill** | *Once, in each coding agent you use.* **Copy skill** and **Download SKILL.md**. **Install commands** shows how to install the skill in each coding agent, see [Install the AI Universe skill](#install-the-ai-universe-skill). |
+| **Clone this app** | *Paste this prompt into your coding agent.* The prompt is *Use the ai-universe skill to clone the app <app id> and open it.* |
+| **Open the cloned folder** | *Start your coding tool there. The .NET SDK version is in global.json.* **Copy starter prompt** copies a brief on this app for your coding assistant. |
 
-The card shows the [AI Universe skill](#install-the-ai-universe-skill) with **Copy skill**, **Download SKILL.md** and how to install it in each coding agent.
-
-### Clone this app with the skill
-
-Copy the prompt for your coding agent, *Use the ai-universe skill to clone the app <app id> and open it.*, and send it in your coding agent.
-
-### Open the cloned folder
-
-Start a new session of your coding tool in the cloned folder. The app's `AGENTS.md` and its `aiu-mcp` server supply the rules, see [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app). The .NET SDK version is in `global.json`. **Copy starter prompt** copies a brief on this app for your coding assistant.
-::::
+In the cloned folder, the app's `AGENTS.md` and its `aiu-mcp` server supply the rules, see [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app).
 
 While external coding agents are off, the card shows only *External coding agents are turned off on this deployment. An admin turns them on in the admin portal, under Coding agents.* When the app has no repository yet, the card says so.
 
 ### A Web app or Empty app
+
+The setup script clones with your own GitHub account. While none is linked, the card says *This route clones with your own GitHub account.* with **Connect it under My profile**, see [Your own GitHub account](../get-started/connect-github.md#your-own-github-account).
 
 ::::steps
 ### Run the setup script
