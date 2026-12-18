@@ -122,7 +122,15 @@ The switch is off on a new installation and after the upgrade to this release. W
 
 The switch disables or enables the app registration for developer machines in Microsoft Entra. While it is off, Entra issues no token to coding agents on developer machines; a token issued before works until it expires, within about one hour. Studio and the control panel are not affected. Every change is written to the [activity log](settings.md#activity-log). Turning the switch off does not delete the app registration. With the switch on, a person still reaches only the apps they have a role on.
 
-When Entra does not match the setting, for example because Entra rejected the change, the section shows a warning such as *The setting was saved, but Entra was not updated. Select Apply again, or run the upgrade.* Choose **Apply again**, or run the upgrade, to write the setting to Entra again. A save while another save runs returns *Another save of the coding agent settings is running. Try again.*
+When Entra does not match the setting, the section shows a warning with **Apply again**. Choose it, or run the upgrade, to write the setting to Entra again.
+
+| Warning | When |
+|-|-|
+| *External coding agents are off, but the service principal of the shared coding agent app registration is enabled in Entra, so Entra still issues tokens to coding agents on developer machines. Select Apply again, or run the upgrade, to disable it.* | The switch is off and the app registration is enabled in Entra. |
+| *External coding agents are on, but the service principal of the shared coding agent app registration is disabled in Entra, so Entra issues no token to coding agents on developer machines. Select Apply again, or run the upgrade, to enable it.* | The switch is on and the app registration is disabled in Entra. |
+| *The setting was saved, but Entra was not updated. Select Apply again, or run the upgrade.* | A save reached the platform but not Entra. |
+| *The setting was saved, but Entra returned no confirmation, so whether Entra issues tokens to coding agents on developer machines is unknown. Select Apply again, or run the upgrade.* | Entra did not confirm the change. |
+| *Whether Entra issues tokens to coding agents on developer machines could not be read: the service principal of the shared coding agent app registration could not be read; retry.* | Entra could not be read. Reload the page. | A save while another save runs returns *Another save of the coding agent settings is running. Try again.*
 
 While the switch is on, the section shows one of these texts in place of the values when the sign-in cannot be shown:
 
