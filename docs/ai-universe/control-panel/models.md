@@ -11,6 +11,29 @@ Models are managed under **Administration** > **AI and security**, in the sectio
 
 ![Which models, with the deployed models and the organisation declaration](/screenshots/ai-universe/ai-models.webp)
 
+## Capacity of the first model
+
+A new install deploys the first model with 5000K tokens per minute. When your quota for that model in your region, or Azure's maximum for the model, allows less, the install uses the most it allows. The install's preflight check lists the capacity and the reason, for example `5000K tokens per minute, the platform default`. If the quota could not be read, the install uses 5000K and shows a warning first; Azure rejects the deployment if less quota is left. Azure bills this model per token, so a higher capacity costs nothing by itself.
+
+An install that runs again after a model was already deployed keeps that model's capacity when it is higher than 5000K.
+
+An upgrade does not change the capacity of a model that is already deployed.
+
+### Capacity for Studio
+
+Studio sends the whole conversation with each step of a change, and one change can use more than 1M tokens a minute. Give the model Studio uses at least 2000K tokens per minute. Below that, Azure is likely to throttle Studio, and changes fail.
+
+When the model is below 2000K, the install shows a warning, and the **Coding agents** page and the app's **Model** settings show **Too small for Studio**. To raise the capacity, raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry** if needed, then run:
+
+```bash
+az cognitiveservices account deployment create \
+  --resource-group <resource group> --name <Foundry account> \
+  --deployment-name <model> --model-name <model> --model-version <version> \
+  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 2000
+```
+
+The **Models** panel lists each deployed model with its version and capacity.
+
 ## Add a model
 
 **Choose models available from Foundry** lists the models deployed on your Foundry account. **Deploy a model**, under the list, adds one.
