@@ -2,7 +2,7 @@
 
 ## Validation webhook for source person and source relationship
 
-We plan on providing a feature that allows you as the customer to build a webhook that validates input from users creating source person and relationships under the [relationship type](../organization/relationshiptype.md.md) feature. This means that you can do things like looking up the national identity number in your country's person registry and deny creation of persons with invalid NINs, or similar.
+We plan on providing a feature that allows you as the customer to build a webhook that validates input from users creating source person and relationships under the [relationship type](../organization/relationshiptype.md) feature. This means that you can do things like looking up the national identity number in your country's person registry and deny creation of persons with invalid NINs, or similar.
 
 ## Time-limited access for joinable collections
 

@@ -26,9 +26,9 @@
 - New [sync rule expressions](../iam-core/sync/syncrule-expressions.md#daysbetween) available: ```daysbetween```
 - Some updates to user roles and app permission naming:
     - The user role "Collections - Administrator" previously had the value ```collection_criteria_definition-administrator``` in the bearer token. This is now the value ```collections-administrator```.
-    - The app role ```collections-criteria.criteria.read.all``` is now ```collections.collection.read.all```, with the same app role id as before
-    - The app role ```collections-criteria.criteria.readwrite.all``` is now ```collections.collection.readwrite.all```, with the same app role id as before
-    - The already deprecated user role ```iam-core-user``` has been disabled
+- The app role ```collections-criteria.criteria.read.all``` is now ```collections.collection.read.all```, with the same app role id as before
+- The app role ```collections-criteria.criteria.readwrite.all``` is now ```collections.collection.readwrite.all```, with the same app role id as before
+- The already deprecated user role ```iam-core-user``` has been disabled
 - The [email](../events/actions/email.md) workflow step can now send through an email connection to your own SendGrid account or any SMTP server, as an alternative to Microsoft 365.
 - Improved user experience when signing into the portal without any roles assigned.
 - The portal now previews generated addresses and account names from [collections](../change-email/plandesign/patterns.md) only. Entra ID groups are no longer supported in the preview.
