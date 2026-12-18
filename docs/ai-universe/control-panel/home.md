@@ -68,7 +68,7 @@ Your own drafts have a **...** menu with **Delete draft**.
 
 ![The menu of a draft, with Delete draft](/screenshots/ai-universe/portal-my-apps-draft-menu.webp)
 
-**Delete draft** asks *Delete the draft <name>?*: *The draft and its Studio session are deleted. The app was never deployed, so nothing else is changed.* Choose **Delete draft** to delete it, or **Cancel** to keep it. A draft that has already been set up as an app cannot be deleted from here.
+**Delete draft** asks *Delete the draft &lt;name&gt;?*: *The draft and its Studio session are deleted. The app was never deployed, so nothing else is changed.* Choose **Delete draft** to delete it, or **Cancel** to keep it. A draft that has already been set up as an app cannot be deleted from here.
 
 ## Templates
 

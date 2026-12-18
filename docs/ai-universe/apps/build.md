@@ -49,7 +49,7 @@ The card has three numbered steps:
 | Step | What it shows |
 |-|-|
 | **Add the AI Universe skill** | *Once, in each coding agent you use.* **Copy skill** and **Download SKILL.md**. **Install commands** shows how to install the skill in each coding agent, see [Install the AI Universe skill](#install-the-ai-universe-skill). |
-| **Clone this app** | *Paste this prompt into your coding agent.* The prompt is *Use the ai-universe skill to clone the app <app id> and open it.* |
+| **Clone this app** | *Paste this prompt into your coding agent.* The prompt is *Use the ai-universe skill to clone the app &lt;app id&gt; and open it.* |
 | **Open the cloned folder** | *Start your coding tool there. The .NET SDK version is in global.json.* **Copy starter prompt** copies a brief on this app for your coding assistant. |
 
 In the cloned folder, the app's `AGENTS.md` and its `aiu-mcp` server supply the rules, see [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app).

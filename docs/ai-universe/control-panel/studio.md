@@ -59,7 +59,7 @@ Only one install, upgrade or removal of Studio runs at a time. While one runs, a
 
 ## Upgrade Studio
 
-When a newer released version exists, the page shows *Version <version> is available.*, and that version is selected in **Version**.
+When a newer released version exists, the page shows *Version &lt;version&gt; is available.*, and that version is selected in **Version**.
 
 Choose the version you want, and choose **Upgrade**. The upgrade imports the images of that version, checks that Studio's managed identity can still sign in as its app registration, deploys Studio again with the app registration and managed identity it already has, and writes its address to the app registration and the Application Gateway. It creates no new identity, app registration or access.
 
