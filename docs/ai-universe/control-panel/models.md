@@ -7,9 +7,13 @@ icon: cpu
 
 Your platform starts with one model, so AI works from the first sign-in. This page is about adding more, and choosing which apps may use them.
 
+Models are managed on the **AI** tab, under **Gateway settings** > **Models**. Turn on **Technical details** in the account menu to see it (see [First sign-in](../get-started/first-sign-in.md#the-account-menu)).
+
 ## Capacity of the first model
 
-A new install deploys the first model with 5000K tokens per minute. When your subscription has less quota left for that model in your region, the install uses all the quota that is left and says so. Azure bills this model per token, so a higher capacity costs nothing by itself.
+A new install deploys the first model with 5000K tokens per minute. When your quota for that model in your region, or Azure's maximum for the model, allows less, the install uses the most it allows. The install's preflight check lists the capacity and the reason, for example `5000K tokens per minute, the platform default`. If the quota could not be read, the install uses 5000K and shows a warning first; Azure rejects the deployment if less quota is left. Azure bills this model per token, so a higher capacity costs nothing by itself.
+
+An install that runs again after a model was already deployed keeps that model's capacity when it is higher than 5000K.
 
 An upgrade does not change the capacity of a model that is already deployed.
 
@@ -17,7 +21,7 @@ An upgrade does not change the capacity of a model that is already deployed.
 
 Studio sends the whole conversation with each step of a change, and one change can use more than 1M tokens a minute. Give the model Studio uses at least 2000K tokens per minute. Below that, Azure is likely to throttle Studio, and changes fail.
 
-When the model is below 2000K, the **Coding agents** page and the app's **Model** settings show **Too small for Studio**. To raise the capacity, raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry** if needed, then run:
+When the model is below 2000K, the install shows a warning, and the **Coding agents** page and the app's **Model** settings show **Too small for Studio**. To raise the capacity, raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry** if needed, then run:
 
 ```bash
 az cognitiveservices account deployment create \
@@ -27,8 +31,6 @@ az cognitiveservices account deployment create \
 ```
 
 The **Models** panel lists each deployed model with its version and capacity.
-
-Models are managed on the **AI** tab, under **Gateway settings** > **Models**. Turn on **Technical details** in the account menu to see it (see [First sign-in](../get-started/first-sign-in.md#the-account-menu)).
 
 ## Add a model
 
