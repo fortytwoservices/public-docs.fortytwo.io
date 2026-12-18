@@ -27,7 +27,7 @@ az provider register -n Microsoft.Web --wait
 
 **Symptom.** The PostgreSQL server fails with `RegionalAllocationFailed`, `SkuNotAvailable`, or `CapacityNotAvailable` after the installer's own retries.
 
-**Cause.** Azure has no capacity for the server size in that region right now, or does not offer that size there. The default size is `Standard_B2s`. The region itself can still host the platform, and no server was created, so the install can be resumed in the same resource group and region.
+**Cause.** Azure has no capacity for the server size in that region right now. The installer checks that the region offers the server size before it creates any resource, so a size the region does not offer stops the run at the start instead. See [The PostgreSQL server size check fails](troubleshoot-before-deployment.md#the-postgresql-server-size-check-fails). The region itself can still host the platform, and no server was created, so the install can be resumed in the same resource group and region.
 
 **What to do.** [Resume the install](troubleshoot-install.md#resume-the-install) with a different server size: add `--postgres-sku Standard_D2s_v3` to the end of the resume command.
 
