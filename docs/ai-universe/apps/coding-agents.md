@@ -125,7 +125,8 @@ incomplete.
 | `POST /hosted-apps/v1/{hostedAppId}/provisioning/retry` | Starts the provisioning of the hosted app again. |
 | `POST /hosted-apps/v1/{hostedAppId}/repository-access` | Returns a GitHub token for the hosted app's repository, valid for one hour, with the access `read`, `write` or `publish`. `publish` requires `owner` or `admin`. |
 | `GET /hosted-apps/v1/models` | Lists the deployed chat models and the default model. Add `hostedAppId` to the query string for a hosted app that exists; without it, the route lists every deployed chat model, for a draft or a preview, to a person with the platform role **Administrator** or **Builder**. |
-| `PUT /hosted-apps/v1/{hostedAppId}/register` | Replaces the hosted app's register answers: the AI Act risk, data classification, personal data, who uses it and the human oversight note. `owner` or `admin` only. |
+| `GET /hosted-apps/v1/{hostedAppId}/compliance-statement` | Returns the hosted app's compliance statement: the AI Act risk, data classification, personal data, who uses it, the human oversight note and the person named for oversight. For `owner`, `admin` and `developer`. |
+| `PUT /hosted-apps/v1/{hostedAppId}/compliance-statement` | Replaces the hosted app's compliance statement, with the same fields as creating a hosted app. `owner` or `admin` only. |
 
 [Build from Claude Code or Codex](build.md#from-claude-code-or-codex-without-the-portal) shows these routes in the order a coding agent uses them.
 
