@@ -7,6 +7,27 @@ icon: cpu
 
 Your platform starts with one model, so AI works from the first sign-in. This page is about adding more, and choosing which apps may use them.
 
+## Capacity of the first model
+
+A new install deploys the first model with 5000K tokens per minute. When your subscription has less quota left for that model in your region, the install uses all the quota that is left and says so. Azure bills this model per token, so a higher capacity costs nothing by itself.
+
+An upgrade does not change the capacity of a model that is already deployed.
+
+### Capacity for Studio
+
+Studio sends the whole conversation with each step of a change, and one change can use more than 1M tokens a minute. Give the model Studio uses at least 2000K tokens per minute. Below that, Azure is likely to throttle Studio, and changes fail.
+
+When the model is below 2000K, the **Coding agents** page and the app's **Model** settings show **Too small for Studio**. To raise the capacity, raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry** if needed, then run:
+
+```bash
+az cognitiveservices account deployment create \
+  --resource-group <resource group> --name <Foundry account> \
+  --deployment-name <model> --model-name <model> --model-version <version> \
+  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 2000
+```
+
+The **Models** panel lists each deployed model with its version and capacity.
+
 Models are managed on the **AI** tab, under **Gateway settings** > **Models**. Turn on **Technical details** in the account menu to see it (see [First sign-in](../get-started/first-sign-in.md#the-account-menu)).
 
 ## Add a model
