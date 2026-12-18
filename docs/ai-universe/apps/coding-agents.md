@@ -12,16 +12,16 @@ only what the person may see and change in the portal.
 
 ## Who may call
 
-A call is accepted when its token meets all three conditions:
+A call is accepted when its token meets both conditions:
 
 | Condition | What the platform checks |
 |-|-|
 | A person's token | A delegated Microsoft Entra token for the platform's API, issued to a signed-in person. A token an application gets as itself is rejected with `delegated-token-required`. |
 | The scope `access_as_user` | The token's `scp` claim contains `access_as_user`. Without it the call is rejected with `access-as-user-scope-required`. |
-| A coding agent client | The token was issued to AI Universe Studio's application, or to the platform's registered client for developer machines while external coding agents are on. Any other client is rejected with `coding-agent-client-not-allowed`. |
 
-When the platform cannot read its list of coding agent clients, the call returns 503 with
-`coding-agent-clients-unknown`. This is not a rejection: retry.
+The platform does not check which application the token was issued to. What a call may read or
+change is decided by the person's roles: on the platform, to create an app, and on each hosted app,
+see [A person's access to a hosted app](#a-persons-access-to-a-hosted-app).
 
 ## External coding agents
 
@@ -30,11 +30,13 @@ one app registration for developer machines. One setting turns them on or off to
 coding agents. It is off on a new installation and on a deployment that upgrades to this release, so
 an administrator turns it on under **Administration** > **Coding agents** before developers can use a
 coding agent on their own machine (see [External coding agents](../control-panel/studio.md#external-coding-agents)).
-Studio is not affected by it.
+Studio and the portal are not affected by it.
 
 While external coding agents are off:
 
-- a token issued to the client for developer machines is rejected with `coding-agent-client-not-allowed`
+- the app registration for developer machines is disabled in Microsoft Entra, so Entra issues no
+  token to a coding agent on a developer machine. A token issued before it was turned off works until
+  it expires, within about one hour.
 - `GET /hosted-apps/v1/sign-in` returns 403 with this body:
 
 ```json
@@ -44,8 +46,8 @@ While external coding agents are off:
 }
 ```
 
-A change of the setting applies from the next request, and is written to the activity log. Turning
-it off does not delete the app registration. Access to each hosted app is still decided by the
+A change of the setting is written to the activity log. Turning it off does not delete the app
+registration; turning it on enables it again. Access to each hosted app is still decided by the
 person's roles on it.
 
 ## Sign in from a developer machine
@@ -122,7 +124,7 @@ incomplete.
 | `GET /hosted-apps/v1/{hostedAppId}/provisioning` | Streams the steps of the hosted app's provisioning as server-sent events. |
 | `POST /hosted-apps/v1/{hostedAppId}/provisioning/retry` | Starts the provisioning of the hosted app again. |
 | `POST /hosted-apps/v1/{hostedAppId}/repository-access` | Returns a GitHub token for the hosted app's repository, valid for one hour, with the access `read`, `write` or `publish`. `publish` requires `owner` or `admin`. |
-| `GET /hosted-apps/v1/models` | Lists the deployed chat models and the default model. Add `hostedAppId` to the query string for a hosted app that exists; without it, the route lists every deployed chat model, for a draft or a preview. |
+| `GET /hosted-apps/v1/models` | Lists the deployed chat models and the default model. Add `hostedAppId` to the query string for a hosted app that exists; without it, the route lists every deployed chat model, for a draft or a preview, to a person with the platform role **Administrator** or **Builder**. |
 | `PUT /hosted-apps/v1/{hostedAppId}/register` | Replaces the hosted app's register answers: the AI Act risk, data classification, personal data, who uses it and the human oversight note. `owner` or `admin` only. |
 
 [Build from Claude Code or Codex](build.md#from-claude-code-or-codex-without-the-portal) shows these routes in the order a coding agent uses them.
@@ -210,7 +212,9 @@ person has no development access on, returns 404 with `hosted-app-not-found`, th
 hosted apps API.
 
 Without `hostedAppId`, for a first draft before the hosted app exists, the routes return the
-Fortytwo layer and the organisation rules that apply to every app, with `"hostedAppId": null`. A
+Fortytwo layer and the organisation rules that apply to every app, with `"hostedAppId": null`. They
+do so only for a person with the platform role **Administrator** or **Builder**; anyone else
+receives 403 with `hosted-app-creator-role-required`. A
 suggestion without `hostedAppId` is accepted only with `tier` `organization`; with `tier`
 `hosted-app` it returns 400 with `hosted-app-id-required`.
 
@@ -253,7 +257,8 @@ without it and say so, not as if your organisation had none.
 A coding agent reads your brand for one hosted app from the brand API at
 `https://<api host>/brand/v1`, with the same token, the same `hostedAppId` and the same access rules
 as the guidance API. Without `hostedAppId` the routes return your organisation's brand with the name
-`New app`. The values are the ones an administrator sets under **Administration** > **Branding**
+`New app`, to a person with the platform role **Administrator** or **Builder**; anyone else receives 403 with
+`hosted-app-creator-role-required`. The values are the ones an administrator sets under **Administration** > **Branding**
 (see [Branding an app](branding.md)).
 
 | Method and path | What it does |

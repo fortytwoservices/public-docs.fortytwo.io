@@ -95,7 +95,7 @@ What you need:
 
 - the platform role to create apps: an administrator, or a builder while **Builders can create apps** is on (see [Administration](../control-panel/settings.md#environment-and-code))
 - the [.NET SDK](https://dotnet.microsoft.com/download) of the version the app's `global.json` names, and git. No other .NET SDK or runtime is needed: the app runs its tests on the runtime of that SDK
-- external coding agents turned on by an administrator, under **Administration** > **Coding agents**. They are off on a new installation and after the upgrade to this release; while they are off, the sign-in values are not returned and calls are rejected. See [External coding agents](coding-agents.md#external-coding-agents)
+- external coding agents turned on by an administrator, under **Administration** > **Coding agents**. They are off on a new installation and after the upgrade to this release; while they are off, Entra issues no token to a coding agent on your machine and the sign-in values are not returned. See [External coding agents](coding-agents.md#external-coding-agents)
 - a network the platform's gateway accepts. From any other network every call is rejected with 403. Ask your platform administrator which networks are allowed.
 
 ::::steps

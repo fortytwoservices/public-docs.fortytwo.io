@@ -88,7 +88,7 @@ The previous Studio's unpublished work is not moved to the new Studio. When you 
 Run the script with `--check` again after the upgrade to confirm the result.
 
 :::note[External coding agents are off after the upgrade]
-After the upgrade to this release, coding agents on developer machines, such as Claude Code and Codex, are rejected until an administrator turns external coding agents on. Where developers use them today, turn on **External coding agents are on** under **Administration** > **Coding agents** after the upgrade. See [External coding agents](../control-panel/studio.md#external-coding-agents).
+After the upgrade to this release, coding agents on developer machines, such as Claude Code and Codex, cannot sign in until an administrator turns external coding agents on. Where developers use them today, turn on **External coding agents are on** under **Administration** > **Coding agents** after the upgrade. See [External coding agents](../control-panel/studio.md#external-coding-agents).
 :::
 
 ## Deployments from before general availability
