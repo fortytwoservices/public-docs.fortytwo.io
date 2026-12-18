@@ -111,7 +111,7 @@ Once Studio has an address, **Administration** > **Overview** shows the card **A
 
 ## External coding agents
 
-Every coding agent on a developer's machine, such as Claude Code, Claude Desktop, Codex or Cursor, signs in through the one app registration your deployment has for developer machines. One switch turns them all on or off: **External coding agents are on**. Studio is not affected by it.
+Every coding agent on a developer's machine, such as Claude Code, Claude Desktop, Codex or Cursor, signs in through the one app registration your deployment has for developer machines. One switch, **External coding agents**, turns them all on or off. Studio is not affected by it.
 
 The switch is off on a new installation and after the upgrade to this release. Where developers use a coding agent on their own machine, turn it on.
 

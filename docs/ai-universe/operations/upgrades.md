@@ -77,7 +77,7 @@ When the script ends, it prints the next steps in the control panel. The first s
 2. Under **Administration** > **AI and security**, set **Token rate limit** to the value the script printed (see [Token limits](../control-panel/ai.md#token-limits)), and save.
 3. If the previous Studio add-on is installed, remove **AI Universe Studio** under **Administration** > **Add-ons**.
 4. Under **Administration** > **Coding agents**, in **Studio**, choose the version of Studio and choose **Install**. See [Coding agents](../control-panel/studio.md).
-5. If developers use coding agents such as Claude Code or Codex on their own machines, turn on **External coding agents are on** on the same page.
+5. If developers use coding agents such as Claude Code or Codex on their own machines, turn on the **External coding agents** switch on the same page.
 
 The script prints the control panel paths of v2026.11.3, such as **Settings** > **Studio**. In the upgraded control panel, these pages are under **Administration**, and Studio is on the **Coding agents** page.
 
@@ -88,7 +88,7 @@ The previous Studio's unpublished work is not moved to the new Studio. When you 
 Run the script with `--check` again after the upgrade to confirm the result.
 
 :::note[External coding agents are off after the upgrade]
-After the upgrade to this release, coding agents on developer machines, such as Claude Code and Codex, cannot sign in until an administrator turns external coding agents on. Where developers use them today, turn on **External coding agents are on** under **Administration** > **Coding agents** after the upgrade. See [External coding agents](../control-panel/studio.md#external-coding-agents).
+After the upgrade to this release, coding agents on developer machines, such as Claude Code and Codex, cannot sign in until an administrator turns external coding agents on. Where developers use them today, turn on the **External coding agents** switch under **Administration** > **Coding agents** after the upgrade. See [External coding agents](../control-panel/studio.md#external-coding-agents).
 :::
 
 ## Deployments from before general availability
