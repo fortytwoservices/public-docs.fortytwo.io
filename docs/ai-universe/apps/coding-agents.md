@@ -18,10 +18,34 @@ A call is accepted when its token meets all three conditions:
 |-|-|
 | A person's token | A delegated Microsoft Entra token for the platform's API, issued to a signed-in person. A token an application gets as itself is rejected with `delegated-token-required`. |
 | The scope `access_as_user` | The token's `scp` claim contains `access_as_user`. Without it the call is rejected with `access-as-user-scope-required`. |
-| A coding agent client | The token was issued to AI Universe Studio's application or to the platform's registered client for developer machines. Any other client is rejected with `coding-agent-client-not-allowed`. |
+| A coding agent client | The token was issued to AI Universe Studio's application, or to the platform's registered client for developer machines while external coding agents are on. Any other client is rejected with `coding-agent-client-not-allowed`. |
 
 When the platform cannot read its list of coding agent clients, the call returns 503 with
 `coding-agent-clients-unknown`. This is not a rejection: retry.
+
+## External coding agents
+
+Coding agents on developer machines, such as Claude Code, Codex and Cursor, all sign in through the
+one app registration for developer machines. One setting turns them on or off together: external
+coding agents. It is off on a new installation and on a deployment that upgrades to this release, so
+an administrator turns it on before developers can use a coding agent on their own machine. Studio
+is not affected by it.
+
+While external coding agents are off:
+
+- a token issued to the client for developer machines is rejected with `coding-agent-client-not-allowed`
+- `GET /hosted-apps/v1/sign-in` returns 403 with this body:
+
+```json
+{
+  "error": "external-coding-agents-turned-off",
+  "detail": "External coding agents are turned off on this deployment. An admin turns them on in the admin portal, under Coding agents."
+}
+```
+
+A change of the setting applies from the next request, and is written to the activity log. Turning
+it off does not delete the app registration. Access to each hosted app is still decided by the
+person's roles on it.
 
 ## Sign in from a developer machine
 
@@ -52,7 +76,8 @@ A coding agent reads them from `GET /hosted-apps/v1/sign-in`, which requires no 
 
 | Status | Body | When |
 |-|-|-|
-| 200 | the three values above | the app registration exists |
+| 200 | the three values above | external coding agents are on, and the app registration exists |
+| 403 | `{"error":"external-coding-agents-turned-off","detail":"..."}` | external coding agents are off, see [External coding agents](#external-coding-agents) |
 | 404 | `{"error":"coding-agent-sign-in-not-registered"}` | the app registration does not exist yet, for example before the first upgrade that creates it |
 | 503 | `{"error":"coding-agent-sign-in-unknown"}` | Microsoft Entra did not return the app registration. Retry. |
 

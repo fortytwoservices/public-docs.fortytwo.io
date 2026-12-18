@@ -86,6 +86,10 @@ The previous Studio's unpublished work is not moved to the new Studio. When you 
 
 Run the script with `--check` again after the upgrade to confirm the result.
 
+:::note[External coding agents are off after the upgrade]
+After the upgrade to this release, coding agents on developer machines, such as Claude Code and Codex, are rejected until an administrator turns external coding agents on. Where developers use them today, turn the setting on after the upgrade. See [External coding agents](../apps/coding-agents.md#external-coding-agents).
+:::
+
 ## Deployments from before general availability
 
 Upgrades start from the first generally available release. A deployment installed before it cannot be upgraded from the control panel: the upgrade refuses before it changes anything. Uninstall it and [install](../get-started/install.md) the current release fresh.

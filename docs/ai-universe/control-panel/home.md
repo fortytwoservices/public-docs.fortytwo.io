@@ -25,7 +25,7 @@ The control panel is organised around the apps you build. After sign-in it opens
 
 ## What Home shows
 
-The page asks *What do you want to build?* When your platform has [Studio](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio, which builds the app while you watch.
+The page asks *What do you want to build?* When your platform has [Studio](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio, which builds the app while you watch. **Open Studio**, under the box, opens Studio itself. The prompt box is shown to people who can create apps.
 
 The prompt box has two buttons on its left:
 
@@ -36,7 +36,7 @@ The prompt box has two buttons on its left:
 
 Under the box, quick-start suggestions such as **Router swap requests**, **Shift swaps** and **Checklist for new staff** fill the box with a full brief: who uses the app, what each person does, what it stores, who may see what, and which screens it has. Edit the text before you choose **Build the app**.
 
-When your platform has no Studio, Home says *This deployment has no platform Studio: an app is created from a form, then built from its Build tab.* Choose **Create an app** to open the form, and build the app from its [Build](../apps/build.md) tab afterwards.
+When Studio is not installed, Home says *This deployment has no platform Studio: an app is created from a form, then built from its Build tab.* Choose **Create an app** to open the form, and build the app from its [Build](../apps/build.md) tab afterwards.
 
 ### Below the prompt
 
@@ -46,7 +46,7 @@ When your platform has no Studio, Home says *This deployment has no platform Stu
 |-|-|
 | **Or start from a type** | Four kinds of app: **Dashboard**, **Form and approval**, **Internal tool** and **AI assistant**. Each opens its template page, where **Use this template** sends a full brief for that kind of app to a new Studio draft. **All templates** opens the full list. |
 | **Templates** | Complete starting points from Fortytwo, each with its maturity. Each opens its template page. **All templates** opens the full list. |
-| **Recently changed** | The three apps changed most recently. **See all** opens **My apps**. |
+| **Recently changed** | Your apps and drafts changed most recently. **See all** opens **My apps**. |
 
 While GitHub is not connected, Home shows *Publishing an app requires the GitHub App.* Administrators get a **Connect GitHub** link to the [setup wizard](../get-started/first-sign-in.md#the-setup-wizard). Everyone else is told that an administrator connects it, and that drafts are saved until then.
 
@@ -66,7 +66,7 @@ Your own drafts have a **...** menu with **Delete draft**.
 
 ![The menu of a draft, with Delete draft](/screenshots/ai-universe/portal-my-apps-draft-menu.webp)
 
-**Delete draft** asks you to confirm first: *The draft and its Studio session are deleted. The app was never deployed, so nothing else is changed.* Choose **Delete draft** to delete it, or **Cancel** to keep it. A draft that has already been set up as an app cannot be deleted from here.
+**Delete draft** asks *Delete the draft <name>?*: *The draft and its Studio session are deleted. The app was never deployed, so nothing else is changed.* Choose **Delete draft** to delete it, or **Cancel** to keep it. A draft that has already been set up as an app cannot be deleted from here.
 
 ## Templates
 
@@ -78,7 +78,7 @@ A template's page shows **What is it?**, **What you get**, a preview of the star
 
 ## One page per app
 
-Choose an app to open its page. **Open app** opens the app itself. When your platform has Studio, **Change in Studio** opens the draft the app was published from. The tabs are:
+Choose an app to open its page. **Open app** opens the app itself. When Studio is installed, **Open in Studio** opens the app in Studio in a new tab, for its owner, for people with **Runs it** or **Can help build it** on it, and for administrators. The **...** menu of an app card in **My apps** has **Open in Studio** too. The tabs are:
 
 | Tab | What it is for |
 |-|-|
@@ -87,7 +87,7 @@ Choose an app to open its page. **Open app** opens the app itself. When your pla
 | **Build rules** | The rules for AI coding assistants, for this app and inherited from your organisation. See [Build rules](../apps/wisdom.md). |
 | **Access** | Who has access, and **Give someone access**. See [Access to an app](../apps/people.md). |
 | **Settings** | About the app, who can reach it, details for developers, and removing it. See [App settings](../apps/app-settings.md). |
-| **Build** | How to change the app, in the browser or in your own coding tool. See [Build](../apps/build.md). Shown when your platform has no Studio. |
+| **Build** | How to change the app, in the browser or in your own coding tool. When Studio is installed, it links to the app in Studio. See [Build](../apps/build.md). |
 
 You see the tabs when you can manage the app. Otherwise the page says *You cannot manage this app. Ask its owner for access.*
 

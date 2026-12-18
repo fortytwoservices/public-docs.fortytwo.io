@@ -20,7 +20,7 @@ Get the code and work in Claude Code, Codex, VS Code or Cursor.
 
 ## In your browser with Studio
 
-When your platform has [AI Universe Studio](studio.md), the **Build** tab is not shown: choose **Change in Studio** at the top of the app's page instead.
+When [AI Universe Studio](studio.md) is installed, choose **Open in Studio** at the top of the app's page. The **Build** tab says *Studio builds and changes this app from a prompt. Open the app in Studio to continue.* and links to the app in Studio.
 
 On a platform with the earlier Studio add-on, choose **Set up Studio** the first time. It is a one-off that takes about two minutes, and every launch after that is instant.
 
@@ -71,6 +71,7 @@ What you need:
 
 - the platform role to create apps: an administrator, or a builder while **Builders can create apps** is on (see [Administration](../control-panel/settings.md#environment-and-code))
 - the [.NET SDK](https://dotnet.microsoft.com/download) of the version the app's `global.json` names, and git. No other .NET SDK or runtime is needed: the app runs its tests on the runtime of that SDK
+- external coding agents turned on by an administrator. They are off on a new installation and after the upgrade to this release; while they are off, the sign-in values are not returned and calls are rejected. See [External coding agents](coding-agents.md#external-coding-agents)
 - a network the platform's gateway accepts. From any other network every call is rejected with 403. Ask your platform administrator which networks are allowed.
 
 ::::steps
