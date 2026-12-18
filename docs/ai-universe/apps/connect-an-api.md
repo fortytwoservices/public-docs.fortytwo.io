@@ -37,6 +37,8 @@ The value is written to the app's Key Vault and is never shown again. Save the s
 
 ### Read the key in the app
 
+The **Secrets** tab shows the call that reads a secret in the app's code. In a Web app or Empty app it is `getSecret(name)`:
+
 ```ts
 import { getSecret } from '@fortytwoservices/ai-universe-galaxy-runtime';
 
@@ -49,6 +51,7 @@ const res = await fetch('https://api.example.com/v1/customers', {
 ```
 
 - `getSecret` returns `null` when no secret has that name.
+- In a .NET web portal app, the call is `IAppSecrets.GetSecretAsync(name)` from the package `FortytwoAIUniverse.App.Runtime`. It returns a read result, which states whether the secret was found.
 - The app keeps a value for up to 5 minutes, so a replaced key is used within 5 minutes.
 - Send the key the way the vendor's documentation specifies: as a bearer token, in a header such as `x-api-key`, or in the API's own OAuth client-credentials request.
 

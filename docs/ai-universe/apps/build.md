@@ -11,7 +11,7 @@ Open an app and choose the **Build** tab. It has two cards, both working on the 
 
 :::::cards{cols=2}
 ::::card{title="In your browser" icon="globe"}
-*Studio changes this app from a prompt. Nothing to install.* **Open in Studio** opens the app in Studio.
+*Studio changes this app from a prompt. Nothing to install.* **Open in Studio** opens the app in Studio, for an app you have a Studio draft of.
 ::::
 ::::card{title="In your own coding tool" icon="terminal"}
 *Clone the code and change it in Claude Code, Codex, VS Code or Cursor.*
@@ -20,7 +20,7 @@ Open an app and choose the **Build** tab. It has two cards, both working on the 
 
 ## In your browser with Studio
 
-**Open in Studio**, on the **Build** tab or at the top of the app's page, opens the app in [AI Universe Studio](studio.md). When Studio is not installed, the card says *Studio is not set up on this platform. A platform administrator sets it up.* Studio does not open an app that is retired or whose status is unknown.
+**Open in Studio**, on the **Build** tab or at the top of the app's page, opens the app in [AI Universe Studio](studio.md). It is shown only for an app you have a Studio draft of: Studio changes only apps it built. For another app, the card says *You have no Studio draft of this app. Change it in your own coding tool.* When Studio is not installed, the card says *Studio is not set up on this platform. A platform administrator sets it up.* Studio does not open an app that is retired or whose status is unknown.
 
 A new app built in Studio starts with your organisation's [Branding](../control-panel/branding.md).
 

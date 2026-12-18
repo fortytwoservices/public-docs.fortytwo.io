@@ -80,7 +80,7 @@ A template's page shows **What is it?**, **What you get**, a preview of the star
 
 ## One page per app
 
-Choose an app to open its page. **Open app** opens the app itself. When Studio is installed, **Open in Studio** opens the app in Studio in a new tab, for its owner, for people with **Runs it** or **Can help build it** on it, and for administrators. The **...** menu of an app card in **My apps** has **Open in Studio** too. The tabs are:
+Choose an app to open its page. **Open app** opens the app itself. When Studio is installed and you have a Studio draft of the app, **Open in Studio** opens the app in Studio in a new tab. The **...** menu of an app card in **My apps** has **Open in Studio** too. Studio changes only apps it built: an app created from the form or a coding agent has no draft, and is changed in your own coding tool. The tabs are:
 
 | Tab | What it is for |
 |-|-|

@@ -200,7 +200,7 @@ If publishing stops, the chat and the dialog say at which step, for example *The
 
 ## Change a published app
 
-On an app's page in the control panel, or in the **...** menu of its card in **My apps**, **Open in Studio** opens the app in Studio. You need to be the app's owner, have **Runs it** or **Can help build it** on its [Access](people.md) tab, or be an administrator. Make the change, then choose **Start using** again to publish it. The current version stays live until the new one replaces it.
+On an app's page in the control panel, or in the **...** menu of its card in **My apps**, **Open in Studio** opens the app in Studio. It is shown for an app you have a Studio draft of, so for an app built in Studio. You also need to be the app's owner, have **Runs it** or **Can help build it** on its [Access](people.md) tab, or be an administrator. Make the change, then choose **Start using** again to publish it. The current version stays live until the new one replaces it.
 
 ### A newer template
 
