@@ -3,7 +3,7 @@
 In order to avoid situations where large temporary or perment collection membership changes would remove a lot of group memberships from Entra ID, there are two types of available limits for group link connections. The limit is set per group link. There are no limits on the number of adds.
 
 | Limit type | Description | Default value |
-|-|-|-|
+| - | - | - |
 | Percentage removal | Most percentage of the members one synchronization may remove | 20% |
 | Fixed number of removals | Most number of members one synchronization may remove | Disabled |
 
@@ -13,11 +13,11 @@ Yes, under **Workflows** you can define workflows that trigger when group links 
 
 ![alt text](media/image-2.png)
 
-## What to do when a synchronization reaches limits? 
+## What to do when a synchronization reaches limits?
 
 ![alt text](media/image.png)
 
-First you need to investigate why this happens. Have there been a large reorganization or similar? After you have verified that the group removals are indeed intentional, you can temporarily adjust the synchronization limits of the group link and click **Synchronize now** to make the membership update flow through. 
+First you need to investigate why this happens. Have there been a large reorganization or similar? After you have verified that the group removals are indeed intentional, you can temporarily adjust the synchronization limits of the group link and click **Synchronize now** to make the membership update flow through.
 
 ![alt text](media/image-1.png)
 
