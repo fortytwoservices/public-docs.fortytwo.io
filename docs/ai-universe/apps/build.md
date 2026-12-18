@@ -75,19 +75,41 @@ What you need:
 - a network the platform's gateway accepts. From any other network every call is rejected with 403. Ask your platform administrator which networks are allowed.
 
 ::::steps
-### Get the sign-in values
+### Install the AI Universe skill
 
-Your coding agent needs three values: the tenant id, the client id and the scope. An administrator finds them under **Administration** > [Coding agents](../control-panel/studio.md#external-coding-agents), **External coding agents**, each with a copy button, while **External coding agents are on** is on. The agent can also read them itself from `GET /hosted-apps/v1/sign-in`, which requires no sign-in.
+The **AI Universe skill** gives your coding agent this platform's sign-in values and the requests of the steps below, so you can ask it in plain words, for example *create an AI Universe app for expense claims*. Install it once.
 
-The client id belongs to an app registration every deployment has for developer machines. It contains no secret, and you are not asked to consent. If the page shows that no sign-in for external coding agents is registered, a platform upgrade registers it.
+Get it under **Administration** > [Coding agents](../control-panel/studio.md#the-ai-universe-skill), **External coding agents**, with **Copy skill** or **Download SKILL.md**. Then install it:
+
+| Coding agent | Install |
+|-|-|
+| **Claude Code** | Move `SKILL.md` to `~/.claude/skills/ai-universe/SKILL.md`. |
+| **Codex** | Move `SKILL.md` to `~/.agents/skills/ai-universe/SKILL.md`. |
+| **Cursor and others** | Paste the copied skill as a rule (in Cursor: **Settings**, **Rules**) or at the start of your first prompt. |
+
+For Claude Code, after **Download SKILL.md**, on macOS and Linux:
+
+```bash
+mkdir -p ~/.claude/skills/ai-universe && mv ~/Downloads/SKILL.md ~/.claude/skills/ai-universe/SKILL.md
+```
+
+On Windows:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\ai-universe" | Out-Null; Move-Item -Force "$HOME\Downloads\SKILL.md" "$HOME\.claude\skills\ai-universe\SKILL.md"
+```
+
+For Codex, use `.agents` in place of `.claude`. The page shows the lines for each coding agent.
+
+Without the skill, give your agent the three sign-in values on the same page, **Tenant id**, **Client id** and **Scope**, and the steps below. The agent can also read the values from `GET /hosted-apps/v1/sign-in`, which requires no sign-in. The client id belongs to an app registration every deployment has for developer machines. It contains no secret, and you are not asked to consent.
 
 ### Sign in
 
-Ask your agent to sign you in with the device code flow, using the three values. It prints a code and an address: open the address in a browser, enter the code and sign in with your work account. The agent then calls the API with your token.
+The agent signs you in with the device code flow, using the three values. It prints a code and an address: open the address in a browser, enter the code and sign in with your work account. The agent then calls the API with your token.
 
 ### Create the app
 
-Ask the agent to list the templates (`GET /hosted-apps/v1/templates`) and to create the app from `dotnet-web-portal` (`POST /hosted-apps/v1`). The request contains the same answers as the portal's **Create an app** form: the name, what the app should do, and the four register questions. The platform records your organisation from your sign-in. See [Create a hosted app](coding-agents.md#create-a-hosted-app) for the request body. The platform checks it the same way as the form, and returns the app's id and the id of its setup run.
+The agent lists the templates (`GET /hosted-apps/v1/templates`) and proposes a name. Once you confirm the name, it creates the app from `dotnet-web-portal` (`POST /hosted-apps/v1`). The name sets the app's address and repository name, which cannot be changed later. The request contains the same answers as the portal's **Create an app** form: the name, what the app should do, and the four register questions. The platform records your organisation from your sign-in. See [Create a hosted app](coding-agents.md#create-a-hosted-app) for the request body. The platform checks it the same way as the form, and returns the app's id and the id of its setup run. The skill answers the four register questions with **Not assessed yet**; answer them later on the app's [Settings](app-settings.md) tab.
 
 ### Follow the setup
 
@@ -107,7 +129,7 @@ No token changes the files under `.github/workflows`.
 
 ### Connect the agent to the platform
 
-In the cloned folder, run `dotnet tool restore`, then start a new agent session in that folder so it loads the app's MCP server. See [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app).
+In the cloned folder, run `dotnet tool restore`, then start a new agent session in that folder so it loads the app's MCP server. The skill runs `dotnet tool restore` for you, and tells you to open the new session. See [Connect a .NET web portal app](coding-assistant.md#connect-a-net-web-portal-app).
 
 ### Build and test
 

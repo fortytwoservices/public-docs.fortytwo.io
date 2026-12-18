@@ -84,6 +84,9 @@ A coding agent reads them from `GET /hosted-apps/v1/sign-in`, which requires no 
 
 The route accepts 60 calls a minute from one client address.
 
+The [AI Universe skill](../control-panel/studio.md#the-ai-universe-skill) contains these values and the
+requests below, for a coding agent to follow.
+
 :::note[Reach the API from an allowed network]
 A developer machine reaches the hosted apps API only from a network the deployment's Application
 Gateway allows. From any other network every call, the sign-in route included, is rejected with 403

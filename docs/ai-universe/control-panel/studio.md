@@ -132,6 +132,15 @@ While the switch is on, the section shows one of these texts in place of the val
 
 On a platform version without the setting, the section shows *This kernel version does not serve the external coding agents setting, so this page cannot read or change it. Upgrade the platform to manage it here.* There, coding agents on developer machines keep working until the upgrade.
 
+### The AI Universe skill
+
+While the switch is on, the section shows **AI Universe skill** under the sign-in values: *Copy this skill into your coding agent once. It contains this platform's sign-in and the requests that create an app, follow its setup and clone it.*
+
+- **Copy skill** copies the skill, and **Download SKILL.md** saves it as a file.
+- **Coding agent** selects **Claude Code**, **Codex** or **Cursor and others**, and shows how to install the skill in it, with the commands for **macOS and Linux** and for **Windows PowerShell**.
+
+The skill contains this deployment's API address, tenant id, client id and scope, and the steps a coding agent follows to sign a person in, list their apps and the templates, create an app once the person confirms its name, follow its setup and clone its repository. It contains no token or secret. While the switch is off, or the sign-in cannot be read, the section shows the same text as above in place of the skill. See [From Claude Code or Codex, without the portal](../apps/build.md#from-claude-code-or-codex-without-the-portal).
+
 ## App addresses Studio uses
 
 Once your deployment runs a version with Studio, a new app cannot use the address `studio`, or an address that starts with `studio-preview`. Creating such an app shows: `"studio" is reserved for the web address of AI Universe Studio and cannot be used as a galaxy address.`
