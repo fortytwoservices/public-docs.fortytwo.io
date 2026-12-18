@@ -29,9 +29,9 @@ The app sends a key or password that the other system issued. The key is stored 
 ::::steps
 ### Store the key
 
-1. Open the app, choose the **Settings** tab, open **Advanced**, and choose **Change** next to **Secrets**.
+1. Open the app and choose the **Secrets** tab. It is shown to administrators and to people with **Runs it** on the app.
 2. Enter a name, for example `crm-api-key`. A name has 1 to 63 characters: lowercase letters, digits and `-`, starting and ending with a letter or digit.
-3. Enter the value, or choose a file for a certificate or private key, and save.
+3. Enter the value, or choose a `.pem`, `.crt`, `.cer`, `.key` or `.p8` file for a certificate or private key, and save.
 
 The value is written to the app's Key Vault and is never shown again. Save the same name again to replace it.
 

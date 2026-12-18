@@ -12,15 +12,16 @@ Open an app and choose the **Settings** tab.
 | **About the app** | Name, description and address, and for administrators the department and the **AI Act** answers given when the app was created. |
 | **Who can reach it** | **Same as the platform**, **Only listed networks** or **Anyone on the internet**. Administrators only. |
 | **For developers** | The app's repository, and the commands to work on it in your own tool. See [For developers](#for-developers). |
-| **Advanced** | Code, API permissions, secrets, app size, database, developer IP addresses, infrastructure and logs, and for administrators the owner, rate limit and API assignments. |
+| **Advanced** | Code, API permissions, app size, database, developer IP addresses, infrastructure and logs, and for administrators the owner, rate limit and API assignments. |
 | **Remove the app** | Take the app out of service. |
+
+Secrets the app needs, such as an API key for another system, are on the app's own **Secrets** tab, see [Secrets](#secrets).
 
 Under **Advanced**, each row has **Change** or **Open**:
 
 | Item | What you set or see |
 |-|-|
 | **Code** | The app's repository. |
-| **Secrets** | Secrets the app needs, such as an API key for another system. They are stored in Azure Key Vault, never in the code. See [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault). |
 | **App size**, **Database** | How much computing power the app gets, and whether it has a database (**On** or **Off**). |
 | **Developer IP addresses** | The addresses or ranges allowed to reach the app's database from outside, with a label each, and the database logins the app reports. Each person or group with **Runs it** or **Can help build it** on the app gets a Microsoft Entra login on the database within about 5 minutes, in a Web app and in a .NET web portal app alike. Until the app first reports, the list shows *No login report yet.* |
 | **Rate limit** | How many requests the app may send through the AI gateway in a window, from 1 to 100000 requests per 1 to 3600 seconds. Administrators only. The token limits for every app are under [AI and security](../control-panel/ai.md#token-limits). |
@@ -66,3 +67,9 @@ The app's AI cost over the last 30 days is on its **Overview** tab, with the cos
 ## Remove an app
 
 **Revoke app**, under **Remove the app**, revokes the app. Its identity stops reaching the platform at once, and everything it owns in Azure is permanently deleted after the number of days set under **Deprovisioning** (see [Reporting and retention](../control-panel/settings.md#reporting-and-retention)). Until then it can be restored.
+
+## Secrets
+
+The **Secrets** tab, titled **App secrets**, lists the app's secrets by name: *An app secret is a value such as an API key, written to the app's own Key Vault. The app reads it by name at runtime; the portal never shows the value again.* Under **Add a secret**, enter a name and a value, or choose a file, and save. Each secret can be deleted. To use a secret in the app, see [Connect an app to an API](connect-an-api.md#option-1-a-key-in-key-vault).
+
+The tab is shown to administrators and to people with **Runs it** on the app. Before the app's Key Vault is created, the tab shows *This app has no reachable secret store yet. Its own Key Vault is provisioned on deploy; once it is, integration secrets can be entered here.*

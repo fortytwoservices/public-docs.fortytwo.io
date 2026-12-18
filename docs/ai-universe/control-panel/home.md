@@ -88,6 +88,7 @@ Choose an app to open its page. **Open app** opens the app itself. When Studio i
 | **Access** | Who has access, and **Give someone access**. See [Access to an app](../apps/people.md). |
 | **Settings** | About the app, who can reach it, details for developers, and removing it. See [App settings](../apps/app-settings.md). |
 | **Build** | How to change the app, in the browser or in your own coding tool. When Studio is installed, it links to the app in Studio. See [Build](../apps/build.md). |
+| **Secrets** | The app's secrets, such as an API key for another system. See [Secrets](../apps/app-settings.md#secrets). |
 
 You see the tabs when you can manage the app. Otherwise the page says *You cannot manage this app. Ask its owner for access.*
 
