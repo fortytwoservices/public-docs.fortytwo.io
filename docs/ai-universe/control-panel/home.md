@@ -25,7 +25,7 @@ The control panel is organised around the apps you build. After sign-in it opens
 
 ## What Home shows
 
-The page asks *What do you want to build?* When your platform has [Studio](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio, which builds the app while you watch. **Open Studio**, under the box, opens Studio itself. The prompt box is shown to people who can create apps.
+The page asks *What do you want to build?* When your platform has [Studio](../apps/studio.md), you describe the app in your own words and choose **Build the app**. The description opens as a new draft in Studio, which builds the app while you watch. The prompt box is shown to people who can create apps.
 
 The prompt box has two buttons on its left:
 

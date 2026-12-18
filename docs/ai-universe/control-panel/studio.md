@@ -6,7 +6,7 @@ sidebarTitle: Coding agents
 
 # Coding agents
 
-**Administration** > **Coding agents** in the control panel, in the **Updates and add-ons** group, is for administrators. It has two sections:
+**Administration** > **Coding agents** in the control panel, in the **Updates and add-ons** group, is for administrators. It has two sections, both marked **Beta**:
 
 - **Studio**: *Studio builds apps with a coding agent in the browser, signed in through its own app registration.* AI Universe Studio is an optional part of the platform that you install from this page, without waiting for a release or running a deployment.
 - **External coding agents**: *Lets developers use Claude Code, Codex, Cursor and other coding agents on their own machines with the apps they have a role on. Studio is not affected.* See [External coding agents](#external-coding-agents).
