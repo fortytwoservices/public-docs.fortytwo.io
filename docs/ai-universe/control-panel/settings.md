@@ -233,7 +233,7 @@ Narrow the list with **Outcome** (**Everything**, **Allowed** or **Stopped**), *
 
 ## Add-ons
 
-An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed.
+An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed. When Azure rejects an add-on's deployment, the failed step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned.
 
 The card **AI Universe Studio** on this page is the previous Studio, which was set up per app; the **Build** tab no longer offers it. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
 
