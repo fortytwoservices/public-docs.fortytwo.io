@@ -26,6 +26,7 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Step | What it does |
 |-|-|
 | Check that no hosted app uses a host label Studio serves | Studio is served at `studio.<your app domain>`. The install stops here when a hosted app already uses the address `studio` or one that starts with `studio-preview`. |
+| Check that the subscription's Container Apps quotas allow Studio's environment and session pools | Studio runs in a Container Apps environment of its own, with two session pools. The install stops here, before anything is created, when your subscription's Container Apps quotas in Studio's region have too few free places for them. See [Container Apps quotas](#container-apps-quotas). |
 | Import the Studio images into your registry | Copies the Studio images and template of that version into your deployment's container registry. A version already there is not copied again. |
 | Create the Studio resource group | Creates `rg-<portal>-studio`, with your deployment's Azure tags and the tag `fortytwo-studio`. |
 | Create Studio's managed identity and give it image pull access | Creates `id-<portal>-studio`, allowed to pull the Studio images from your registry and nothing else. |
@@ -36,6 +37,19 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Route the Application Gateway to Studio | Routes Studio's address on your Application Gateway. |
 
 Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there.
+
+### Container Apps quotas
+
+Studio creates one Container Apps environment, `cae-studio`, and two session pools, `studio2sandbox` and `studio2sandboxdotnet`, in Studio's region, which is your deployment's region. Before anything is created, the install reads two Azure quotas for Container Apps in that region: **Managed Environment Count**, which needs 1 free place, and **Session Pools**, which needs 2.
+
+- When both quotas have enough free places, the step is **Done**.
+- When a quota is short, the install reads Studio's resource group. The environment `cae-studio` and the session pools `studio2sandbox` and `studio2sandboxdotnet` that are already there, for example after an install that failed at a later step, do not count, since the install updates them instead of creating them. An environment or session pool with any other name does not reduce what Studio needs.
+- When a quota is still short after that, the step is **Failed** and nothing is created. The text names each short quota, its usage and its limit, for example: `the subscription's Container Apps quotas in westeurope have too few free places for Studio: "Managed Environment Count" uses 2 of 2, and Studio requires 1 more. Nothing was installed. Raise these quotas for Container Apps in westeurope in the Azure portal under Quotas, or delete what the subscription no longer uses, then install again.`
+- When the quotas or Studio's resource group cannot be read, the step is **Skipped** with a warning, `the Container Apps quotas in <region> were not checked (<reason>), so the install continues`. A quota that cannot be read never stops the install.
+
+To raise a quota, open **Quotas** in the Azure portal, select **Container Apps**, filter on your subscription and Studio's region, and request a higher limit for **Managed Environment Count** or **Session Pools**. Or delete the environments and session pools the subscription no longer uses. Then choose **Install** again.
+
+Upgrade and repair use the environment and session pools Studio already has, so they do not run this check.
 
 ### The version list
 
@@ -69,7 +83,7 @@ An upgrade starts only when Studio is installed or the last upgrade failed. Afte
 
 ## Repair Studio
 
-Choose **Repair** when something Studio uses was changed or deleted outside the control panel, for example its federated credential or its access to your registry. The repair runs every install step again at the installed version, and writes back only what differs.
+Choose **Repair** when something Studio uses was changed or deleted outside the control panel, for example its federated credential or its access to your registry. The repair runs every install step again at the installed version, except the Container Apps quota check, and writes back only what differs.
 
 ## Remove Studio
 
@@ -159,4 +173,4 @@ Once your deployment runs a version with Studio, a new hosted app cannot use the
 
 ## Permissions
 
-Installing, upgrading, repairing and removing Studio need no Azure role or Entra permission beyond what the platform's identity already has to create and delete apps.
+Installing, upgrading, repairing and removing Studio need no Azure role or Entra permission beyond what the platform's identity already has to create and delete apps. The quota check reads the subscription's Container Apps usages and Studio's resource group, which that identity can already read.
