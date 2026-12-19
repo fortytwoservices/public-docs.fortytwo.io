@@ -97,7 +97,7 @@ Novi replaces the built-in Foundry agent `platform-agent`. After an upgrade, the
 | **GitHub App** | The GitHub App that publishes apps, with **Reconnect** and **Disconnect**. See [Connect GitHub](../get-started/connect-github.md). |
 | **Rate limit for new apps** | The requests allowed and the seconds in the window that a new app starts with. Each app's own limit is on its [Settings](../apps/app-settings.md) tab. |
 | **App creation** | **Creators may create their own apps. Administrators always can.** The same switch as **Builders can create apps**. |
-| **App database sizes** | The largest storage an app database may grow to. |
+| **App database sizes** | The PostgreSQL sizes an app's administrators may choose for its database, and the largest storage an app database may grow to. When Azure has no capacity for the default size, setup uses the next larger allowed Burstable size. See [When Azure does not create the app's database](../apps/create-an-app.md#when-azure-does-not-create-the-apps-database). |
 | **Who can use new apps** | A directory group given access to every app created from now on. |
 
 ### Alerts and tags
