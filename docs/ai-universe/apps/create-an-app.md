@@ -88,3 +88,11 @@ The app is running at its own address. **Get started** opens its **Build** tab. 
 ## When setup does not finish
 
 If a step fails, the app is marked **Stopped during setup** in **My apps**, and its page shows *This app's setup didn't finish* with **Repair**, or *This app isn't running yet* with **Finish setup**. Both pick up where setup stopped and build only what is missing; your code and repository stay as they are. Administrators can also start the retries for every stopped app from **Administration** > [Overview](../control-panel/settings.md#overview).
+
+### When Azure does not create the app's database
+
+An app that stores data needs its database before it can run. When Azure does not create the database server, setup stops at **Apply Azure infra** and the step shows the reason Azure returned. Nothing after that step runs.
+
+When Azure returns `SkuNotAvailable` for the database size, setup tries the next larger Burstable size that a platform admin allows under **App database sizes** in the [platform settings](../control-panel/settings.md#publishing-and-limits), in the same region and zone: Standard_B1ms is the default, then Standard_B2s, then Standard_B2ms. By default only Standard_B1ms is allowed, so setup deploys no larger size until an admin allows one. A larger size costs more each month, and the step shows which size was deployed. Setup never uses a General Purpose size in its place. A size chosen for the app itself is deployed as chosen, with no other size tried.
+
+To run the step again, choose **Retry the setup** in Studio, or **Finish setup** or **Repair infrastructure** on the app page.
