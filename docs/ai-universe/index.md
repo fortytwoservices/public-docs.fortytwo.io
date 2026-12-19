@@ -9,19 +9,19 @@ AI Universe gives your organisation one place to build, run and govern AI apps. 
 
 Everything runs in **your own Azure subscription and Entra tenant**. Fortytwo has no access to it. Your data, your prompts and your models never leave your cloud.
 
-![The control panel home page, with every app and its status at a glance](/screenshots/ai-universe/home.webp)
+![The control panel home page, where you describe the app you want to build](/screenshots/ai-universe/portal-home-build-prompt.webp)
 
 ## What you can do with it
 
 :::::cards{cols=2}
-::::card{title="Create an app in two minutes" icon="layout-grid" href="/ai-universe/apps/create-an-app/"}
-Name it and say what it is for. The platform sets up the code, the cloud resources, sign-in and an AI agent.
+::::card{title="Describe the app, watch it built" icon="wand-sparkles" href="/ai-universe/apps/studio/"}
+Say what the app should do. Studio builds it in a live preview, runs the full checks and sets up the code, the cloud resources, sign-in and an AI agent.
 ::::
 ::::card{title="Give every app an agent" icon="bot" href="/ai-universe/apps/agents/"}
 Brief it like a new colleague, choose its model and decide what it may do. Try it before your people do.
 ::::
 ::::card{title="Teach your coding assistants" icon="book-open" href="/ai-universe/apps/wisdom/"}
-Wisdom is your house rules for AI coding assistants. Write it once and every app picks it up.
+Build rules are your house rules for AI coding assistants. Write a rule once and every app it applies to receives it.
 ::::
 ::::card{title="Stay in control" icon="shield-check" href="/ai-universe/governance/security-and-data/"}
 Safety rules on every question and reply, one switch to pause all AI, cost per app and an audit trail for the EU AI Act.

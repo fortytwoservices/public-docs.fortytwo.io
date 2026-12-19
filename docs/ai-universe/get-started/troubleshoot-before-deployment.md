@@ -44,7 +44,7 @@ In handoff mode:
 - You install as subscription Owner. You must own the platform app registration, which the installer creates or adopts as `ai-universe-platform-<platform name>`.
 - Every Entra grant the run cannot make is recorded as owed rather than stopping the install.
 - At the end, the installer writes and prints `entra-admin-handoff.sh`. An Entra administrator runs it to finish.
-- The control panel, Support and Wisdom work straight away. The home page shows **Entra admin action owed** with the same script under **Script for the Entra admin**. Creating apps stays off until the grants exist, and turns on by itself within about ten minutes after that. **Check again now** checks at once.
+- The control panel, Support and Build rules work straight away. The home page shows **Entra admin action owed** with the same script under **Script for the Entra admin**. Creating apps stays off until the grants exist, and turns on by itself within about ten minutes after that. **Check again now** checks at once.
 
 If your login cannot create app registrations at all, the run stops and prints the commands an Entra administrator (Application Administrator, Cloud Application Administrator or Global Administrator) runs to create the app and make you its owner. Then run your install command again with `--entra-app-id <application (client) id>` added to the end, using the ID it printed.
 
@@ -70,7 +70,7 @@ Then [resume the install](troubleshoot-install.md#resume-the-install).
 
 ## The preflight check fails
 
-Before it deploys the platform, the installer checks that PostgreSQL and the AI model are available in the region and runs a dry run of the deployment. A failed check stops the run with `Preflight failed`.
+Before it deploys the platform, the installer checks that PostgreSQL and the AI model are available in the region, reads the quota the subscription has left for the model, and runs a dry run of the deployment. A failed check stops the run with `Preflight failed`.
 
 What to do depends on the check. When the fix is in your subscription, fix it, then [resume the install](troubleshoot-install.md#resume-the-install). Nothing needs to be deleted. When the fix is another region, the region is recorded, so a resume cannot change it, even though the installer says no delete is needed. This requires an uninstall and a new install in a different region. See [Start again](troubleshoot-install.md#start-again).
 
@@ -80,6 +80,8 @@ What to do depends on the check. When the fix is in your subscription, fix it, t
 | `could not list Postgres Flexible Server SKUs in …` | Check that you are signed in, that the subscription can use the region, and that the `Microsoft.DBforPostgreSQL` resource provider is registered. |
 | `region … offers no Postgres server version to this subscription` | This requires an uninstall and a new install in a different region. See [Start again](troubleshoot-install.md#start-again). |
 | `model … is not offered in this region`, `model … is in-region but not under SKU GlobalStandard`, or `… not GenerallyAvailable` | The model the platform deploys is not available in this region, and it cannot be changed. This requires an uninstall and a new install in a different region. See [Start again](troubleshoot-install.md#start-again). The other models the message lists cannot be used instead. |
+| `this subscription uses all …K tokens per minute of its GlobalStandard quota for gpt-6-luna in …` | Other deployments of the model in this subscription use all of its quota in the region. Lower the capacity of one of them, or raise the quota in the Azure portal under **Quotas** > **Azure AI Foundry**, then [resume the install](troubleshoot-install.md#resume-the-install). |
+| `the model deployments of this installation could not be read` | The installer could not read the models it deployed before, so it cannot tell which capacity to keep. Check that you are signed in with access to the resource group, then [resume the install](troubleshoot-install.md#resume-the-install). |
 | `what-if reported errors` | The dry run found a problem with the deployment. The errors are listed above the message. Fix them, then [resume the install](troubleshoot-install.md#resume-the-install). |
 
 ## The certificate authority is blocked

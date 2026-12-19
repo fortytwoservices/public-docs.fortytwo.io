@@ -29,19 +29,21 @@ The app sends a key or password that the other system issued. The key is stored 
 ::::steps
 ### Store the key
 
-1. Open the app, choose the **Settings** tab, then **Keys & passwords**.
+1. Open the app and choose the **Secrets** tab. It is shown to administrators and to people with **Runs it** on the app.
 2. Enter a name, for example `crm-api-key`. A name has 1 to 63 characters: lowercase letters, digits and `-`, starting and ending with a letter or digit.
-3. Enter the value, or choose a file for a certificate or private key, and save.
+3. Enter the value, or choose a `.pem`, `.crt`, `.cer`, `.key` or `.p8` file for a certificate or private key, and save.
 
 The value is written to the app's Key Vault and is never shown again. Save the same name again to replace it.
 
 ### Read the key in the app
 
+The **Secrets** tab shows the call that reads a secret in the app's code. In a Web app or Empty app it is `getSecret(name)`:
+
 ```ts
 import { getSecret } from '@fortytwoservices/ai-universe-galaxy-runtime';
 
 const key = await getSecret('crm-api-key');
-if (key === null) throw new Error('crm-api-key is not set in Keys & passwords');
+if (key === null) throw new Error('crm-api-key is not set in Secrets');
 
 const res = await fetch('https://api.example.com/v1/customers', {
   headers: { authorization: `Bearer ${key}` },
@@ -49,6 +51,7 @@ const res = await fetch('https://api.example.com/v1/customers', {
 ```
 
 - `getSecret` returns `null` when no secret has that name.
+- In a .NET web portal app, the call is `IAppSecrets.GetSecretAsync(name)` from the package `FortytwoAIUniverse.App.Runtime`. It returns a read result, which states whether the secret was found.
 - The app keeps a value for up to 5 minutes, so a replaced key is used within 5 minutes.
 - Send the key the way the vendor's documentation specifies: as a bearer token, in a header such as `x-api-key`, or in the API's own OAuth client-credentials request.
 
@@ -83,11 +86,11 @@ If the API takes a key and cannot check Entra tokens, place a gateway in front o
 
 ### Assign the permissions to the app
 
-1. Open the app's **Settings** tab, then **API assignments**, and choose **Add an assignment**.
+1. Open the app's **Settings** tab, open **Advanced**, choose **Change** next to **API assignments**, and choose **Add an assignment**.
 2. Search for the API's enterprise app by name, choose **Show permissions**, select the roles or scopes the app needs and choose **Assign**.
 3. A tenant admin chooses **Grant consent in Entra** and grants admin consent. See Microsoft's [Grant tenant-wide admin consent to an application](https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent).
 
-The section shows **Granted** once Entra has the consent. [API assignments](../control-panel/api-assignments.md) describes each step and each consent state.
+The assignment shows **Granted** once Entra has the consent. [API assignments](../control-panel/api-assignments.md) describes each step and each consent state.
 
 ### Call the API from the app
 
@@ -118,7 +121,7 @@ The API's enterprise app in the Entra admin center controls which apps get a tok
 | stop every token for the API at once | set **Enabled for users to sign-in?** to **No**. See [Disable user sign-in for application](https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal). |
 | block the calling app by location or risk | a Conditional Access policy for workload identities, which requires Workload Identities Premium. See [Conditional Access for workload identities](https://learn.microsoft.com/entra/identity/conditional-access/workload-identity). |
 | see each token issued to the app | the service principal sign-in logs. |
-| take a permission away from one app | **Remove** in the app's **API assignments** section. |
+| take a permission away from one app | **Remove** in the app's **API assignments** row under **Settings** > **Advanced**. |
 
 ## Option 3: another app's API
 
@@ -127,7 +130,7 @@ One app exposes an API, and another app on the same platform calls it. For examp
 ::::steps
 ### The called app exposes a role or scope
 
-In the called app, open **Settings** and then **API**, and add a role or scope, for example the app role `Organisations.Read`. See [An app's API](app-api.md).
+In the called app, open **Settings**, then **Advanced** > **API permissions**, and add a role or scope, for example the app role `Organisations.Read`. See [An app's API](app-api.md).
 
 ### The called app serves the route
 
@@ -153,7 +156,7 @@ Add `masterDataApi` to `MODULE_APIS` in `server/modules/registry.ts`.
 
 ### Assign the role to the calling app
 
-In the calling app, open **Settings** and then **API assignments**, and assign the role. The called app is listed with a **Galaxy** badge. When the role shows **Not granted**, a tenant admin grants consent with **Grant consent in Entra**.
+In the calling app, open **Settings**, then **Advanced** > **API assignments**, and assign the role. The connection is then drawn under **Administration** > [App connections](../control-panel/settings.md#app-connections). The called app is listed with a **Galaxy** badge. When the role shows **Not granted**, a tenant admin grants consent with **Grant consent in Entra**.
 
 ### Call through the platform gateway
 
@@ -170,7 +173,7 @@ const res = await fetch(
 ```
 
 - `<called app name>` is the first part of the called app's address: `masterdata` for `masterdata.apps.example.com`.
-- `<called app client id>` is the client id in the called app's **API** section, in its identifier URI.
+- `<called app client id>` is the client id in the called app's **API permissions** row under **Settings** > **Advanced**, in its identifier URI.
 - The gateway rejects a token from another tenant or for another app with `401`, and a caller outside the called app's network rules with `403`. It then forwards the request to the called app, which checks the role or scope.
 ::::
 

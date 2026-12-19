@@ -13,7 +13,7 @@ copy, and reads them from Entra each time you open the section.
 
 ## Open the API section
 
-Open the app, choose the **Settings** tab, then **API**.
+Open the app, choose the **Settings** tab, open **Advanced**, and choose **Change** next to **API permissions**.
 
 ## What the section shows
 

@@ -7,7 +7,7 @@ icon: life-buoy
 
 ## In the control panel
 
-**Settings**, **Support** shows what the platform reports about itself. It has three tabs:
+**Administration** > **Support** shows what the platform reports about itself. **Help** in the account menu opens it too. It has three tabs:
 
 | Tab | What it is for |
 |-|-|
@@ -15,14 +15,14 @@ icon: life-buoy
 | **Repair actions** | Fixes the platform suggests when a check fails. Preview each one, then approve it before it runs. Repairs run with an identity that can only read and start the platform's own jobs. |
 | **Logs for Fortytwo** | A support bundle you can send to Fortytwo. |
 
-![Settings, Support](/screenshots/ai-universe/settings-support.webp)
+![Administration, Support](/screenshots/ai-universe/settings-support.webp)
 
 ## Contact Fortytwo
 
 Contact your Fortytwo representative, or reach us through [fortytwo.io](https://www.fortytwo.io). Include:
 
 - the control panel address
-- the platform version, from **Settings**, **Platform version**
+- the platform version, from **Administration** > **Version and health**
 - what you did, what you expected and what happened
 - the support bundle from **Logs for Fortytwo**
 - if an install failed, the output of `fortytwo-setup --diagnose -g <resource group>`

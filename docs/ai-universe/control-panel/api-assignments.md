@@ -16,16 +16,16 @@ The enterprise app can be Microsoft Graph, another app on the platform, your own
 
 Both places are shown to platform admins only.
 
-- **Settings > API assignments** in the control panel, in the **Platform** group. The page lists every permission assigned to the apps in the deployment.
-- **Settings > API assignments** in an app. Open the app, choose the **Settings** tab, then **API assignments**. The section lists the assignments of that app.
+- **Administration** > **App connections**. The page draws *Who can use whom* and lists each connection with its **Permissions** and **Admin consent**. **Manage** on a connection, or **New connection**, opens **API permissions**, the page that lists every permission assigned to the apps in the deployment.
+- The app's **Settings** tab. Open the app, choose **Settings**, open **Advanced**, then choose **Change** next to **API assignments**. The section lists the assignments of that app.
 
 ### Every app
 
-The **API assignments** page lists one card for each app that has an assignment. A card is collapsed when the page opens. Its header shows:
+The **API permissions** page lists one card for each app that has an assignment, under the heading **API assignments**. A card is collapsed when the page opens. Its header shows:
 
 - the app name, with the number of assigned permissions and enterprise apps, and how many permissions are **Not granted**;
 - **Grant consent in Entra**, when at least one permission of the app is **Not granted**;
-- **Settings**, which opens the **API assignments** section of that app.
+- **Settings**, which opens the app's **Settings** tab.
 
 Choose the app name to expand the card. It lists each enterprise app with its **Remove** button, and under it each assigned permission with its value (such as `User.Read`), its display name, its **Kind** and its **Consent**, as described below. An enterprise app that is another app on the platform is shown with that app's name and a **Galaxy** badge.
 
@@ -52,8 +52,8 @@ When the platform cannot read the assignments from Entra, the section says why. 
 
 ## Assign permissions
 
-1. Choose **Add an assignment**, in the app's section or on the **API assignments** page.
-2. On the **API assignments** page, select the app first and choose **Next**. An app without an Entra app registration shows **No Entra app registration** and cannot be selected.
+1. Choose **Add an assignment**, in the app's section or on the **API permissions** page.
+2. On the **API permissions** page, select the app first and choose **Next**. An app without an Entra app registration shows **No Entra app registration** and cannot be selected.
 3. Search the enterprise apps by a word of the display name: `Graph` finds `Microsoft Graph`. With no search text, Microsoft Graph is listed first. The list shows only enterprise apps that expose at least one permission, each with its publisher and the number of delegated and application permissions. The platform reads at most the first 500 enterprise apps in Entra; when Entra has more, the dialog says so, and a longer search narrows the list.
 4. Choose **Show permissions** on the enterprise app. The dialog lists every permission of the enterprise app. Filter the list by value or display name, for example `User.Read`, and by kind with **All**, **Delegated** or **Application**. Permissions marked **Admin consent** need consent from a tenant admin before they work. **Open in Entra** opens the enterprise app in Entra.
 5. Select the permissions the app needs and choose **Assign**. One Assign adds at most 50 permissions.
@@ -83,7 +83,7 @@ The control panel reads the consent state again each time the page or the sectio
 
 ## Remove an assignment
 
-Choose **Remove** on the enterprise app in the app's **API assignments** section, or on the enterprise app in an app's card on the **API assignments** page, and confirm. Removing an assignment takes every permission on that enterprise app away from the app. To keep some of them, remove the assignment and assign those permissions again.
+Choose **Remove** on the enterprise app in the app's **API assignments** section, or on the enterprise app in an app's card on the **API permissions** page, and confirm. Removing an assignment takes every permission on that enterprise app away from the app. To keep some of them, remove the assignment and assign those permissions again.
 
 - The platform deletes the app role assignments it can delete, before it changes the required permissions.
 - The platform removes the enterprise app's scopes and roles from the required permissions of the app's registration.
