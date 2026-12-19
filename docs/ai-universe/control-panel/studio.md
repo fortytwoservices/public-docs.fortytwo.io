@@ -36,7 +36,9 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Add Studio's address to its app registration | Adds Studio's address as a sign-in redirect address. |
 | Route the Application Gateway to Studio | Routes Studio's address on your Application Gateway. |
 
-Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there.
+Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there. When Azure rejects the Studio deployment, the step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned, with its error codes and message, up to five lines. The same holds for a repair and an upgrade.
+
+On a first install, Entra can take a few minutes to make Studio's new managed identity known everywhere. The step **Give Studio's managed identity the galaxy.call role on the platform API** then tries again for up to about 3 minutes. When Entra still returns the identity as not found, the step fails with `the galaxy.call app role was not assigned to Studio's managed identity <principal id>, because Entra returned the identity as not found for 185 seconds (<reason>). Try again to continue.` Choose **Try again**.
 
 ### Container Apps quotas
 
@@ -160,10 +162,12 @@ On a platform version without the setting, the section shows *This kernel versio
 
 ### The AI Universe skill
 
-While the switch is on, the section shows **AI Universe skill** under the sign-in values: *Copy this skill into your coding agent once. It contains this platform's sign-in and the requests that create an app, follow its setup and clone it.*
+While the switch is on, the section shows the AI Universe skill under the sign-in values, with *Add it once, in each coding agent you use.*
 
 - **Copy skill** copies the skill, and **Download SKILL.md** saves it as a file.
-- **Coding agent** selects **Claude Code**, **Codex** or **Cursor and others**, and shows how to install the skill in it, with the commands for **macOS and Linux** and for **Windows PowerShell**.
+- **Install commands**, closed until you open it, selects **Claude Code**, **Codex** or **Cursor and others**, and shows how to install the skill in it, with the commands for **macOS and Linux** and for **Windows PowerShell**.
+
+The skill dialog on Home and the first step of an app's **Build** tab show the same buttons and **Install commands**.
 
 The skill contains this deployment's API address, tenant id, client id and scope, and the steps a coding agent follows to sign a person in, list their apps and the templates, create an app once the person confirms its name, follow its setup and clone its repository. It contains no token or secret. While the switch is off, or the sign-in cannot be read, the section shows the same text as above in place of the skill. See [From Claude Code or Codex, without the portal](../apps/build.md#from-claude-code-or-codex-without-the-portal).
 

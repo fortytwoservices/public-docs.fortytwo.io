@@ -49,6 +49,40 @@ An open upgrade holds the deploy job, so while it is open, later upgrades and ch
 Closing undoes nothing: whatever the upgrade already deployed stays deployed. The platform refuses to close it while a deploy or a database update is still running, or while it cannot tell whether one is.
 :::
 
+## Admin actions
+
+Some permission changes cannot be made by the platform's own identity. The plan lists them under **Admin actions**, each with its title, who must run it, the command to run and a second command that records it as done. While the plan lists an admin action, the plan shows **Waiting for an administrator** and cannot be approved.
+
+::::steps
+### Run the command
+
+Copy the command from the plan and run it in Azure Cloud Shell (Bash), signed in as the administrator the plan names under *Must be done by*. The plan fills in your subscription, resource group, portal name and the platform identity.
+
+### Record it as done
+
+Run the second command the plan shows under *Then record it as done:*. It adds a tag to your deployment's resource group:
+
+```bash
+az tag update --resource-id /subscriptions/<subscription id>/resourceGroups/<resource group> --operation Merge --tags fortytwo-admin-action:<id>=done
+```
+
+### Generate the plan again
+
+Choose **Review plan** again. An action recorded as done is no longer listed.
+::::
+
+Record an action as done only after its command succeeded. The tag only removes the action from the plan; it grants nothing.
+
+This release lists these admin actions, by id. Until each is recorded as done, the upgrade cannot be approved:
+
+| Id | What it grants | What fails without it |
+|-|-|-|
+| `galaxy-vault-secrets-role` | Creates the custom role `Fortytwo Galaxy Vault Secrets (<portal name>)`, which lists, writes, deletes and recovers the secrets in an app's key vault and reads no secret value, and lets the platform identity assign it on each app's key vault. | The platform identity cannot list, write, delete or recover the secrets in an app's key vault. |
+| `galaxy-provisioner-writes-studio-registry-tokens` | On a deployment with the custom role `Fortytwo Galaxy Provisioner (<portal name>)`, adds to that role the right to write the registry scope map and token a Studio install writes, and to generate their passwords. | The platform identity cannot write that scope map and token, so a Studio install fails. |
+| `platform-identity-assigns-session-executor` | Lets the platform identity assign the Azure role **Azure ContainerApps Session Executor**, which Studio's template gives Studio's managed identity on its session pools. | The platform identity cannot assign that role, so Azure rejects the Studio deployment that assigns it. |
+
+`galaxy-provisioner-writes-studio-registry-tokens` applies only to a deployment that uses the custom Fortytwo Galaxy Provisioner role. On a deployment with Azure's built-in roles, the **Upgrade** page does not list it, and its command prints that the deployment has no such role, changes nothing and ends without an error. When the page cannot read whether the role exists, it lists the action.
+
 ## Prepare v2026.11.3 for the release with Studio
 
 The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. Fortytwo sends you a script, `prepare-studio-upgrade.sh`, that makes them before you upgrade. Run it once on a deployment that runs v2026.11.3 or later.
