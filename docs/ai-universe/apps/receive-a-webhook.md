@@ -15,7 +15,7 @@ POST https://<app host>/_app/webhooks/<name>
 This is the only path of an app that needs no sign-in. The app accepts a call there only when the service has signed it with a secret that the app and the service share. A call with a missing or wrong signature is rejected before any of the app's code runs.
 
 :::note
-Webhooks are available in .NET web portal apps. An app created before webhooks were added receives the path after **Repair infrastructure** on its app page.
+Webhooks are available in .NET web portal apps on a version of the `FortytwoAIUniverse.App.Runtime` package that serves them. An app created before webhooks were added requires two changes: update that package and redeploy the app, and choose **Repair infrastructure** on its app page. The repair opens the path; it does not update the package.
 :::
 
 ::::steps
