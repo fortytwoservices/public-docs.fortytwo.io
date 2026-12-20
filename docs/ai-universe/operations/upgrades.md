@@ -97,13 +97,13 @@ The release that adds the new AI Universe Studio needs changes that the upgrade 
 Run it in Azure Cloud Shell (Bash). Without `--check` the account must be **Owner** of the subscription. Global Administrator is not enough. Download the zip, verify it, and unzip it:
 
 ```bash
-mkdir prepare-studio-upgrade && cd prepare-studio-upgrade &&
+mkdir -p prepare-studio-upgrade && cd prepare-studio-upgrade &&
   curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip &&
   echo "4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410  prepare-studio-upgrade.zip" | sha256sum --check &&
-  unzip prepare-studio-upgrade.zip
+  unzip -o prepare-studio-upgrade.zip
 ```
 
-The commands run in a new folder and stop at the first failure. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, then the script itself, which starts only when `--check` succeeds:
+The commands run in their own folder, can be repeated after a failure, and stop at the first failure. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, then the script itself, which starts only when `--check` succeeds:
 
 ```bash
 bash prepare-studio-upgrade.sh --check &&
