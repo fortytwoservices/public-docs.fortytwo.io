@@ -55,14 +55,12 @@ Enter `https://<app host>/_app/webhooks/docuseal` as the webhook URL in the exte
 | The secret is not saved, or Key Vault cannot be read | `503` |
 | A body larger than the app's request limit | `413` |
 | More than 300 calls a minute from one address, counted on each replica of the app | `429` |
-| 16 webhook calls already in progress on the same replica | `429` |
 
 The app logs each rejected call with the webhook name and the reason, never the body or the signature. A service that retries a call that returned an error, such as DocuSeal, delivers the event once the secret is saved.
 
 ## What to check
 
 - **Network access.** If the app or the platform allows only some IP ranges under [Network and access](../control-panel/settings.md#network-and-access), add the external service's outgoing IP addresses, or its calls are blocked before they reach the app.
-- **The same event twice, late or out of order.** A sender can deliver an event twice, late or out of order, and the platform detects none of these. Write the handler so that running it again, or after a newer event, leaves the same stored state. No timestamp comparison is required when the handler treats the call as a signal that a resource changed, reads the resource's current state from the sender's API, and writes that state. Run the read and the write for one resource one at a time across every replica of the app, with a database row lock held for the read and the write or a shared queue partitioned by resource, so two signals for the same resource cannot interleave. A lock inside the app process covers one replica only. When the sender has no API to read from, use the event's own version or sequence number if the signed body contains one; a timestamp alone does not order two changes made in the same instant. A delivery id header, such as `X-GitHub-Delivery`, is useful in logs and does not order events.
-- **A sender that does not retry.** After a `429` or `503`, a sender that does not retry delivers the event only when it is sent again. GitHub does not retry: redeliver a failed delivery from the webhook's **Recent Deliveries** in GitHub, or through GitHub's API.
+- **Repeated, late or reordered events.** A sender can deliver the same event more than once, late, or in another order than the events occurred. The platform detects none of these. Write the handler so that a second run with the same body changes no stored state. When the order of events matters, read the resource's current state from the sender's API and store that, not the state in the body. After a `429` or `503` the event is stored only when the sender delivers it again; GitHub does not retry and redelivers from the webhook's **Recent Deliveries**.
 - **Answer quickly.** Return a response within a few seconds and do slow work afterwards, because the service stops waiting for the call.
 - **Rotate the secret** by creating a new one in the external service and saving it under the same name in **Secrets**. The app reads the new value within 5 minutes.
