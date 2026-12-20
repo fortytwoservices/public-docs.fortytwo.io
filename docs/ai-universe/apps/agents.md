@@ -45,6 +45,27 @@ The **Ask** button at the top of an app built from the platform's templates open
 
 A question asked in an app may run for up to 220 seconds. In **Try it** the limit is 120 seconds. When a question reaches the limit, the app states that it did not respond in time. Asking again starts a new run; it does not continue the old one.
 
+### Run an agent from the app's server code
+
+A .NET app runs an agent from its own server code, such as an endpoint or a background job that reads meeting transcripts, through `IAgentRuns` in `Fortytwo.AIUniverse.App.Runtime`. The run is sent through the AI gateway with the app's own identity, with no signed-in user and no model key.
+
+```csharp
+var result = await agentRuns.RunAsync("meeting-notes", transcript, cancellationToken);
+if (result is AgentRunCompleted completed)
+{
+    Save(completed.Text);
+}
+```
+
+| Result | When |
+|-|-|
+| `AgentRunCompleted` | The run ended. `Text` is the reply. |
+| `AgentRunPaused` | AI is paused for the platform. No run started, or the run was stopped. |
+| `AgentRunRejected` | The gateway rejected the run, for example at the app's call rate limit. |
+| `AgentRunUnavailable` | The gateway could not be reached, could not check whether AI is paused, or failed. Running it again starts a new run. |
+
+The input is up to 1,500,000 characters from server code, and up to 16,000 characters from a page in the browser. From server code the request is also at most 2,000 KB: characters outside ASCII take 2 to 4 bytes each, so a long input in such characters reaches that limit first. The same safety rules, model choice and 220-second limit apply as to a question asked in the app.
+
 ## Model and agents
 
 **Model and agents** opens two more rows:
