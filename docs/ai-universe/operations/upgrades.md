@@ -87,7 +87,7 @@ This release lists these admin actions, by id. Until each is recorded as done, t
 
 The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. The script `prepare-studio-upgrade.sh` makes them before you upgrade.
 
-[Download prepare-studio-upgrade.zip](./prepare-studio-upgrade.zip). It is for upgrading from v2026.11.3 to the latest release. A deployment that already runs a later version needs no preparation. The script makes only the changes that Studio needs. It does not upgrade the deployment: you start the upgrade from the **Upgrade** page as usual, after the script. Run the script once on a deployment that runs v2026.11.3.
+[Download prepare-studio-upgrade.zip](./prepare-studio-upgrade.zip). It is for upgrading from v2026.11.3 to the latest release. A deployment that already runs a later version needs no preparation. The script makes only the changes that Studio needs. It does not upgrade the deployment: you start the upgrade under **Settings**, **Platform version**, after the script. Run the script once on a deployment that runs v2026.11.3.
 
 | File | SHA-256 |
 |-|-|
