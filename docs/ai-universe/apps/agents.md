@@ -64,7 +64,7 @@ if (result is AgentRunCompleted completed)
 | `AgentRunRejected` | The gateway rejected the run, for example at the app's call rate limit. |
 | `AgentRunUnavailable` | The gateway could not be reached, could not check whether AI is paused, or failed. Running it again starts a new run. |
 
-The input is up to 1,500,000 characters from server code, and up to 16,000 characters from a page in the browser. The same safety rules, model choice and 220-second limit apply as to a question asked in the app.
+The input is up to 1,500,000 characters from server code, and up to 16,000 characters from a page in the browser. From server code the request is also at most about 4.5 MB: characters outside ASCII take 2 to 4 bytes each, so a long input in such characters reaches that limit first. The same safety rules, model choice and 220-second limit apply as to a question asked in the app.
 
 ## Model and agents
 
