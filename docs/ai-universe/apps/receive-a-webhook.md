@@ -54,13 +54,13 @@ Enter `https://<app host>/_app/webhooks/docuseal` as the webhook URL in the exte
 | No signature, a wrong signature, or a timestamp outside the tolerance | `401` |
 | The secret is not saved, or Key Vault cannot be read | `503` |
 | A body larger than the app's request limit | `413` |
-| More than 300 calls a minute from one address | `429` |
+| More than 300 calls a minute from one address, counted on each replica of the app | `429` |
 
 The app logs each rejected call with the webhook name and the reason, never the body or the signature. A service that retries a call that returned an error, such as DocuSeal, delivers the event once the secret is saved.
 
 ## What to check
 
 - **Network access.** If the app or the platform allows only some IP ranges under [Network and access](../control-panel/settings.md#network-and-access), add the external service's outgoing IP addresses, or its calls are blocked before they reach the app.
-- **The same event twice.** A service such as DocuSeal retries a call that returned an error, so the app can receive the same event more than once. The app's code stores a key from the signed body, such as the event's id, and skips an event it has already handled. Do not use an unsigned header as the key. GitHub does not retry a failed call; redeliver it from the webhook's **Recent Deliveries** in GitHub.
+- **The same event twice.** A service such as DocuSeal retries a call that returned an error, so the app can receive the same event more than once. The app's code stores the event's id from the signed body, or a delivery id header that the signature covers, and skips an event it has already handled. Do not use an unsigned header as the key. When the body has no event id, as in a GitHub `issues` event, a resource id is not an event id: write the resource's current state from the payload, so that handling the same event twice gives the same result. GitHub does not retry a failed call; redeliver it from the webhook's **Recent Deliveries** in GitHub.
 - **Answer quickly.** Return a response within a few seconds and do slow work afterwards, because the service stops waiting for the call.
 - **Rotate the secret** by creating a new one in the external service and saving it under the same name in **Secrets**. The app reads the new value within 5 minutes.
