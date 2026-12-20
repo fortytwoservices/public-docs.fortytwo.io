@@ -87,7 +87,7 @@ This release lists these admin actions, by id. Until each is recorded as done, t
 
 The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. The script `prepare-studio-upgrade.sh` makes them before you upgrade.
 
-[Download prepare-studio-upgrade.zip](./prepare-studio-upgrade.zip). It is for upgrading from v2026.11.3 to the latest release. A deployment that already runs a later version needs no preparation. Run the script once on a deployment that runs v2026.11.3.
+[Download prepare-studio-upgrade.zip](./prepare-studio-upgrade.zip). It is for upgrading from v2026.11.3 to the latest release. A deployment that already runs a later version needs no preparation. The script makes only the changes that Studio needs. It does not upgrade the deployment: you start the upgrade from the **Upgrade** page as usual, after the script. Run the script once on a deployment that runs v2026.11.3.
 
 | File | SHA-256 |
 |-|-|
@@ -110,7 +110,7 @@ bash prepare-studio-upgrade.sh --check &&
   bash prepare-studio-upgrade.sh
 ```
 
-`--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`. `--subscription` and `--resource-group` select the subscription and the resource group when the account has access to several installations.
+`--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`. `--subscription` and `--resource-group` select the subscription and the resource group when the account has access to several installations. Pass the same options to the `--check` run and to the run that changes, so both read the same deployment.
 
 The script:
 
