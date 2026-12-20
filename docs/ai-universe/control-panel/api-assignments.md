@@ -104,8 +104,6 @@ Each assignment writes a skill into the app's own guidance, so the coding agent 
 
 The skill also tells the agent to send the token as `Authorization: Bearer <token>`, and that while a delegated permission has no admin consent, `getAccessToken` throws `AccessTokenError` with `failure` `rejected` and `ForUserAsync` throws `EntraTokenException` with `Failure` `Rejected` and `EntraError` `consent_required`.
 
-When a permission needs a step outside the control panel, the skill ends with **Steps outside the admin portal**. Today that is one step: Microsoft Graph application permissions for online meetings and virtual events (`OnlineMeetings.*`, `OnlineMeetingTranscript.*`, `OnlineMeetingRecording.*`, `OnlineMeetingArtifact.*`, `VirtualEvent.*`) return `Forbidden` with `No application access policy found for this app` until an administrator creates a Teams application access policy for the app's client id with `New-CsApplicationAccessPolicy` and grants it with `Grant-CsApplicationAccessPolicy`, to each user or to the whole tenant with `-Global`. A policy change takes up to 30 minutes to apply. See Microsoft's [Allow applications to access online meetings on behalf of a user](https://learn.microsoft.com/graph/cloud-communication-online-meeting-application-access-policy).
-
 - Assigning more permissions of the same enterprise app rewrites the same skill with the whole list. An edit made to the skill's text in the app's guidance is replaced by the next assignment; topics added to it are kept.
 - Removing the assignment deletes the skill.
 - Assignments made before this version have no skill. Assign one of the permissions again, even one the app already has, and the skill is written.
