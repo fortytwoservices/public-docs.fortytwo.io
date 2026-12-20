@@ -107,6 +107,11 @@ The commands run in their own folder, can be repeated after a failure, and stop 
 
 ```bash
 bash prepare-studio-upgrade.sh --check
+```
+
+Then run the script, which prints the same list and changes nothing until you type `yes`:
+
+```bash
 bash prepare-studio-upgrade.sh
 ```
 
