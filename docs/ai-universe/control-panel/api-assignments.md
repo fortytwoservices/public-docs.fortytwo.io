@@ -112,7 +112,10 @@ The assignment succeeds even when the skill is not written, for example when the
 
 ## Call the API from the app
 
-The app's server code gets a token with `getAccessToken` from the platform runtime package `@fortytwoservices/ai-universe-galaxy-runtime`, and calls the API with it. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
+The app's server code gets a token from the platform runtime package and calls the API with it: `getAccessToken` from `@fortytwoservices/ai-universe-galaxy-runtime` in a Web app or Empty app, `IEntraTokens` from `FortytwoAIUniverse.App.Runtime` in a .NET web portal app. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
+
+::::tabs
+:::tab[TypeScript]
 
 ```ts
 import { getAccessToken } from '@fortytwoservices/ai-universe-galaxy-runtime';
@@ -143,11 +146,38 @@ Client.init({
 });
 ```
 
-When no token is issued, `getAccessToken` throws an `AccessTokenError`. Its `failure` says why:
+:::
+:::tab[.NET]
+
+Inject `IEntraTokens` into the endpoint or class that calls the API.
+
+```csharp
+using System.Net.Http.Headers;
+using Fortytwo.AIUniverse.App.Runtime;
+
+// As the app itself, with its application permissions.
+var app = await tokens.ForAppAsync(["https://graph.microsoft.com/.default"], cancellationToken);
+using var users = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
+users.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+
+// As the signed-in user, with delegated permissions, inside an endpoint.
+var user = await tokens.ForUserAsync(httpContext, ["https://graph.microsoft.com/User.Read"], cancellationToken);
+using var me = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
+me.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
+```
+
+- `ForAppAsync` returns an app-only token with the app's application permissions.
+- `ForUserAsync` returns a token for the user signed in on the request in `httpContext`, with the app's delegated permissions.
+- The result contains `Token` and `ExpiresOn`. The runtime caches a user's token until shortly before it expires.
+
+:::
+::::
+
+When no token is issued, `getAccessToken` throws an `AccessTokenError` and `IEntraTokens` throws an `EntraTokenException`. Its `failure` (`Failure` in .NET: `NoAppRegistration`, `NotSignedIn`, `Rejected`, `Unavailable`) says why:
 
 | `failure` | Meaning |
 |-|-|
 | `no-app-registration` | The app has no Entra app registration configured. The platform configures one for every deployed app. |
-| `not-signed-in` | `as` was given, but `req` carries no signed-in user. |
+| `not-signed-in` | `as` was given (or `ForUserAsync` was called), but the request carries no signed-in user. |
 | `rejected` | Entra refused the token. The message holds Entra's error code. A permission that is assigned but **Not granted** gives this error. |
 | `unavailable` | Entra did not answer, or answered with an error. Get the token again. |
