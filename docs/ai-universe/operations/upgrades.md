@@ -97,16 +97,17 @@ The release that adds the new AI Universe Studio needs changes that the upgrade 
 Run it in Azure Cloud Shell (Bash). Without `--check` the account must be **Owner** of the subscription. Global Administrator is not enough. Download the zip, verify it, and unzip it:
 
 ```bash
-curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip
-echo "4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410  prepare-studio-upgrade.zip" | sha256sum --check
-unzip prepare-studio-upgrade.zip
+mkdir prepare-studio-upgrade && cd prepare-studio-upgrade &&
+  curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip &&
+  echo "4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410  prepare-studio-upgrade.zip" | sha256sum --check &&
+  unzip prepare-studio-upgrade.zip
 ```
 
-`sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. Run `--check` first, then the script itself:
+The commands run in a new folder and stop at the first failure. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, then the script itself, which starts only when `--check` succeeds:
 
 ```bash
-bash prepare-studio-upgrade.sh --check
-bash prepare-studio-upgrade.sh
+bash prepare-studio-upgrade.sh --check &&
+  bash prepare-studio-upgrade.sh
 ```
 
 `--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`. `--subscription` and `--resource-group` select the subscription and the resource group when the account has access to several installations.
