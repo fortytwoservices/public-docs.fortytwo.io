@@ -55,6 +55,7 @@ Enter `https://<app host>/_app/webhooks/docuseal` as the webhook URL in the exte
 | The secret is not saved, or Key Vault cannot be read | `503` |
 | A body larger than the app's request limit | `413` |
 | More than 300 calls a minute from one address, counted on each replica of the app | `429` |
+| 16 webhook calls already in progress on the same replica | `429` |
 
 The app logs each rejected call with the webhook name and the reason, never the body or the signature. A service that retries a call that returned an error, such as DocuSeal, delivers the event once the secret is saved.
 
