@@ -150,7 +150,7 @@ Client.init({
 :::
 :::tab[.NET]
 
-Inject `IEntraTokens` into the endpoint or class that calls the API.
+Inject `IEntraTokens` and an `HttpClient` into the endpoint or class that calls the API.
 
 ```csharp
 using System.Net.Http.Headers;
@@ -158,13 +158,15 @@ using Fortytwo.AIUniverse.App.Runtime;
 
 // As the app itself, with its application permissions.
 var app = await tokens.ForAppAsync(["https://graph.microsoft.com/.default"], cancellationToken);
-using var users = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
-users.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+using var usersRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
+usersRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+using var users = await http.SendAsync(usersRequest, cancellationToken);
 
 // As the signed-in user, with delegated permissions, inside an endpoint.
 var user = await tokens.ForUserAsync(httpContext, ["https://graph.microsoft.com/User.Read"], cancellationToken);
-using var me = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
-me.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
+using var meRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
+meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
+using var me = await http.SendAsync(meRequest, cancellationToken);
 ```
 
 - `ForAppAsync` returns an app-only token with the app's application permissions.
