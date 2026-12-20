@@ -103,11 +103,11 @@ mkdir -p prepare-studio-upgrade && cd prepare-studio-upgrade &&
   unzip -o prepare-studio-upgrade.zip
 ```
 
-The commands run in their own folder, can be repeated after a failure, and stop at the first failure. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, then the script itself, which starts only when `--check` succeeds:
+The commands run in their own folder, can be repeated after a failure, and stop at the first failure. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, read its output, and run the script itself only when `--check` ends without a `Stopped:` line and prints no `[warn]` line you cannot explain:
 
 ```bash
-bash prepare-studio-upgrade.sh --check &&
-  bash prepare-studio-upgrade.sh
+bash prepare-studio-upgrade.sh --check
+bash prepare-studio-upgrade.sh
 ```
 
 `--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`. `--subscription` and `--resource-group` select the subscription and the resource group when the account has access to several installations. Pass the same options to the `--check` run and to the run that changes, so both read the same deployment.
