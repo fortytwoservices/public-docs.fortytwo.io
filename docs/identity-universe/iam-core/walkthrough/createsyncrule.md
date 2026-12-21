@@ -83,8 +83,11 @@ For the employment object, we need to create the following rules. For reference 
 | person | employeeID |
 | location | officeLocation |
 | **REF** Ref(manager) | manager |
+| **REF** See below | title |
 
 For the displayName attribute, we will use the ability to paste an expression into the editor. Open the expression builder, click **JSON** and paste the below into the window. Click **Apply** and look at the result in the Editor.
+
+**Rule for displayName:**
 
 ``` JSON
 {
@@ -149,6 +152,20 @@ For the displayName attribute, we will use the ability to paste an expression in
       }
     }
   ]
+}
+```
+
+**Rule for title:**
+
+```json
+{
+  "$type": "followreferenceforstring",
+  "referencingattribute": "person",
+  "referredattribute": "id",
+  "subrule": {
+    "$type": "attribute",
+    "attribute": "businessRole"
+  }
 }
 ```
 

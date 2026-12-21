@@ -1,5 +1,0 @@
-# Relationship
-
-:::note
-Pending documentation
-:::
