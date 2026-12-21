@@ -164,7 +164,7 @@ A request body, with the required fields and a name:
 | `aiActRisk` | yes | `minimal`, `limited`, `high` or `unassessed` |
 | `displayName` | no | At most 120 characters. It names the web address and the repository. |
 | `description` | no | Text. |
-| `templateId` | no | A template id from `GET /hosted-apps/v1/templates`. Send `dotnet-web-portal`: new apps are .NET. Without it, the platform uses the `defaultTemplateId` of that list, which is `web-portal`, the earlier Node.js template. |
+| `templateId` | no | A template id from `GET /hosted-apps/v1/templates`. Without it, the platform uses the `defaultTemplateId` of that list, which is `dotnet-web-portal`. On a platform version before this change the default is `web-portal`, the earlier Node.js template, so send `dotnet-web-portal`. |
 | `model` | no | A chat model deployed on the platform. |
 | `department` | no | At most 120 characters. |
 | `oversightNote` | no | Who checks the app and how often, at most 2,000 characters. |

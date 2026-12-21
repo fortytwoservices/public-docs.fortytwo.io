@@ -47,7 +47,6 @@ When Studio is not installed, Home says *This deployment has no platform Studio:
 | Section | What you see |
 |-|-|
 | **Or start from a type** | Four kinds of app: **Dashboard**, **Form and approval**, **Internal tool** and **AI assistant**. Each opens its template page, where **Use this template** sends a full brief for that kind of app to a new Studio draft. **All templates** opens the full list. |
-| **Templates** | Complete starting points from Fortytwo, each with its maturity. Each opens its template page. **All templates** opens the full list. |
 | **Recently changed** | Your apps and drafts changed most recently. **See all** opens **My apps**. |
 
 While GitHub is not connected, Home shows *Publishing an app requires the GitHub App.* Administrators get a **Connect GitHub** link to the [setup wizard](../get-started/first-sign-in.md#the-setup-wizard). Everyone else is told that an administrator connects it, and that drafts are saved until then.
@@ -72,7 +71,7 @@ Your own drafts have a **...** menu with **Delete draft**.
 
 ## Templates
 
-**Templates** in the top bar lists every starting point: *Pick a starting point. Each change after that is a sentence to the builder.* Under **Types** are the four kinds of app, and under them the templates from Fortytwo.
+**Templates** in the top bar lists every starting point: *Pick a starting point. Each change after that is a sentence to the builder.* Under **Types** are the four kinds of app. Every draft is built from the .NET web portal template, so that template has no card of its own, and the earlier Node.js template is not listed.
 
 ![Templates](/screenshots/ai-universe/templates.webp)
 
