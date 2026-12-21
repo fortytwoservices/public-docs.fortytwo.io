@@ -8,6 +8,8 @@ icon: languages
 | Word | Means |
 |-|-|
 | **App** | One AI solution for one purpose, with its own code, people, agent and cloud resources. |
+| **.NET web portal** | The template new apps are created from: a signed-in web app on ASP.NET Core, with pages rendered on the server. |
+| **Web app**, **Empty app** | An app created from the earlier Node.js template. It keeps working; new apps are .NET web portal apps. |
 | **Galaxy** | The platform's technical name for an app. You see it in Azure resource names and technical pages. |
 | **Universe** | The platform as a whole, and the control panel that runs it. |
 | **Control panel** | Where administrators and app owners manage the platform and their apps. |

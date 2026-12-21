@@ -40,7 +40,7 @@ If Studio could not set up your app, select **Try again** in the chat to run the
 
 ## In your own coding tool
 
-What the card shows depends on the app's template.
+What the card shows depends on the app's template. A new app is a .NET web portal app. An app created from the earlier Node.js template shows a setup script instead.
 
 ### A .NET web portal app
 
@@ -57,6 +57,8 @@ In the cloned folder, the app's `AGENTS.md` and its `aiu-mcp` server supply the 
 While external coding agents are off, the card shows only *External coding agents are turned off on this deployment. An admin turns them on in the admin portal, under Coding agents.* When the app has no repository yet, the card says so.
 
 ### A Web app or Empty app
+
+A Web app or Empty app is an app created from the earlier Node.js template.
 
 The setup script clones with your own GitHub account. While none is linked, the card says *This route clones with your own GitHub account.* with **Connect it under My profile**, see [Your own GitHub account](../get-started/connect-github.md#your-own-github-account).
 

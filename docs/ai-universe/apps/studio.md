@@ -6,7 +6,7 @@ sidebarTitle: Build in Studio
 
 # Build in Studio
 
-AI Universe Studio, called Studio here, is the in-browser app builder of AI Universe. You describe the app in plain words, an AI writes it, and a live preview shows the result as it changes. When the app is ready, **Start using** creates it as a real app on the platform, runs the full checks and deploys it.
+AI Universe Studio, called Studio here, is the in-browser app builder of AI Universe. You describe the app in plain words, an AI writes it, and a live preview shows the result as it changes. When the app is ready, **Start using** creates it as a real app on the platform, runs the full checks and deploys it. Studio builds every new app from the **.NET web portal** template: ASP.NET Core, with pages rendered on the server.
 
 :::note[Beta]
 Studio is in beta. An administrator installs it once for the whole platform from **Administration** > **Coding agents**, see [Coding agents](../control-panel/studio.md). When it is not installed, apps are created from the [form](create-an-app.md) and built from the [Build](build.md) tab.
