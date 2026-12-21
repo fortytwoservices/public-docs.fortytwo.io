@@ -9,8 +9,8 @@ When you work on an app in your own coding tool, your assistant connects to the 
 
 Every app's repository is already set up for this. There is nothing to configure and no key to paste. How you connect depends on the template the app was created from:
 
-- a **.NET web portal** app, which Studio and coding agents create, connects with the .NET tool `aiu-mcp`, see [Connect a .NET web portal app](#connect-a-net-web-portal-app)
-- a **Web app** or an **Empty app**, created with the form or earlier from the Node.js template, connects with `pnpm mcp`, see [Connect a Web app or Empty app](#connect-a-web-app-or-empty-app)
+- a **.NET web portal** app, which every new app is, connects with the .NET tool `aiu-mcp`, see [Connect a .NET web portal app](#connect-a-net-web-portal-app)
+- a **Web app** or an **Empty app**, created from the earlier Node.js template, connects with `pnpm mcp`, see [Connect a Web app or Empty app](#connect-a-web-app-or-empty-app)
 
 ## Connect a .NET web portal app
 

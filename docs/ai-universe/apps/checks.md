@@ -13,7 +13,7 @@ There is no pre-commit hook, so nothing stops a local commit. Run the same check
 dotnet build -warnaserror && dotnet test
 ```
 
-This page describes a .NET web portal app, which Studio and coding agents create. For an app created with the form, or earlier from the Node.js template, see [An app created from the earlier Node.js template](#an-app-created-from-the-earlier-nodejs-template).
+This page describes a .NET web portal app, which every new app is. For an app created from the earlier Node.js template, see [An app created from the earlier Node.js template](#an-app-created-from-the-earlier-nodejs-template).
 
 ## What runs
 
