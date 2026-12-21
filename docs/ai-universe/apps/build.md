@@ -40,7 +40,7 @@ If Studio could not set up your app, select **Try again** in the chat to run the
 
 ## In your own coding tool
 
-What the card shows depends on the app's template. A new app is a .NET web portal app. An app created from the earlier Node.js template shows a setup script instead.
+What the card shows depends on the app's template. An app created in Studio or by a coding agent is a .NET web portal app. An app created with the form, or earlier from the Node.js template, shows a setup script instead.
 
 ### A .NET web portal app
 
