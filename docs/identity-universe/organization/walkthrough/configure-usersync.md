@@ -14,6 +14,7 @@ Using similar steps as earlier, create attibute flows as follows:
 | coreIdentity | id - Join 1 |
 | fistName | firstName |
 | lastName | lastName |
+| **JOIN** firstname + " " + lastname | displayName |
 | nin | nin |
 | mobile | mobile |
 
@@ -24,15 +25,81 @@ Create a sync rule for **Sourerelationship**. Create it as **Sourerelationship**
 | Source | Target |
 | --- | --- |
 | **EXTID** ExternalId | anchor1 - Join |
-| displayName | displayName |
+| see JSON below | displayName |
 | title | title |
 | **DATE** ToDateTime(startDate) | startDate |
 | **DATE** ToDateTime(endDate) | endDate |
 | **REF** Ref(sourcePersonId) | identity |
 | **REF** Ref(orgUnitId) | orgUnit |
-| **CONST** External Consultant | type |
+| realationshipTypeName | type |
 
 Don't forget to add the object types to reference attributes. Should be **sourceperson** and **orgunitplaceholder**.
+
+```json title="Attribute flow for displayName, SourceRelationship -> Relationship"
+{
+  "$type": "join",
+  "inputs": [
+    {
+      "$type": "trim",
+      "input": {
+        "$type": "join",
+        "inputs": [
+          {
+            "$type": "trim",
+            "input": {
+              "$type": "followreferenceforstring",
+              "referencingattribute": "sourcePersonId",
+              "referredattribute": "id",
+              "subrule": {
+                "$type": "join",
+                "inputs": [
+                  {
+                    "$type": "trim",
+                    "input": {
+                      "$type": "attribute",
+                      "attribute": "firstName"
+                    }
+                  },
+                  {
+                    "$type": "constant",
+                    "value": " "
+                  },
+                  {
+                    "$type": "trim",
+                    "input": {
+                      "$type": "attribute",
+                      "attribute": "lastName"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$type": "constant",
+            "value": " - "
+          },
+          {
+            "$type": "trim",
+            "input": {
+              "$type": "followreferenceforstring",
+              "referencingattribute": "orgUnitId",
+              "referredattribute": "coreId",
+              "subrule": {
+                "$type": "trim",
+                "input": {
+                  "$type": "attribute",
+                  "attribute": "displayName"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
 
 When you are satisfied, **enable** the sync rule and enable **provisioning**.
 

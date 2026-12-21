@@ -26,7 +26,7 @@ Since HR does not provide information about who the manager is for each org unit
 
 We first must create a collection with all our Org Units from HR. In this walkthrough we have so far only created one type in Org Units, but other types might be added later, and we need to be able to identify where users are allowed to be located.
 
-Navigate to **Collections**, and click **+Create collection**. Enter the name **Organization functionality scoping** and change **object type** to **Org Unit**. Add a **membership rule** that is `orgUnitType equals OrgUnit`. Click **Preview** to verify that it is correct.
+Navigate to **Collections**, and click **+Create collection**. Enter the name **Organization functionality scoping** and change **object type** to **Org Unit**. Add a **membership rule** that is `orgUnitType equals OrgUnit` and `orgUnitAncestors contains <Corporate>`. Click **Preview** to verify that it is correct.
 
 ![Collection with org unit](media/collection-orgunit.png)
 
@@ -34,7 +34,7 @@ Click **Create collection**.
 
 We now need a collection that will find all IAM Core relationship objects for consultants.
 
-Create a new collection with name **Consultants - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals External Consultant`.
+Create a new collection with name **Consultants - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals Consultant`.
 
 Also create a collection with name **Employees - All**, keep **Identity** as the object type and add a membership rule for `relationshipType equals employee`. This will be used later.
 

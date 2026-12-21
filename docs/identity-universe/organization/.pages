@@ -3,6 +3,8 @@ title: Organization
 
 arrange:
   - index.md
+  - plandesign
+  - deployuse
   - api
   - ...
   - walkthrough

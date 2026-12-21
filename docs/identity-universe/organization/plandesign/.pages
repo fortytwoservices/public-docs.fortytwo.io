@@ -1,0 +1,8 @@
+title: Plan and Design
+
+arrange:
+  - orgunit.md
+  - relationshiptype.md
+  - person.md  
+  - connector.md
+  - ...
