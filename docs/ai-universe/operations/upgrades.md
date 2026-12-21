@@ -85,25 +85,46 @@ This release lists these admin actions, by id. Until each is recorded as done, t
 
 ## Prepare v2026.11.3 for the release with Studio
 
-The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. Fortytwo sends you a script, `prepare-studio-upgrade.sh`, that makes them before you upgrade. Run it once on a deployment that runs v2026.11.3 or later.
+The release that adds the new AI Universe Studio needs changes that the upgrade cannot make from inside your deployment. The script `prepare-studio-upgrade.sh` makes them before you upgrade.
 
-Run it in Azure Cloud Shell (Bash), signed in as **Owner** of the subscription. Global Administrator is not enough.
+[Download prepare-studio-upgrade.zip](./prepare-studio-upgrade.zip). It is for upgrading from v2026.11.3 to the latest release. A deployment that already runs a later version needs no preparation. The script makes only the changes that Studio needs. It does not upgrade the deployment: you start the upgrade under **Settings**, **Platform version**, after the script. Run the script once on a deployment that runs v2026.11.3.
+
+| File | SHA-256 |
+|-|-|
+| `prepare-studio-upgrade.zip` | `4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410` |
+| `prepare-studio-upgrade.sh` (inside the zip) | `9fc7990417e717feabe525b7ae1cd4e6f1eeccde056d035e2746e224dbc15920` |
+
+Run it in Azure Cloud Shell (Bash). Without `--check` the account must be **Owner** of the subscription. Global Administrator is not enough. Download the zip, verify it, and unzip it:
+
+```bash
+cd "$(mktemp -d)" &&
+  curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip &&
+  echo "4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410  prepare-studio-upgrade.zip" | sha256sum --check &&
+  unzip -o prepare-studio-upgrade.zip
+```
+
+The commands run in a new empty folder, so a repeat replaces no file and creates no nested folder, and they stop at the first failure. Run the next commands in the same Cloud Shell session, because they run in that folder. `sha256sum --check` prints `prepare-studio-upgrade.zip: OK` when the file is the one on this page. When a command fails, do not run the script. Run `--check` first, read its output, and run the script itself only when `--check` ends with the line `Check finished. Nothing was changed.` and prints no `[warn]` line you cannot explain:
 
 ```bash
 bash prepare-studio-upgrade.sh --check
+```
+
+Then run the script, which prints the same list and changes nothing until you type `yes`:
+
+```bash
 bash prepare-studio-upgrade.sh
 ```
 
-`--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`.
+`--check` reads the deployment and prints what the script would change. It changes nothing. Without `--check`, the script prints the same list and changes nothing until you type `yes`. `--subscription` and `--resource-group` select the subscription and the resource group when the account has access to several installations. Pass the same options to the `--check` run and to the run that changes, so both read the same deployment.
 
 The script:
 
 - runs the permission changes that this release adds, so the upgrade does not stop for them;
-- raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model` selects another model deployment, and `--model-capacity` sets a lower value;
+- raises the capacity of the default model to all the quota your subscription has left for it, up to the most the model allows. A model with provisioned capacity is not changed. `--model` selects another model deployment, and `--model-capacity` sets the capacity to raise it to, in thousands of tokens per minute, instead of all the quota. The script never lowers a capacity;
 - raises the AI gateway limit to the value a new installation of this release receives. `--token-limit` sets another value. Neither value is lowered;
 - stores the address `api.<your app domain>`, which Studio calls. It stores it only when the name resolves to your deployment and the certificate is publicly trusted. When your app domain is an Azure DNS zone in the subscription, it adds the missing records. Otherwise it prints the records to add at your DNS provider. When your own proxy is in front of the deployment, add `--behind-proxy`.
 
-The script stops before it changes anything when the deployment runs a version below v2026.11.3, when it does not receive releases from Fortytwo's registry, or when your account is not Owner. When it stops during a change, run it again: changes that are done are skipped.
+The script stops before it changes anything when the deployment runs a version below v2026.11.3, when it does not receive releases from Fortytwo's registry, or, without `--check`, when your account is not Owner. When it stops during a change, run it again: changes that are done are skipped.
 
 When the script ends, it prints the next steps in the control panel. The first step is in the control panel of v2026.11.3, the others in the upgraded one:
 
