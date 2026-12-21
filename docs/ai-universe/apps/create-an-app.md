@@ -30,8 +30,8 @@ There is nothing to choose before you start. Every app is a web app that people 
 
 Everything in it can be changed later.
 
-:::note[New apps are .NET web portal apps]
-[Studio](studio.md) and coding agents such as Claude Code or Codex create every new app from the **.NET web portal** template: a signed-in web app built on ASP.NET Core, with pages rendered on the server. The **Templates** page lists it with the maturity **Beta**. See [From Claude Code or Codex, without the portal](build.md#from-claude-code-or-codex-without-the-portal).
+:::note[Apps from Studio and coding agents are .NET web portal apps]
+[Studio](studio.md) and coding agents such as Claude Code or Codex create each app from the **.NET web portal** template: a signed-in web app built on ASP.NET Core, with pages rendered on the server. The **Templates** page lists it with the maturity **Beta**. See [From Claude Code or Codex, without the portal](build.md#from-claude-code-or-codex-without-the-portal).
 
 This form creates an app from the earlier Node.js template. Such an app keeps working, and the pages under **Apps** state where it differs from a .NET web portal app.
 :::
