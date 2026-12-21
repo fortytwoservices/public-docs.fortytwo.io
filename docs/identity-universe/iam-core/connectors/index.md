@@ -53,6 +53,7 @@ Which connectors are enabled varies per tenant. Run `Get-IAMCoreConnectorTemplat
 
 | Connector | Purpose |
 | - | - |
+| [CSV files](./csv.md) | Any data exported as CSV files, uploaded as a ZIP file |
 | [Demo data — HR](./demodatahr.md) | Fictional HR data for a demo municipality |
 | [Demo data — SAS](./demodatasas.md) | Fictional school information system data for the same municipality |
 | [File upload](./fileupload.md) | How file based connectors receive their data |
