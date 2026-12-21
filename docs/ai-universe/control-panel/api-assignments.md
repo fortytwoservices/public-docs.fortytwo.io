@@ -97,22 +97,26 @@ Each removal is recorded in the platform's config change log with the platform a
 
 ## The skill for the app's coding agent
 
-Each assignment writes a skill into the app's own guidance, so the coding agent that works on the app knows the permission exists and how to call the API. The skill is named `api-<app id>`, after the enterprise app's app id, and is titled **Call &lt;enterprise app&gt; from this app**. It lists every permission the app has on that enterprise app, each with the exact `getAccessToken` call described in [Call the API from the app](#call-the-api-from-the-app):
+Each assignment writes a skill into the app's own guidance, so the coding agent that works on the app knows the permission exists and how to call the API. The skill is named `api-<app id>`, after the enterprise app's app id, and is titled **Call &lt;enterprise app&gt; from this app**. It lists every permission the app has on that enterprise app, each with the exact call for an app on the TypeScript runtime and for an app on the .NET runtime:
 
-- a delegated permission, as the signed-in user: `getAccessToken({ scopes: ['<app id>/<value>'], as: req })`;
-- an application permission, as the app itself: `getAccessToken({ scopes: ['<app id>/.default'] })`.
+- a delegated permission, as the signed-in user: `getAccessToken({ scopes: ['<app id>/<value>'], as: req })` and `tokens.ForUserAsync(httpContext, ["<app id>/<value>"], cancellationToken)`;
+- an application permission, as the app itself: `getAccessToken({ scopes: ['<app id>/.default'] })` and `tokens.ForAppAsync(["<app id>/.default"], cancellationToken)`, where `tokens` is the app's `IEntraTokens` from `Fortytwo.AIUniverse.App.Runtime`.
 
-The skill also tells the agent to send the token as `Authorization: Bearer <token>`, and that `getAccessToken` throws `AccessTokenError` with `failure` `rejected` while a permission has no admin consent.
+The skill also tells the agent to send the token as `Authorization: Bearer <token>`, and that while a delegated permission has no admin consent, `getAccessToken` throws `AccessTokenError` with `failure` `rejected` and `ForUserAsync` throws `EntraTokenException` with `Failure` `Rejected` and `EntraError` `consent_required`.
 
 - Assigning more permissions of the same enterprise app rewrites the same skill with the whole list. An edit made to the skill's text in the app's guidance is replaced by the next assignment; topics added to it are kept.
 - Removing the assignment deletes the skill.
 - Assignments made before this version have no skill. Assign one of the permissions again, even one the app already has, and the skill is written.
+- A skill written by an earlier version keeps its text until the next assignment or permission removal on that enterprise app. Assign one of the permissions again to rewrite it.
 
 The assignment succeeds even when the skill is not written, for example when the organization's guidance already has a skill with the same name, or the guidance cannot be read at that moment. Assign again to write it.
 
 ## Call the API from the app
 
-The app's server code gets a token with `getAccessToken` from the platform runtime package `@fortytwoservices/ai-universe-galaxy-runtime`, and calls the API with it. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
+The app's server code gets a token from the platform runtime package and calls the API with it: `getAccessToken` from `@fortytwoservices/ai-universe-galaxy-runtime` in a Web app or Empty app, `IEntraTokens` from `FortytwoAIUniverse.App.Runtime` in a .NET web portal app. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
+
+::::tabs
+:::tab[TypeScript]
 
 ```ts
 import { getAccessToken } from '@fortytwoservices/ai-universe-galaxy-runtime';
@@ -143,11 +147,40 @@ Client.init({
 });
 ```
 
-When no token is issued, `getAccessToken` throws an `AccessTokenError`. Its `failure` says why:
+:::
+:::tab[.NET]
+
+Inject `IEntraTokens` and an `HttpClient` into the endpoint or class that calls the API.
+
+```csharp
+using System.Net.Http.Headers;
+using Fortytwo.AIUniverse.App.Runtime;
+
+// As the app itself, with its application permissions.
+var app = await tokens.ForAppAsync(["https://graph.microsoft.com/.default"], cancellationToken);
+using var usersRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
+usersRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+using var users = await http.SendAsync(usersRequest, cancellationToken);
+
+// As the signed-in user, with delegated permissions, inside an endpoint.
+var user = await tokens.ForUserAsync(httpContext, ["https://graph.microsoft.com/User.Read"], cancellationToken);
+using var meRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
+meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
+using var me = await http.SendAsync(meRequest, cancellationToken);
+```
+
+- `ForAppAsync` returns an app-only token with the app's application permissions.
+- `ForUserAsync` returns a token for the user signed in on the request in `httpContext`, with the app's delegated permissions.
+- The result contains `Token` and `ExpiresOn`. The runtime caches a user's token until shortly before it expires.
+
+:::
+::::
+
+When no token is issued, `getAccessToken` throws an `AccessTokenError` and `IEntraTokens` throws an `EntraTokenException`. Its `failure` (`Failure` in .NET: `NoAppRegistration`, `NotSignedIn`, `Rejected`, `Unavailable`) says why:
 
 | `failure` | Meaning |
 |-|-|
 | `no-app-registration` | The app has no Entra app registration configured. The platform configures one for every deployed app. |
-| `not-signed-in` | `as` was given, but `req` carries no signed-in user. |
+| `not-signed-in` | `as` was given (or `ForUserAsync` was called), but the request carries no signed-in user. |
 | `rejected` | Entra refused the token. The message holds Entra's error code. A permission that is assigned but **Not granted** gives this error. |
 | `unavailable` | Entra did not answer, or answered with an error. Get the token again. |

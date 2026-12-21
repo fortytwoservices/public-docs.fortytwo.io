@@ -108,7 +108,14 @@ const res = await fetch('https://api.example.com/v1/orders', {
 });
 ```
 
-Use the Application ID URI the API registration contains; a vendor's documentation lists it. [Call the API from the app](../control-panel/api-assignments.md#call-the-api-from-the-app) lists the errors `getAccessToken` throws.
+In a .NET web portal app, the same two calls are on `IEntraTokens` from the package `FortytwoAIUniverse.App.Runtime`:
+
+```csharp
+var app = await tokens.ForAppAsync(["api://<api client id>/.default"], cancellationToken);
+var user = await tokens.ForUserAsync(httpContext, ["api://<api client id>/Orders.Read"], cancellationToken);
+```
+
+Use the Application ID URI the API registration contains; a vendor's documentation lists it. [Call the API from the app](../control-panel/api-assignments.md#call-the-api-from-the-app) lists the errors `getAccessToken` and `IEntraTokens` throw.
 ::::
 
 ### Control access in Entra
