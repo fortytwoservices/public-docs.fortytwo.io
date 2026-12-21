@@ -34,7 +34,7 @@ Give access to an Entra ID group rather than to one person at a time. When peopl
 
 ## App roles
 
-App roles are your app's own roles, such as an approver. A person can hold several of them on top of what they can do in the app. Your app's code checks the role's value, for example `requireGalaxyRole('app.approver')` from the galaxy runtime on the server, or the roles `useMe` reads in the client. A change applies from the person's next sign-in to the app.
+App roles are your app's own roles, such as an approver. A person can hold several of them on top of what they can do in the app. Your app's code checks the role's value on the server: in a .NET web portal app an endpoint ends with `.RequireAppRole("app.approver")`, and `context.GetAppUser().HasRole("app.approver")` checks it inside a handler. In an app created from the earlier Node.js template, the check is `requireGalaxyRole('app.approver')` from the galaxy runtime on the server, or the roles `useMe` reads in the client. A change applies from the person's next sign-in to the app.
 
 An app role alone lets nobody in. Someone who holds app roles but has no access is listed with a reminder to give them access, or to take the app roles away.
 

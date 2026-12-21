@@ -37,21 +37,22 @@ The value is written to the app's Key Vault and is never shown again. Save the s
 
 ### Read the key in the app
 
-The **Secrets** tab shows the call that reads a secret in the app's code. In a Web app or Empty app it is `getSecret(name)`:
+The **Secrets** tab shows the call that reads a secret in the app's code. In a .NET web portal app it is `IAppSecrets.GetSecretAsync(name)`, from the package `FortytwoAIUniverse.App.Runtime`. Inject `IAppSecrets` and an `HttpClient` into the endpoint or class that calls the API:
 
-```ts
-import { getSecret } from '@fortytwoservices/ai-universe-galaxy-runtime';
+```csharp
+var key = await secrets.GetSecretAsync("crm-api-key", cancellationToken);
+if (!key.IsPresent)
+{
+    throw new InvalidOperationException($"crm-api-key was not read: {key.State}, {key.Reason}");
+}
 
-const key = await getSecret('crm-api-key');
-if (key === null) throw new Error('crm-api-key is not set in Secrets');
-
-const res = await fetch('https://api.example.com/v1/customers', {
-  headers: { authorization: `Bearer ${key}` },
-});
+using var request = new HttpRequestMessage(HttpMethod.Get, "https://api.example.com/v1/customers");
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key.Value);
+using var response = await http.SendAsync(request, cancellationToken);
 ```
 
-- `getSecret` returns `null` when no secret has that name.
-- In a .NET web portal app, the call is `IAppSecrets.GetSecretAsync(name)` from the package `FortytwoAIUniverse.App.Runtime`. It returns a read result, which states whether the secret was found.
+- The result's `State` is `Present` with the value in `Value`, `Absent` when no secret has that name, or `Unknown` with a `Reason` when the Key Vault could not be read. Treat `Unknown` as a failure, never as a missing secret.
+- In an app created from the earlier Node.js template, the call is `getSecret(name)` from `@fortytwoservices/ai-universe-galaxy-runtime`. It returns `null` when no secret has that name.
 - The app keeps a value for up to 5 minutes, so a replaced key is used within 5 minutes.
 - Send the key the way the vendor's documentation specifies: as a bearer token, in a header such as `x-api-key`, or in the API's own OAuth client-credentials request.
 
@@ -94,28 +95,28 @@ The assignment shows **Granted** once Entra has the consent. [API assignments](.
 
 ### Call the API from the app
 
-```ts
-import { getAccessToken } from '@fortytwoservices/ai-universe-galaxy-runtime';
-
-// As the app itself, with its app roles.
-const app = await getAccessToken({ scopes: ['api://<api client id>/.default'] });
-
-// For the signed-in user, with its scopes, inside an Express handler.
-const user = await getAccessToken({ scopes: ['api://<api client id>/Orders.Read'], as: req });
-
-const res = await fetch('https://api.example.com/v1/orders', {
-  headers: { authorization: `Bearer ${app.token}` },
-});
-```
-
-In a .NET web portal app, the same two calls are on `IEntraTokens` from the package `FortytwoAIUniverse.App.Runtime`:
+In a .NET web portal app, inject `IEntraTokens` from the package `FortytwoAIUniverse.App.Runtime`:
 
 ```csharp
+// As the app itself, with its app roles.
 var app = await tokens.ForAppAsync(["api://<api client id>/.default"], cancellationToken);
+
+// For the signed-in user, with its scopes, inside an endpoint.
 var user = await tokens.ForUserAsync(httpContext, ["api://<api client id>/Orders.Read"], cancellationToken);
+
+using var request = new HttpRequestMessage(HttpMethod.Get, "https://api.example.com/v1/orders");
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+using var response = await http.SendAsync(request, cancellationToken);
 ```
 
-Use the Application ID URI the API registration contains; a vendor's documentation lists it. [Call the API from the app](../control-panel/api-assignments.md#call-the-api-from-the-app) lists the errors `getAccessToken` and `IEntraTokens` throw.
+In an app created from the earlier Node.js template, the same two calls are `getAccessToken` from `@fortytwoservices/ai-universe-galaxy-runtime`:
+
+```ts
+const app = await getAccessToken({ scopes: ['api://<api client id>/.default'] });
+const user = await getAccessToken({ scopes: ['api://<api client id>/Orders.Read'], as: req });
+```
+
+Use the Application ID URI the API registration contains; a vendor's documentation lists it. [Call the API from the app](../control-panel/api-assignments.md#call-the-api-from-the-app) lists the errors `IEntraTokens` and `getAccessToken` throw.
 ::::
 
 ### Control access in Entra
@@ -133,6 +134,8 @@ The API's enterprise app in the Entra admin center controls which apps get a tok
 ## Option 3: another app's API
 
 One app exposes an API, and another app on the same platform calls it. For example, a CRM app reads organisations from a master data app. Both apps have their own registration in Entra, so this is option 2 with both ends on the platform.
+
+The code in this option is from apps created from the earlier Node.js template.
 
 ::::steps
 ### The called app exposes a role or scope

@@ -6,6 +6,10 @@ sidebarTitle: Call a model
 
 # Call a model from an app
 
+:::note[For apps created from the earlier Node.js template]
+This page describes the inference client of an app created from the earlier Node.js template. A .NET web portal app calls no model API itself. Its server code runs one of the app's agents with `IAgentRuns`, see [Run an agent from the app's server code](agents.md#run-an-agent-from-the-apps-server-code), and a model calls the app's code as a tool the app registers.
+:::
+
 An app's server code calls a model through the AI gateway with the inference client in `@fortytwoservices/ai-universe-galaxy-runtime`. The client sends the call with the app's own identity, so the app stores no model key. The gateway checks whether AI is paused, whether the app may use the model, and the app's call rate and token limit, and records the call's token usage for the app.
 
 | Model | Client call | Format |

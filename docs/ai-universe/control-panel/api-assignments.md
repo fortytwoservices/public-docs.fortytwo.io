@@ -113,9 +113,35 @@ The assignment succeeds even when the skill is not written, for example when the
 
 ## Call the API from the app
 
-The app's server code gets a token from the platform runtime package and calls the API with it: `getAccessToken` from `@fortytwoservices/ai-universe-galaxy-runtime` in a Web app or Empty app, `IEntraTokens` from `FortytwoAIUniverse.App.Runtime` in a .NET web portal app. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
+The app's server code gets a token from the platform runtime package and calls the API with it: `IEntraTokens` from `FortytwoAIUniverse.App.Runtime` in a .NET web portal app, `getAccessToken` from `@fortytwoservices/ai-universe-galaxy-runtime` in an app created from the earlier Node.js template. The code stores no key or client secret. The platform gateway is not in this call: the app calls the API directly.
 
 ::::tabs
+:::tab[.NET]
+
+Inject `IEntraTokens` and an `HttpClient` into the endpoint or class that calls the API.
+
+```csharp
+using System.Net.Http.Headers;
+using Fortytwo.AIUniverse.App.Runtime;
+
+// As the app itself, with its application permissions.
+var app = await tokens.ForAppAsync(["https://graph.microsoft.com/.default"], cancellationToken);
+using var usersRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
+usersRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
+using var users = await http.SendAsync(usersRequest, cancellationToken);
+
+// As the signed-in user, with delegated permissions, inside an endpoint.
+var user = await tokens.ForUserAsync(httpContext, ["https://graph.microsoft.com/User.Read"], cancellationToken);
+using var meRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
+meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
+using var me = await http.SendAsync(meRequest, cancellationToken);
+```
+
+- `ForAppAsync` returns an app-only token with the app's application permissions.
+- `ForUserAsync` returns a token for the user signed in on the request in `httpContext`, with the app's delegated permissions.
+- The result contains `Token` and `ExpiresOn`. The runtime caches a user's token until shortly before it expires.
+
+:::
 :::tab[TypeScript]
 
 ```ts
@@ -146,32 +172,6 @@ Client.init({
     getAccessToken({ scopes, as: req }).then((t) => done(null, t.token), (e) => done(e, null)),
 });
 ```
-
-:::
-:::tab[.NET]
-
-Inject `IEntraTokens` and an `HttpClient` into the endpoint or class that calls the API.
-
-```csharp
-using System.Net.Http.Headers;
-using Fortytwo.AIUniverse.App.Runtime;
-
-// As the app itself, with its application permissions.
-var app = await tokens.ForAppAsync(["https://graph.microsoft.com/.default"], cancellationToken);
-using var usersRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/users");
-usersRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", app.Token);
-using var users = await http.SendAsync(usersRequest, cancellationToken);
-
-// As the signed-in user, with delegated permissions, inside an endpoint.
-var user = await tokens.ForUserAsync(httpContext, ["https://graph.microsoft.com/User.Read"], cancellationToken);
-using var meRequest = new HttpRequestMessage(HttpMethod.Get, "https://graph.microsoft.com/v1.0/me");
-meRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", user.Token);
-using var me = await http.SendAsync(meRequest, cancellationToken);
-```
-
-- `ForAppAsync` returns an app-only token with the app's application permissions.
-- `ForUserAsync` returns a token for the user signed in on the request in `httpContext`, with the app's delegated permissions.
-- The result contains `Token` and `ExpiresOn`. The runtime caches a user's token until shortly before it expires.
 
 :::
 ::::

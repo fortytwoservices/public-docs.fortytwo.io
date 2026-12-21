@@ -68,4 +68,4 @@ The platform does not read mail, files, calendars, Teams or SharePoint.
 
 Because the platform can create resource groups and grant itself Contributor on them, its access amounts to Contributor on the whole subscription. Give it a [dedicated subscription](../get-started/before-you-install.md#checklist), and the boundary is that subscription: nothing else in your tenant is in reach.
 
-People who create apps in the control panel get no Azure access at all. The platform builds every app from the same template, in the app's own resource group.
+People who create apps in the control panel get no Azure access at all. The platform builds every app from one of its own templates, in the app's own resource group.

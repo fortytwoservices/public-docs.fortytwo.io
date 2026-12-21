@@ -62,7 +62,7 @@ People sign in with their normal work account. An app only lets in the people an
 
 ## Reading a reply as it is written
 
-An app asks for the streamed reply by sending `Accept: text/event-stream` with the question. Without that header it receives the whole reply as one JSON response, as before. In an app's own code, the galaxy runtime's `streamAgent()` returns the reply this way, and the `readAgentRun` reader in the galaxy kit package reads either form. Each piece of text arrives as it is written, followed by the complete reply with its record id.
+An app asks for the streamed reply by sending `Accept: text/event-stream` with the question. Without that header it receives the whole reply as one JSON response, as before. In an app created from the earlier Node.js template, the galaxy runtime's `streamAgent()` returns the reply this way, and the `readAgentRun` reader in the galaxy kit package reads either form. Each piece of text arrives as it is written, followed by the complete reply with its record id.
 
 ## The model APIs of the AI gateway
 
@@ -75,4 +75,4 @@ The AI gateway serves two OpenAI model APIs at the same address:
 
 A Responses call passes the same checks as every other model call. Each call contains its whole conversation and its function tools, and nothing is stored in Microsoft Foundry between calls. The gateway rejects a call that refers to something stored (a previous response, a conversation, a stored prompt, a background run or an uploaded file), a call with an input item other than a message, a function call, a function call output or a reasoning item, and a call with a tool that is not a function tool, so every tool runs in the app's own code. To keep a reasoning model's reasoning between turns, request `reasoning.encrypted_content` and send the reasoning items back in the next call.
 
-An app calls the Responses API through its inference client (see [Call a model](apps/call-a-model.md)). Move OpenAI calls from `/chat/completions` to `/responses`.
+A .NET web portal app calls no model API itself: its server code runs one of the app's agents, see [Run an agent from the app's server code](apps/agents.md#run-an-agent-from-the-apps-server-code). An app created from the earlier Node.js template calls the Responses API through its inference client (see [Call a model](apps/call-a-model.md)). Move OpenAI calls from `/chat/completions` to `/responses`.
