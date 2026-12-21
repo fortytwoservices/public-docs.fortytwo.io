@@ -35,7 +35,7 @@ Findings that remain in a running app show on the control panel's [Vulnerabiliti
 
 ### Every AI call goes through the platform
 
-An app references no AI provider package, such as `OpenAI`, `Azure.AI.OpenAI` or `Anthropic`, and the app stores no provider key, so there is nothing to call a provider with. The app's server code runs an agent with `IAgentRuns` from `Fortytwo.AIUniverse.App.Runtime`, and every run goes through the [AI gateway](../governance/security-and-data.md#how-every-ai-call-is-governed), where safety rules apply and usage is recorded. See [Run an agent from the app's server code](agents.md#run-an-agent-from-the-apps-server-code).
+An app references no AI provider package, such as `OpenAI`, `Azure.AI.OpenAI` or `Anthropic`, and the app stores no provider key, so there is nothing to call a provider with. The app's server code runs an agent with `IAgentRuns`, or calls a model with `IModelCalls`, both from `Fortytwo.AIUniverse.App.Runtime`, and every such call goes through the [AI gateway](../governance/security-and-data.md#how-every-ai-call-is-governed), where safety rules apply and usage is recorded. See [Run an agent from the app's server code](agents.md#run-an-agent-from-the-apps-server-code) and [Call a model from an app](call-a-model.md).
 
 The first question to ask of any AI-written change: does this go through the platform?
 
