@@ -16,7 +16,7 @@ If a colour would make text, focus rings or markers hard to read, the page lists
 When an app is created, the platform writes the brand's colours and layout into that app's code. The app's name comes from the app itself.
 
 :::note[Existing apps keep their look]
-Changing the brand later reaches the apps created after the change. An app created earlier keeps the colours written into it, until its team changes them in its own code.
+Changing the brand later reaches the apps created after the change. An app created earlier keeps the colours written into it, until its team changes them in its own code. The exception is an enforced design policy, see [In the app's code](#in-the-apps-code).
 :::
 
 ## In the app's code
@@ -29,7 +29,7 @@ Changing the brand later reaches the apps created after the change. An app creat
   "shortName": null,
   "language": "en",
   "copyright": null,
-  "logo": "wwwroot/branding/logo.svg",
+  "logo": "wwwroot/brand/logo.svg",
   "favicon": null,
   "colors": { "primary": "214 84% 45%", "accent": "38 92% 55%" },
   "radius": null,
@@ -51,6 +51,10 @@ Changing the brand later reaches the apps created after the change. An app creat
 | `shell` | Optional. The navigation layout (`top`, `sidebar` or `panel`), the density (`comfortable` or `compact`) and the navigation colour. |
 
 Changing a value here changes this app alone. A colour you want in every new app belongs in the control panel instead.
+
+:::note[Enforced design]
+When the design policy is enforced, every app reads the Branding page while it runs, and those values replace the ones in `brand.json`. A change in `brand.json` then does not change the app's look. See [When a new app gets it](../control-panel/branding.md#when-a-new-app-gets-it).
+:::
 
 Write colours as three HSL values, `214 84% 45%`, not as `hsl(...)`.
 
@@ -96,7 +100,7 @@ Your brand colours, dark mode and logo carry over unchanged.
 
 ## Language
 
-Fortytwo's code, and the code an app is built on, is in English. Text people see in your app can be in any language: write it directly in your own module code, and set `language` in `brand.json` to match (`<html lang>` in `client/index.html` for an app created from the earlier Node.js template). Keep identifiers and code in English.
+Fortytwo's code, and the code an app is built on, is in English. Text people see in your app can be in any language: write it directly in your own module code, and set the page language to match. In a .NET web portal app that is `language` in `brand.json`, which accepts `en` and `nb` only: for text in another language there is no matching value. In an app created from the earlier Node.js template it is `<html lang>` in `client/index.html`, which accepts any language. Keep identifiers and code in English.
 
 There is no language setting to switch. The platform does not translate an app.
 
