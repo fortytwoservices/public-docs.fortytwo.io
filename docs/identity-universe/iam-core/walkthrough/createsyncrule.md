@@ -155,6 +155,12 @@ For the displayName attribute, we will use the ability to paste an expression in
 }
 ```
 
+If you save and look at it using a preview, it would look like this:
+
+![Sync rule with JSON pasted](./media/syncrule-employment-preview.png)
+
+As you can see, we are following both the references to the person object and the orgUnit object to find values to populate this relationship object.
+
 **Rule for title:**
 
 ```json
@@ -168,12 +174,6 @@ For the displayName attribute, we will use the ability to paste an expression in
   }
 }
 ```
-
-If you save and look at it using a preview, it would look like this:
-
-![Sync rule with JSON pasted](./media/syncrule-employment-preview.png)
-
-As you can see, we are following both the references to the person object and the orgUnit object to find values to populate this relationship object.
 
 Save the sync rule, enable it and enable provisioning. Run a fulll sync.
 

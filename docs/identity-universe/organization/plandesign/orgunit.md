@@ -7,14 +7,15 @@ Under organization, you'll find **Org units**. This view will show you a mix of 
 
 ![Orgunit with the two types](../media/orgunit-structure.png)
 
-In the left menu, under **Organization** -> **Settings**, you will find **Org unit attributes**.
+Select **+ New org unit** to add one, or select a unit to change it. A unit has:
 
-![Settings with orgunit attributes ](../media/orgunit-settings-attributes.png)
+- **Type** - Placeholder or Authoritative.
+- **Name** and **Parent** org unit. Leave the parent empty for a top-level unit. A unit can't be placed under itself or under one of its own sub-units.
+- **Manager** - the person who leads the unit - and Deputies, the people who act for the manager.
+- **Attributes** - values stored on the unit for the systems that read it. Those defined under [Settings](settings.md#org-unit-attributes) each get their own field, with its description, marked when it is required, and checked against its pattern. Other attributes are key and value pairs, offered only while Settings allow them; each key can be used once. When the rules have changed since a unit was saved, its editor says so, highlights what to fix, and can remove the attributes that are no longer allowed in one step.
+- **External ID** - the unit's ID in another system, such as MIM, used to match it during a migration. Optional.
+Add sub-unit at the bottom of a unit starts a new unit with this one as its parent.
 
-These attributes become available when creating or editing a source org unit, and can be useful when populating things like physical addresses, postboxes, external identifiers, email address, and so on:
+## Deleting and restoring
 
-![alt text](../media/orgunit-new-withattributes.png)
-
-These data will all be made available under the sourceorgunit [connector space object](connector.md):
-
-![alt text](../media/connector-attributes.png)
+A unit can only be deleted once it has no sub-units, so move or delete those first. A deleted unit moves to the Deleted tab, where you can Restore it to where it was, or Delete permanently. Deleting permanently can't be undone.

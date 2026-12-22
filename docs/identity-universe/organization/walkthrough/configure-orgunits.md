@@ -64,6 +64,10 @@ In **Identity Hub**, click **+ Add Connector**, and select **Organization**. Aft
 
 If you do not see anything in the connector after a few minutes, click the dropdown next to **Reload** and select **Clear cache and reload**.
 
+:::tip
+You can find the sync rules in json in [Configure connector](../plandesign/connector.md#example-sync-rules) if you struggle to create them.
+:::
+
 Create a sync rule for **Sourceorgunit**. Create it as **Soureorgunit** -> **OrgUnit**.
 
 Using similar steps as earlier, create attibute flows as follows:

@@ -21,28 +21,37 @@ Given a ZIP file with these three files, the connector space gets the object typ
 
 ::::tabs
 :::tab[user.csv]
+
 ```text
 externalId,firstName,lastName,email,department,employeeNumber
 u-1001,Ada,Lovelace,ada.lovelace@example.com,d-10,1001
 u-1002,Alan,Turing,alan.turing@example.com,d-20,1002
 ```
+
+\
 The external id comes from the `externalId` column: `u-1001` and `u-1002`.
 :::
 :::tab[department.csv]
+
 ```text
 id;name;parentId
 d-1;Acme;
 d-10;Engineering;d-1
 d-20;Research;d-1
 ```
+
+\
 No `externalid` column, so the external id comes from `id`. The semicolons are detected automatically.
 :::
 :::tab[membership.csv]
+
 ```text
 externalId,userId,departmentId,role
 u-1001_d-10,u-1001,d-10,member
 u-1002_d-20,u-1002,d-20,manager
 ```
+
+\
 Neither `userId` nor `departmentId` is unique on its own, so the file has an `externalId` column that combines them.
 :::
 ::::

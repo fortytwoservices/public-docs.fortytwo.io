@@ -4,6 +4,10 @@ With the org structure configured, we will configure user synchronization. For t
 
 Wait until you see the person in the connector space for the organization connector. In the connector space you should now also have the object types **Sourceperson**, **Sorcerelationship**, and **Orgunitplaceholder**.
 
+:::tip
+You can find the sync rules in json in [Configure connector](../plandesign/connector.md#example-sync-rules) if you struggle to create them.
+:::
+
 Create a sync rule for **Soureperson**. Create it as **Soureperson** -> **Identity**.
 
 Using similar steps as earlier, create attibute flows as follows:
