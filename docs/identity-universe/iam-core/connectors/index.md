@@ -18,6 +18,10 @@ A first party connector is connector where Fortytwo maintains the integration, s
 
 After a first party connector is created, it has the state "Created", until the first party connector runtime of the IAM Core picks it up and creates a job for it, after which it becomes "Provisioned".
 
+### Feature connector
+
+Some features in Identity Universe will expose their data as a connector, such as [Organization](../../organization/index.md) and [Primary Relationship](../primary-releationship.md).
+
 ### API based connector
 
 An API based connector is a connector where you as the customer can populate data from any system, using our [Connector API](../api/connector-api.md) or our [Connector PowerShell Module](../api/connector-powershell-module.md) (Which uses the API...). From a [syncrule](../sync/syncrules.md) standpoint, these connectors work as any first party connector. It is only the way the connector space is actually populated that differs from the first party connectors.
@@ -48,6 +52,13 @@ Which connectors are enabled varies per tenant. Run `Get-IAMCoreConnectorTemplat
 | Connector | Purpose |
 | - | - |
 | [Entra ID Inbound](./entraidinbound.md) | IAM Core reads users from Entra ID, populating `entraObjectId` and related attributes |
+
+### Identity Universe Features
+
+| Connector | Purpose |
+| - | - |
+| [Organization](../../organization/index.md) | Allows you to manage non-HR records in Identity Universe |
+| [Primary Relationship](../primary-releationship.md) | Allow your end users to select between their different relationships/employments |
 
 ### Other
 
