@@ -91,15 +91,15 @@ The release that adds the new AI Universe Studio needs changes that the upgrade 
 
 | File | SHA-256 |
 |-|-|
-| `prepare-studio-upgrade.zip` | `4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410` |
-| `prepare-studio-upgrade.sh` (inside the zip) | `9fc7990417e717feabe525b7ae1cd4e6f1eeccde056d035e2746e224dbc15920` |
+| `prepare-studio-upgrade.zip` | `e05b4f932465802907df0a522869cde083a6fcccbeb59dec6f881616530e33cf` |
+| `prepare-studio-upgrade.sh` (inside the zip) | `5befa43dc8a40b11b3675a8c22f7071931bae80d0c5741e1aad7cacc8d6605de` |
 
 Run it in Azure Cloud Shell (Bash). Without `--check` the account must be **Owner** of the subscription. Global Administrator is not enough. Download the zip, verify it, and unzip it:
 
 ```bash
 cd "$(mktemp -d)" &&
   curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip &&
-  echo "4bd2fcc079aac8464bb24c8b8a5082e09b1f28e7fc7b53eed2b3148ed9052410  prepare-studio-upgrade.zip" | sha256sum --check &&
+  echo "e05b4f932465802907df0a522869cde083a6fcccbeb59dec6f881616530e33cf  prepare-studio-upgrade.zip" | sha256sum --check &&
   unzip -o prepare-studio-upgrade.zip
 ```
 
@@ -128,7 +128,7 @@ The script stops before it changes anything when the deployment runs a version b
 
 When the script ends, it prints the next steps in the control panel. The first step is in the control panel of v2026.11.3, the others in the upgraded one:
 
-1. Under **Settings**, **Platform version**, start the upgrade. Plan for some minutes of downtime.
+1. Under **Settings**, **Platform version**, start the upgrade: select **Review plan**, then **Approve and start**. Plan for some minutes of downtime.
 2. Under **Administration** > **AI and security**, set **Token rate limit** to the value the script printed (see [Token limits](../control-panel/ai.md#token-limits)), and save.
 3. If the previous Studio add-on is installed, remove **AI Universe Studio** under **Administration** > **Add-ons**.
 4. Under **Administration** > **Coding agents**, in **Studio**, choose the version of Studio and choose **Install**. See [Coding agents](../control-panel/studio.md).
