@@ -110,15 +110,15 @@ The release that adds the new AI Universe Studio needs changes that the upgrade 
 
 | File | SHA-256 |
 |-|-|
-| `prepare-studio-upgrade.zip` | `e05b4f932465802907df0a522869cde083a6fcccbeb59dec6f881616530e33cf` |
-| `prepare-studio-upgrade.sh` (inside the zip) | `5befa43dc8a40b11b3675a8c22f7071931bae80d0c5741e1aad7cacc8d6605de` |
+| `prepare-studio-upgrade.zip` | `51d59d34ab46a11a48921d08526bf078d7317844b47c069ce81537d2469d87c9` |
+| `prepare-studio-upgrade.sh` (inside the zip) | `e7b1e5609f8669fb9a44cc739e81c4f12769ba6c588cfa0fae8f5bc201638a9d` |
 
 Run it in Azure Cloud Shell (Bash). Without `--check` the account must be **Owner** of the subscription. Global Administrator is not enough. Download the zip, verify it, and unzip it:
 
 ```bash
 cd "$(mktemp -d)" &&
   curl -fsSLO https://docs.fortytwo.io/ai-universe/operations/prepare-studio-upgrade.zip &&
-  echo "e05b4f932465802907df0a522869cde083a6fcccbeb59dec6f881616530e33cf  prepare-studio-upgrade.zip" | sha256sum --check &&
+  echo "51d59d34ab46a11a48921d08526bf078d7317844b47c069ce81537d2469d87c9  prepare-studio-upgrade.zip" | sha256sum --check &&
   unzip -o prepare-studio-upgrade.zip
 ```
 
