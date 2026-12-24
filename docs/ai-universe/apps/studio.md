@@ -111,7 +111,6 @@ The preview runs the whole app: its pages, its server and its database. It updat
 - Some parts of the preview can show made-up **Sample data**, because the preview cannot reach the services your app reads. The published app shows the real data.
 - In the preview you have every role the app uses, for example administrator and manager, so you can try every function. In the published app, each person has only the roles you give them.
 - A preview with no activity for a set time goes to sleep, also when its browser tab is in the background. The default is 15 minutes. Your app and your changes are saved, but test data you entered in the preview is removed. **Wake up preview** starts it again.
-- When all preview places are in use, Studio says so. Try again in a few minutes. An administrator sets the number of places, see [Preview capacity](../control-panel/studio.md#preview-capacity).
 
 ### History
 

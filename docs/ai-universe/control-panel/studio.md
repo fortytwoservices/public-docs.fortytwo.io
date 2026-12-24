@@ -6,17 +6,17 @@ sidebarTitle: Coding agents
 
 # Coding agents
 
-**Administration** > **Coding agents** in the control panel, in the **Updates and add-ons** group, is for administrators. It has two sections, both marked **Beta**:
+**Administration** > **Coding agents** in the control panel, in the **Updates and coding agents** group, is for administrators. The group is called **Updates and add-ons** while an add-on is installed. It has two sections, both marked **Beta**:
 
 - **Studio**: *Studio builds apps with a coding agent in the browser, signed in through its own app registration.* AI Universe Studio is an optional part of the platform that you install from this page, without waiting for a release or running a deployment.
 - **External coding agents**: *Lets developers use Claude Code, Codex, Cursor and other coding agents on their own machines with the apps they have a role on. Studio is not affected.* See [External coding agents](#external-coding-agents).
 
 ## Where to find Studio
 
-The card **AI Universe Studio** shows the state of Studio, the version that runs, its **Address** and **Resource group**, and the steps of the last install, upgrade or repair. The state is one of **Not installed**, **Installing**, **Installed**, **Upgrading**, **Removing** or **Failed**. After a failed operation, the card shows *The install failed.*, *The upgrade failed.* or *The removal failed.* with the error. An install takes about 30 minutes, an upgrade about 10 minutes, and you can leave the page while it runs. The page offers no action until the operation ends. When Studio is installed but its address is not yet reachable, the card shows **Routing its address**, which takes about 10 minutes, or **Not reachable**. For **Not reachable**, repair Studio.
+The card **AI Universe Studio** shows the state of Studio, the version that runs, and its **Address** and **Resource group**. While an install, upgrade, repair or removal runs, and after it failed, the card also lists its steps. When Studio is installed, the card lists only steps that were skipped, with the reason. The state is one of **Not installed**, **Installing**, **Installed**, **Upgrading**, **Removing** or **Failed**. After a failed operation, the card shows *The install failed.*, *The upgrade failed.* or *The removal failed.* with the error. An install takes about 30 minutes, an upgrade about 10 minutes, and you can leave the page while it runs. The page offers no action until the operation ends. When Studio is installed but its address is not yet reachable, the card shows **Routing its address**, which takes about 10 minutes, or **Not reachable**. For **Not reachable**, repair Studio.
 
 :::note
-The **AI Universe Studio** card under **Administration** > **Add-ons** is the previous Studio, set up per app. This page is about the new AI Universe Studio, which serves the whole platform.
+The **AI Universe Studio** card under **Administration** > **Add-ons** is the previous Studio, set up per app. It is shown only while the previous Studio is installed. This page is about the new AI Universe Studio, which serves the whole platform.
 :::
 
 ## Install Studio
@@ -26,7 +26,7 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Step | What it does |
 |-|-|
 | Check that no hosted app uses a host label Studio serves | Studio is served at `studio.<your app domain>`. The install stops here when a hosted app already uses the address `studio` or one that starts with `studio-preview`. |
-| Check that the subscription's Container Apps quotas allow Studio's environment and session pools | Studio runs in a Container Apps environment of its own, with two session pools. The install stops here, before anything is created, when your subscription's Container Apps quotas in Studio's region have too few free places for them. See [Container Apps quotas](#container-apps-quotas). |
+| Check that the subscription's Container Apps quota allows Studio's environment | Studio runs in a Container Apps environment of its own. The install stops here, before anything is created, when your subscription's Container Apps quota in Studio's region has no free place for it. See [Container Apps quota](#container-apps-quota). |
 | Import the Studio images into your registry | Copies the Studio images and template of that version into your deployment's container registry. A version already there is not copied again. |
 | Create the Studio resource group | Creates `rg-<portal>-studio`, with your deployment's Azure tags and the tag `fortytwo-studio`. |
 | Create Studio's managed identity and give it image pull access | Creates `id-<portal>-studio`, allowed to pull the Studio images from your registry and nothing else. |
@@ -34,24 +34,24 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Give Studio's managed identity the galaxy.call role on the platform API | Lets Studio call models through the platform's AI gateway, always for one signed-in person. See [Security and data](../governance/security-and-data.md). |
 | Deploy Studio | Deploys Studio into its resource group. |
 | Add Studio's address to its app registration | Adds Studio's address as a sign-in redirect address. |
+| Delete the session pools and container apps previews no longer use | Deletes the session pools `studio2sandbox` and `studio2sandboxdotnet` and the container apps `studio-preview-0` and `studio-preview-1` that an earlier version of Studio created. See [Where previews run](#where-previews-run). |
 | Route the Application Gateway to Studio | Routes Studio's address on your Application Gateway. |
 
 Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there. When Azure rejects the Studio deployment, the step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned, with its error codes and message, up to five lines. The same holds for a repair and an upgrade.
 
 On a first install, Entra can take a few minutes to make Studio's new managed identity known everywhere. The step **Give Studio's managed identity the galaxy.call role on the platform API** then tries again for up to about 3 minutes. When Entra still returns the identity as not found, the step fails with `the galaxy.call app role was not assigned to Studio's managed identity <principal id>, because Entra returned the identity as not found for 185 seconds (<reason>). Try again to continue.` Choose **Try again**.
 
-### Container Apps quotas
+### Container Apps quota
 
-Studio creates one Container Apps environment, `cae-studio`, and two session pools, `studio2sandbox` and `studio2sandboxdotnet`, in Studio's region, which is your deployment's region. Before anything is created, the install reads two Azure quotas for Container Apps in that region: **Managed Environment Count**, which needs 1 free place, and **Session Pools**, which needs 2.
+Studio creates one Container Apps environment, `cae-studio`, in Studio's region, which is your deployment's region. Before anything is created, the install reads the Azure quota **Managed Environment Count** for Container Apps in that region, which needs 1 free place.
 
-- When both quotas have enough free places, the step is **Done**.
-- When a quota is short, the install reads Studio's resource group. The environment `cae-studio` and the session pools `studio2sandbox` and `studio2sandboxdotnet` that are already there, for example after an install that failed at a later step, do not count, since the install updates them instead of creating them. An environment or session pool with any other name does not reduce what Studio needs.
-- When a quota is still short after that, the step is **Failed** and nothing is created. The text names each short quota, its usage and its limit, for example: `the subscription's Container Apps quotas in westeurope have too few free places for Studio: "Managed Environment Count" uses 2 of 2, and Studio requires 1 more. Nothing was installed. Raise these quotas for Container Apps in westeurope in the Azure portal under Quotas, or delete what the subscription no longer uses, then install again.`
-- When the quotas or Studio's resource group cannot be read, the step is **Skipped** with a warning, `the Container Apps quotas in <region> were not checked (<reason>), so the install continues`. A quota that cannot be read never stops the install.
+- When the quota has a free place, or the environment `cae-studio` is already there, for example after an install that failed at a later step, the step is **Done**.
+- When there is no free place, the step is **Failed** and nothing is created. The text contains the quota, its usage and its limit.
+- When the quota or Studio's resource group cannot be read, the step is **Skipped** with a warning, `the Container Apps environment quota in <region> was not checked (<reason>), so the install continues`. A quota that cannot be read never stops the install.
 
-To raise a quota, open **Quotas** in the Azure portal, select **Container Apps**, filter on your subscription and Studio's region, and request a higher limit for **Managed Environment Count** or **Session Pools**. Or delete the environments and session pools the subscription no longer uses. Then choose **Install** again.
+To raise the quota, open **Quotas** in the Azure portal, select **Container Apps**, filter on your subscription and Studio's region, and request a higher limit for **Managed Environment Count**. Or delete an environment the subscription no longer uses. Then choose **Install** again.
 
-Upgrade and repair use the environment and session pools Studio already has, so they do not run this check.
+Upgrade and repair use the environment Studio already has, so they do not run this check.
 
 ### The version list
 
@@ -106,20 +106,17 @@ The page lists Studio until every step succeeded. When a step fails, Studio stay
 
 Once Studio is installed, **Open Studio** next to its address opens it in a new tab.
 
-## Preview capacity
+## Where previews run
 
-Each person who builds an app in Studio has one preview, which runs in Studio's preview pool. The **Preview capacity** section of the Studio card sets two numbers:
+Each app a person has open in Studio has one preview. It runs in an Azure Container Apps sandbox of its own, with 2 vCPU and 4 GiB of memory, in the sandbox group `studio2-previews` in Studio's resource group.
 
-| Setting | Range | What it sets |
-|-|-|-|
-| **People building at the same time** | 5 to 40 | The most previews that run at once. When every place is in use, Studio asks the next person to try again in a few minutes. |
-| **Ready previews** | 1 to 10, and at most the first number | Previews started ahead of use, so a person's preview opens without waiting for a new session. Each one runs all the time, also when nobody builds. |
+- A sandbox starts when the preview opens, and Azure bills it only while it runs. No sandbox runs when nobody builds.
+- A preview nobody uses for 15 minutes is stopped. The app, its versions and its chat are saved in Studio, and opening the draft again starts a new sandbox with them.
+- There is no number of places to set.
 
-Choose **Save** to write them: the page shows *Saved. Azure applies the new values within about two minutes.* There is no reinstall, and open previews keep running. A preview nobody uses for the idle time the section shows is stopped, and its place is free again. Each preview runs 2 vCPU and 4 GiB of memory, and the Container Apps environment Studio runs in has a default quota of 100 vCPU, so 40 previews use 80 vCPU.
+Earlier versions of Studio created two session pools and two container apps for previews, which Azure bills all the time. An upgrade to a version that uses sandboxes deletes all four in the step **Delete the session pools and container apps previews no longer use**. When one of them is not deleted, that step fails with the reason; choose the same version and **Upgrade** again.
 
-A save is rejected while Studio is not installed, or while an install, upgrade or removal of it runs. A save sent while Azure still applies an earlier one is rejected by Azure (`SessionPoolOperationInProgress`); save again once it finishes. Every save is written to the [activity log](settings.md#activity-log), with the numbers before and after. When the section shows *Studio has no preview pool*, repair Studio to create it.
-
-An upgrade or repair deploys Studio's template again, which sets both numbers back to the template's values. Set them again after an upgrade or repair.
+Studio's managed identity needs an Azure role on the sandbox group that the platform identity may assign only after an Owner of the Azure subscription has run the admin action `platform-identity-assigns-sandbox-group-owner`. Without it, the step **Deploy Studio** fails and Studio runs as before. See [Allow sandboxes for Studio previews](../operations/upgrades.md#allow-sandboxes-for-studio-previews).
 
 ## The Studio link on Overview
 

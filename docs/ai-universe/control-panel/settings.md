@@ -23,9 +23,9 @@ The side menu has six groups. **Find a setting** at the top of it opens the sear
 | | **Network and access** | Which networks can reach the control panel and each app. See [Network and access](#network-and-access). |
 | | **App connections** | Which app may call which other app's API. See [App connections](#app-connections). |
 | | **Branding** | Your name, logo, colours and fonts. See [Branding](#branding). |
-| **Updates and add-ons** | **Version and health** | The running version, health checks and release notes. See [Version and health](#version-and-health). |
+| **Updates and coding agents** (**Updates and add-ons** while an add-on is installed) | **Version and health** | The running version, health checks and release notes. See [Version and health](#version-and-health). |
 | | **Upgrade** | Installs a newer platform version. See [Upgrades](../operations/upgrades.md). |
-| | **Add-ons** | Optional parts of the platform. See [Add-ons](#add-ons). |
+| | **Add-ons** | Optional parts of the platform. Shown only while an add-on is installed. See [Add-ons](#add-ons). |
 | | **Coding agents** | Installs, upgrades, repairs and removes AI Universe Studio, and turns coding agents on developer machines on or off. See [Coding agents](studio.md). |
 | **Operations** | **Setup** | The setup steps. See [Setup](#setup). |
 | | **Activity log** | Every configuration change, when it was made and by whom. See [Activity log](#activity-log). |
@@ -77,7 +77,7 @@ Novi replaces the built-in Foundry agent `platform-agent`. After an upgrade, the
 | | **Apps can be shared outside your organization** | When on, guests from other organizations can be given access to apps. |
 | **Code and rollout** | **GitHub** | The GitHub App that creates a repository for each app. **Change** opens [Publishing and limits](#publishing-and-limits). |
 | | **Updates from Fortytwo** | **Up to date**, or the number of newer versions. **Review** opens [Upgrade](../operations/upgrades.md). |
-| | **Add-ons** | The installed add-ons. **Change** opens [Add-ons](#add-ons). |
+| | **Add-ons** | The installed add-ons. Shown only while an add-on is installed. **Change** opens [Add-ons](#add-ons). |
 
 **Advanced: request limits, default group, reporting and Novi** contains:
 
@@ -233,9 +233,9 @@ Narrow the list with **Outcome** (**Everything**, **Allowed** or **Stopped**), *
 
 ## Add-ons
 
-An add-on is an optional part of the platform that you install from **Add-ons**, without waiting for a release. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed. When Azure rejects an add-on's deployment, the failed step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned.
+An add-on is an optional part of the platform. The **Add-ons** page is in the menu only while an add-on is installed; without one, the menu group is called **Updates and coding agents**. Each card shows the add-on's maturity, such as **Beta**, and whether it is installed. When Azure rejects an add-on's deployment, the failed step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned.
 
-The card **AI Universe Studio** on this page is the previous Studio, which was set up per app; the **Build** tab no longer offers it. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
+The card **AI Universe Studio** on this page is the previous Studio, which was set up per app; the **Build** tab no longer offers it. The card is shown only while the previous Studio is installed, and it cannot be installed again from the control panel after it is removed. The new AI Universe Studio, which serves the whole platform, has its own page: see [Coding agents](studio.md).
 
 ## Setup
 
