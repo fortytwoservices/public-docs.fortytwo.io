@@ -34,7 +34,7 @@ Choose a version in **Version**, and choose **Install**. The install starts at o
 | Give Studio's managed identity the galaxy.call role on the platform API | Lets Studio call models through the platform's AI gateway, always for one signed-in person. See [Security and data](../governance/security-and-data.md). |
 | Deploy Studio | Deploys Studio into its resource group. |
 | Add Studio's address to its app registration | Adds Studio's address as a sign-in redirect address. |
-| Delete the session pools previews no longer use | Deletes the session pools `studio2sandbox` and `studio2sandboxdotnet` that an earlier version of Studio created. See [Where previews run](#where-previews-run). |
+| Delete the session pools and container apps previews no longer use | Deletes the session pools `studio2sandbox` and `studio2sandboxdotnet` and the container apps `studio-preview-0` and `studio-preview-1` that an earlier version of Studio created. See [Where previews run](#where-previews-run). |
 | Route the Application Gateway to Studio | Routes Studio's address on your Application Gateway. |
 
 Each step shows **Running**, **Done**, **Skipped** or **Failed**. A failed step shows the reason Azure or Entra returned, and the install stops there. When Azure rejects the Studio deployment, the step shows Azure's message and, after `Azure reported:`, one line for each inner error Azure returned, with its error codes and message, up to five lines. The same holds for a repair and an upgrade.
@@ -114,9 +114,9 @@ Each app a person has open in Studio has one preview. It runs in an Azure Contai
 - A preview nobody uses for 15 minutes is stopped. The app, its versions and its chat are saved in Studio, and opening the draft again starts a new sandbox with them.
 - There is no number of places to set.
 
-Earlier versions of Studio ran previews in two session pools, which Azure bills all the time. An upgrade to a version that uses sandboxes deletes both pools in the step **Delete the session pools previews no longer use**. When a pool is not deleted, that step fails with the reason; choose the same version and **Upgrade** again.
+Earlier versions of Studio created two session pools and two container apps for previews, which Azure bills all the time. An upgrade to a version that uses sandboxes deletes all four in the step **Delete the session pools and container apps previews no longer use**. When one of them is not deleted, that step fails with the reason; choose the same version and **Upgrade** again.
 
-Studio's managed identity needs an Azure role on the sandbox group that the platform identity may assign only after an administrator has run the admin action `platform-identity-assigns-sandbox-group-owner`. Without it, the step **Deploy Studio** fails and Studio runs as before. See [Allow sandboxes for Studio previews](../operations/upgrades.md#allow-sandboxes-for-studio-previews).
+Studio's managed identity needs an Azure role on the sandbox group that the platform identity may assign only after an Owner of the Azure subscription has run the admin action `platform-identity-assigns-sandbox-group-owner`. Without it, the step **Deploy Studio** fails and Studio runs as before. See [Allow sandboxes for Studio previews](../operations/upgrades.md#allow-sandboxes-for-studio-previews).
 
 ## The Studio link on Overview
 
