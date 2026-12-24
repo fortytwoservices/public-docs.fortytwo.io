@@ -23,7 +23,7 @@ The side menu has six groups. **Find a setting** at the top of it opens the sear
 | | **Network and access** | Which networks can reach the control panel and each app. See [Network and access](#network-and-access). |
 | | **App connections** | Which app may call which other app's API. See [App connections](#app-connections). |
 | | **Branding** | Your name, logo, colours and fonts. See [Branding](#branding). |
-| **Updates and add-ons** | **Version and health** | The running version, health checks and release notes. See [Version and health](#version-and-health). |
+| **Updates and coding agents** (**Updates and add-ons** while an add-on is installed) | **Version and health** | The running version, health checks and release notes. See [Version and health](#version-and-health). |
 | | **Upgrade** | Installs a newer platform version. See [Upgrades](../operations/upgrades.md). |
 | | **Add-ons** | Optional parts of the platform. Shown only while an add-on is installed. See [Add-ons](#add-ons). |
 | | **Coding agents** | Installs, upgrades, repairs and removes AI Universe Studio, and turns coding agents on developer machines on or off. See [Coding agents](studio.md). |
