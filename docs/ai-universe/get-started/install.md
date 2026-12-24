@@ -23,7 +23,7 @@ Choose **Configure account now**. It opens the install page at [marketplace.fort
 | Question | Rule | Example |
 |-|-|-|
 | Platform name | 3 to 17 lowercase letters, digits and hyphens, starting with a letter | `acme` |
-| Region | Sweden Central, Norway East, West Europe, North Europe, East US, East US 2, West US 2, Southeast Asia or Australia East | Sweden Central |
+| Region | Sweden Central, Norway East, West Europe, Germany West Central, East US, East US 2, West US 2, Southeast Asia or Australia East | Sweden Central |
 | Workspace domain | A domain you control. Your apps get their addresses under it. | `ai.example.com` |
 | Alert and certificate email | Gets Azure Monitor alerts and is the Let's Encrypt contact | `platform-admins@example.com` |
 
