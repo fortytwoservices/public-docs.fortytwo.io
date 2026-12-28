@@ -1,0 +1,9 @@
+icon: footprints
+title: Walkthrough
+
+arrange:
+  - index.md
+  - criteriacreate.md
+  - joinablecreate.md
+  - verifyenduser.md
+  - ...

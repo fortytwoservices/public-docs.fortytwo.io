@@ -22,12 +22,12 @@ More about our fictitious company, Fabrikam, and the order we will configure the
 
 [Collections](../../collections/index.md)
 
-- They envision users will self-serve basic tasks. The first is to request access to groups.
+- They envision users will self-serve basic tasks. [The first is to request access to groups](../../collections/walkthrough/index.md).
 
 [Change email](../../change-email/index.md)
 
-- Configure policies for how userPrincipalName/email and accountName are created.
-- Allow users to self-serve changing sign-in name and email.
+- [Configure policies for how userPrincipalName/email and accountName are created](../../change-email/walkthrough/configure-patterns.md).
+- [Allow users to self-serve changing sign-in name and email](../../change-email/walkthrough/verify.md).
 
 [IAM Core](../../iam-core/index.md)
 
