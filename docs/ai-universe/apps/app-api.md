@@ -52,6 +52,21 @@ A scope requires the identifier URI on the app registration.
 Choose **Remove** on the role or scope and confirm. The role or scope is set disabled, then removed from
 the app registration. When Entra rejects the removal, the section shows Entra's error.
 
+## Check the role or scope in the app's code
+
+The app checks each call on the server. A route another app calls is served under `/api/v1/` and requires one role or scope:
+
+| | App role | Scope |
+|-|-|-|
+| **.NET web portal app** | `.RequireApiRole("Organisations.Read")` | `.RequireApiScope("Organisations.Read")` |
+| **Earlier Node.js template** | `requireAppRole('Organisations.Read')` | `requireScope('Organisations.Read')` |
+
+A call without the role or scope is rejected with `403`. The [example in Connect an app to an API](connect-an-api.md#option-3-another-apps-api) contains a whole route in each language.
+
+:::note
+`RequireAppRole` in a .NET web portal app is for [app roles](people.md#app-roles) given to people. It rejects a call from another app.
+:::
+
 ## Let another app call the API
 
 The app's API is a registered API in Entra, like any other. Entra lists the app as an API another app
