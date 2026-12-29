@@ -64,7 +64,7 @@ The app checks each call on the server. A route another app calls is served unde
 A call without the role or scope is rejected with `403`. The [example in Connect an app to an API](connect-an-api.md#option-3-another-apps-api) contains a whole route in each language.
 
 :::note
-`RequireAppRole` in a .NET web portal app is for [app roles](people.md#app-roles) given to people. It rejects a call from another app.
+`RequireAppRole` in a .NET web portal app is for [app roles](people.md#app-roles) given to people. It also requires access to the app, so a call from an app that has only the role above is rejected.
 :::
 
 ## Let another app call the API
