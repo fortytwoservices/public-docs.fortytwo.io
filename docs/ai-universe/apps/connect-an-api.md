@@ -54,6 +54,7 @@ using var response = await http.SendAsync(request, cancellationToken);
 - The result's `State` is `Present` with the value in `Value`, `Absent` when no secret has that name, or `Unknown` with a `Reason` when the Key Vault could not be read. Treat `Unknown` as a failure, never as a missing secret.
 - In an app created from the earlier Node.js template, the call is `getSecret(name)` from `@fortytwoservices/ai-universe-galaxy-runtime`. It returns `null` when no secret has that name.
 - The app keeps a value for up to 5 minutes, so a replaced key is used within 5 minutes.
+- In a .NET web portal app, get the `HttpClient` from `IHttpClientFactory`. From the runtime release that includes the change, these clients store no cookies, so a cookie from one person's reply is not sent with the next person's request. An `HttpClient` the app creates itself stores cookies unless its handler has `UseCookies = false`.
 - Send the key the way the vendor's documentation specifies: as a bearer token, in a header such as `x-api-key`, or in the API's own OAuth client-credentials request.
 
 To stop the app's access, revoke the key in the other system.
@@ -135,16 +136,33 @@ The API's enterprise app in the Entra admin center controls which apps get a tok
 
 One app exposes an API, and another app on the same platform calls it. For example, a CRM app reads organisations from a master data app. Both apps have their own registration in Entra, so this is option 2 with both ends on the platform.
 
-The code in this option is from apps created from the earlier Node.js template.
-
-::::steps
+:::::steps
 ### The called app exposes a role or scope
 
 In the called app, open **Settings**, then **Advanced** > **API permissions**, and add a role or scope, for example the app role `Organisations.Read`. See [An app's API](app-api.md).
 
 ### The called app serves the route
 
-The called app's module returns an `apiRouter`. The platform serves its routes under `/api/v1/`, and each route requires a role or scope:
+The called app serves the route under `/api/v1/`, and each route requires a role or scope.
+
+::::tabs
+:::tab[.NET]
+
+```csharp
+public override void MapEndpoints(IEndpointRouteBuilder routes)
+{
+    routes.MapGet("/api/v1/organisations", ListOrganisationsAsync).RequireApiRole("Organisations.Read");
+}
+```
+
+- `RequireApiRole("<value>")` accepts a token with no user whose `roles` claim contains the value.
+- `RequireApiScope("<value>")` accepts a token for a signed-in user whose `scp` claim contains the value, and who has access to the called app.
+- Inside a handler, `context.GetAppUser().CallingAppId` is the client id of the calling app. A token with no user has no name or email.
+
+:::
+:::tab[Node.js]
+
+The module returns an `apiRouter`:
 
 ```ts
 import { Router } from 'express';
@@ -162,7 +180,11 @@ Add `masterDataApi` to `MODULE_APIS` in `server/modules/registry.ts`.
 
 - `requireAppRole('<value>')` accepts a token with no user whose `roles` claim contains the value.
 - `requireScope('<value>')` accepts a token for a signed-in user whose `scp` claim contains the value, and who has access to the called app.
-- A token for another audience, or without the value, is rejected with `403`.
+
+:::
+::::
+
+A token for another audience, or without the value, is rejected with `403`.
 
 ### Assign the role to the calling app
 
@@ -171,6 +193,23 @@ In the calling app, open **Settings**, then **Advanced** > **API assignments**, 
 ### Call through the platform gateway
 
 The calling app sends the request to the platform gateway, not to the called app's own address. A direct call to the other app's address is dropped by the network and times out.
+
+::::tabs
+:::tab[.NET]
+
+Inject `IEntraTokens` and an `HttpClient`:
+
+```csharp
+var token = await tokens.ForAppAsync(["api://<called app client id>/.default"], cancellationToken);
+var gateway = Environment.GetEnvironmentVariable("BACKEND_GATEWAY_URL");
+
+using var request = new HttpRequestMessage(HttpMethod.Get, $"{gateway}/galaxy-api/<called app name>/api/v1/organisations");
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
+using var response = await http.SendAsync(request, cancellationToken);
+```
+
+:::
+:::tab[Node.js]
 
 ```ts
 import { getAccessToken } from '@fortytwoservices/ai-universe-galaxy-runtime';
@@ -182,12 +221,17 @@ const res = await fetch(
 );
 ```
 
+:::
+::::
+
 - `<called app name>` is the first part of the called app's address: `masterdata` for `masterdata.apps.example.com`.
 - `<called app client id>` is the client id in the called app's **API permissions** row under **Settings** > **Advanced**, in its identifier URI.
 - The gateway rejects a token from another tenant or for another app with `401`, and a caller outside the called app's network rules with `403`. It then forwards the request to the called app, which checks the role or scope.
-::::
+:::::
 
 
 :::note
 The `/galaxy-api` gateway address requires the platform release that includes it. On an earlier release, a call from one app to another app's API times out.
+
+`RequireApiRole` and `RequireApiScope` require the release of `FortytwoAIUniverse.App.Runtime` that includes them. On an earlier release, a .NET web portal app can call another app's API, but cannot accept such a call.
 :::
