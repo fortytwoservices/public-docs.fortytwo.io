@@ -19,7 +19,7 @@ You write a rule once. Every app it applies to receives it the next time a devel
 | **Your organization** | Administrators, under **Administration** > **Build rules** | Rules for all apps, one department, apps with a tag, or apps you choose. |
 | **This app** | The app's own team, on the app's **Build rules** tab | Extra rules and know-how for one app, outside locked topics. |
 
-The most specific rule wins: a rule for one app comes before a rule for the organisation, which comes before a Fortytwo rule. Build rules control how the app is built, not what its AI assistant replies.
+The shared rules come first: Fortytwo rules come before your organisation's rules, which come before the rules for one app. A rule for one app adds to the shared rules and never replaces them. Build rules control how the app is built, not what its AI assistant replies.
 
 ## Every rule has three parts
 
